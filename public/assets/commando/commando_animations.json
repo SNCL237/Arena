@@ -1,0 +1,12588 @@
+{
+ "character": "commando",
+ "version": 1,
+ "frameWidth": 96,
+ "frameHeight": 96,
+ "columns": 32,
+ "rows": 56,
+ "width": 3072,
+ "height": 5376,
+ "anchor": {
+  "x": 48,
+  "y": 48,
+  "note": "Centre du corps du personnage ; à placer sur la position du joueur."
+ },
+ "sheets": {
+  "bleu": "commando_bleu.png",
+  "orange": "commando_orange.png",
+  "vert": "commando_vert.png",
+  "violet": "commando_violet.png",
+  "rouge": "commando_rouge.png"
+ },
+ "effects": {
+  "bleu": "commando_bleu_effets.png",
+  "orange": "commando_orange_effets.png",
+  "vert": "commando_vert_effets.png",
+  "violet": "commando_violet_effets.png",
+  "rouge": "commando_rouge_effets.png"
+ },
+ "directions": [
+  "down",
+  "down_left",
+  "left",
+  "up_left",
+  "up",
+  "up_right",
+  "right",
+  "down_right"
+ ],
+ "layering": "Pour se déplacer dans une direction en tirant dans une autre : dessiner legs_<anim>_<dirDéplacement>, puis torso_<anim>_<dirTir> au même point, décalé verticalement de upperOffsetY[image des jambes].",
+ "animations": {
+  "idle_down": {
+   "key": "idle_down",
+   "anim": "idle",
+   "direction": "down",
+   "layer": "full",
+   "col": 0,
+   "row": 0,
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "description": "Attente avec respiration",
+   "x": 0,
+   "y": 0,
+   "rects": [
+    [
+     0,
+     0,
+     96,
+     96
+    ],
+    [
+     96,
+     0,
+     96,
+     96
+    ],
+    [
+     192,
+     0,
+     96,
+     96
+    ],
+    [
+     288,
+     0,
+     96,
+     96
+    ],
+    [
+     384,
+     0,
+     96,
+     96
+    ],
+    [
+     480,
+     0,
+     96,
+     96
+    ],
+    [
+     576,
+     0,
+     96,
+     96
+    ],
+    [
+     672,
+     0,
+     96,
+     96
+    ]
+   ]
+  },
+  "idle_down_left": {
+   "key": "idle_down_left",
+   "anim": "idle",
+   "direction": "down_left",
+   "layer": "full",
+   "col": 8,
+   "row": 0,
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "description": "Attente avec respiration",
+   "x": 768,
+   "y": 0,
+   "rects": [
+    [
+     768,
+     0,
+     96,
+     96
+    ],
+    [
+     864,
+     0,
+     96,
+     96
+    ],
+    [
+     960,
+     0,
+     96,
+     96
+    ],
+    [
+     1056,
+     0,
+     96,
+     96
+    ],
+    [
+     1152,
+     0,
+     96,
+     96
+    ],
+    [
+     1248,
+     0,
+     96,
+     96
+    ],
+    [
+     1344,
+     0,
+     96,
+     96
+    ],
+    [
+     1440,
+     0,
+     96,
+     96
+    ]
+   ]
+  },
+  "idle_left": {
+   "key": "idle_left",
+   "anim": "idle",
+   "direction": "left",
+   "layer": "full",
+   "col": 16,
+   "row": 0,
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "description": "Attente avec respiration",
+   "x": 1536,
+   "y": 0,
+   "rects": [
+    [
+     1536,
+     0,
+     96,
+     96
+    ],
+    [
+     1632,
+     0,
+     96,
+     96
+    ],
+    [
+     1728,
+     0,
+     96,
+     96
+    ],
+    [
+     1824,
+     0,
+     96,
+     96
+    ],
+    [
+     1920,
+     0,
+     96,
+     96
+    ],
+    [
+     2016,
+     0,
+     96,
+     96
+    ],
+    [
+     2112,
+     0,
+     96,
+     96
+    ],
+    [
+     2208,
+     0,
+     96,
+     96
+    ]
+   ]
+  },
+  "idle_up_left": {
+   "key": "idle_up_left",
+   "anim": "idle",
+   "direction": "up_left",
+   "layer": "full",
+   "col": 24,
+   "row": 0,
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "description": "Attente avec respiration",
+   "x": 2304,
+   "y": 0,
+   "rects": [
+    [
+     2304,
+     0,
+     96,
+     96
+    ],
+    [
+     2400,
+     0,
+     96,
+     96
+    ],
+    [
+     2496,
+     0,
+     96,
+     96
+    ],
+    [
+     2592,
+     0,
+     96,
+     96
+    ],
+    [
+     2688,
+     0,
+     96,
+     96
+    ],
+    [
+     2784,
+     0,
+     96,
+     96
+    ],
+    [
+     2880,
+     0,
+     96,
+     96
+    ],
+    [
+     2976,
+     0,
+     96,
+     96
+    ]
+   ]
+  },
+  "idle_up": {
+   "key": "idle_up",
+   "anim": "idle",
+   "direction": "up",
+   "layer": "full",
+   "col": 0,
+   "row": 1,
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "description": "Attente avec respiration",
+   "x": 0,
+   "y": 96,
+   "rects": [
+    [
+     0,
+     96,
+     96,
+     96
+    ],
+    [
+     96,
+     96,
+     96,
+     96
+    ],
+    [
+     192,
+     96,
+     96,
+     96
+    ],
+    [
+     288,
+     96,
+     96,
+     96
+    ],
+    [
+     384,
+     96,
+     96,
+     96
+    ],
+    [
+     480,
+     96,
+     96,
+     96
+    ],
+    [
+     576,
+     96,
+     96,
+     96
+    ],
+    [
+     672,
+     96,
+     96,
+     96
+    ]
+   ]
+  },
+  "idle_up_right": {
+   "key": "idle_up_right",
+   "anim": "idle",
+   "direction": "up_right",
+   "layer": "full",
+   "col": 8,
+   "row": 1,
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "description": "Attente avec respiration",
+   "x": 768,
+   "y": 96,
+   "rects": [
+    [
+     768,
+     96,
+     96,
+     96
+    ],
+    [
+     864,
+     96,
+     96,
+     96
+    ],
+    [
+     960,
+     96,
+     96,
+     96
+    ],
+    [
+     1056,
+     96,
+     96,
+     96
+    ],
+    [
+     1152,
+     96,
+     96,
+     96
+    ],
+    [
+     1248,
+     96,
+     96,
+     96
+    ],
+    [
+     1344,
+     96,
+     96,
+     96
+    ],
+    [
+     1440,
+     96,
+     96,
+     96
+    ]
+   ]
+  },
+  "idle_right": {
+   "key": "idle_right",
+   "anim": "idle",
+   "direction": "right",
+   "layer": "full",
+   "col": 16,
+   "row": 1,
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "description": "Attente avec respiration",
+   "x": 1536,
+   "y": 96,
+   "rects": [
+    [
+     1536,
+     96,
+     96,
+     96
+    ],
+    [
+     1632,
+     96,
+     96,
+     96
+    ],
+    [
+     1728,
+     96,
+     96,
+     96
+    ],
+    [
+     1824,
+     96,
+     96,
+     96
+    ],
+    [
+     1920,
+     96,
+     96,
+     96
+    ],
+    [
+     2016,
+     96,
+     96,
+     96
+    ],
+    [
+     2112,
+     96,
+     96,
+     96
+    ],
+    [
+     2208,
+     96,
+     96,
+     96
+    ]
+   ]
+  },
+  "idle_down_right": {
+   "key": "idle_down_right",
+   "anim": "idle",
+   "direction": "down_right",
+   "layer": "full",
+   "col": 24,
+   "row": 1,
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "description": "Attente avec respiration",
+   "x": 2304,
+   "y": 96,
+   "rects": [
+    [
+     2304,
+     96,
+     96,
+     96
+    ],
+    [
+     2400,
+     96,
+     96,
+     96
+    ],
+    [
+     2496,
+     96,
+     96,
+     96
+    ],
+    [
+     2592,
+     96,
+     96,
+     96
+    ],
+    [
+     2688,
+     96,
+     96,
+     96
+    ],
+    [
+     2784,
+     96,
+     96,
+     96
+    ],
+    [
+     2880,
+     96,
+     96,
+     96
+    ],
+    [
+     2976,
+     96,
+     96,
+     96
+    ]
+   ]
+  },
+  "walk_down": {
+   "key": "walk_down",
+   "anim": "walk",
+   "direction": "down",
+   "layer": "full",
+   "col": 0,
+   "row": 2,
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "description": "Marche",
+   "x": 0,
+   "y": 192,
+   "rects": [
+    [
+     0,
+     192,
+     96,
+     96
+    ],
+    [
+     96,
+     192,
+     96,
+     96
+    ],
+    [
+     192,
+     192,
+     96,
+     96
+    ],
+    [
+     288,
+     192,
+     96,
+     96
+    ],
+    [
+     384,
+     192,
+     96,
+     96
+    ],
+    [
+     480,
+     192,
+     96,
+     96
+    ],
+    [
+     576,
+     192,
+     96,
+     96
+    ],
+    [
+     672,
+     192,
+     96,
+     96
+    ]
+   ]
+  },
+  "walk_down_left": {
+   "key": "walk_down_left",
+   "anim": "walk",
+   "direction": "down_left",
+   "layer": "full",
+   "col": 8,
+   "row": 2,
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "description": "Marche",
+   "x": 768,
+   "y": 192,
+   "rects": [
+    [
+     768,
+     192,
+     96,
+     96
+    ],
+    [
+     864,
+     192,
+     96,
+     96
+    ],
+    [
+     960,
+     192,
+     96,
+     96
+    ],
+    [
+     1056,
+     192,
+     96,
+     96
+    ],
+    [
+     1152,
+     192,
+     96,
+     96
+    ],
+    [
+     1248,
+     192,
+     96,
+     96
+    ],
+    [
+     1344,
+     192,
+     96,
+     96
+    ],
+    [
+     1440,
+     192,
+     96,
+     96
+    ]
+   ]
+  },
+  "walk_left": {
+   "key": "walk_left",
+   "anim": "walk",
+   "direction": "left",
+   "layer": "full",
+   "col": 16,
+   "row": 2,
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "description": "Marche",
+   "x": 1536,
+   "y": 192,
+   "rects": [
+    [
+     1536,
+     192,
+     96,
+     96
+    ],
+    [
+     1632,
+     192,
+     96,
+     96
+    ],
+    [
+     1728,
+     192,
+     96,
+     96
+    ],
+    [
+     1824,
+     192,
+     96,
+     96
+    ],
+    [
+     1920,
+     192,
+     96,
+     96
+    ],
+    [
+     2016,
+     192,
+     96,
+     96
+    ],
+    [
+     2112,
+     192,
+     96,
+     96
+    ],
+    [
+     2208,
+     192,
+     96,
+     96
+    ]
+   ]
+  },
+  "walk_up_left": {
+   "key": "walk_up_left",
+   "anim": "walk",
+   "direction": "up_left",
+   "layer": "full",
+   "col": 24,
+   "row": 2,
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "description": "Marche",
+   "x": 2304,
+   "y": 192,
+   "rects": [
+    [
+     2304,
+     192,
+     96,
+     96
+    ],
+    [
+     2400,
+     192,
+     96,
+     96
+    ],
+    [
+     2496,
+     192,
+     96,
+     96
+    ],
+    [
+     2592,
+     192,
+     96,
+     96
+    ],
+    [
+     2688,
+     192,
+     96,
+     96
+    ],
+    [
+     2784,
+     192,
+     96,
+     96
+    ],
+    [
+     2880,
+     192,
+     96,
+     96
+    ],
+    [
+     2976,
+     192,
+     96,
+     96
+    ]
+   ]
+  },
+  "walk_up": {
+   "key": "walk_up",
+   "anim": "walk",
+   "direction": "up",
+   "layer": "full",
+   "col": 0,
+   "row": 3,
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "description": "Marche",
+   "x": 0,
+   "y": 288,
+   "rects": [
+    [
+     0,
+     288,
+     96,
+     96
+    ],
+    [
+     96,
+     288,
+     96,
+     96
+    ],
+    [
+     192,
+     288,
+     96,
+     96
+    ],
+    [
+     288,
+     288,
+     96,
+     96
+    ],
+    [
+     384,
+     288,
+     96,
+     96
+    ],
+    [
+     480,
+     288,
+     96,
+     96
+    ],
+    [
+     576,
+     288,
+     96,
+     96
+    ],
+    [
+     672,
+     288,
+     96,
+     96
+    ]
+   ]
+  },
+  "walk_up_right": {
+   "key": "walk_up_right",
+   "anim": "walk",
+   "direction": "up_right",
+   "layer": "full",
+   "col": 8,
+   "row": 3,
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "description": "Marche",
+   "x": 768,
+   "y": 288,
+   "rects": [
+    [
+     768,
+     288,
+     96,
+     96
+    ],
+    [
+     864,
+     288,
+     96,
+     96
+    ],
+    [
+     960,
+     288,
+     96,
+     96
+    ],
+    [
+     1056,
+     288,
+     96,
+     96
+    ],
+    [
+     1152,
+     288,
+     96,
+     96
+    ],
+    [
+     1248,
+     288,
+     96,
+     96
+    ],
+    [
+     1344,
+     288,
+     96,
+     96
+    ],
+    [
+     1440,
+     288,
+     96,
+     96
+    ]
+   ]
+  },
+  "walk_right": {
+   "key": "walk_right",
+   "anim": "walk",
+   "direction": "right",
+   "layer": "full",
+   "col": 16,
+   "row": 3,
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "description": "Marche",
+   "x": 1536,
+   "y": 288,
+   "rects": [
+    [
+     1536,
+     288,
+     96,
+     96
+    ],
+    [
+     1632,
+     288,
+     96,
+     96
+    ],
+    [
+     1728,
+     288,
+     96,
+     96
+    ],
+    [
+     1824,
+     288,
+     96,
+     96
+    ],
+    [
+     1920,
+     288,
+     96,
+     96
+    ],
+    [
+     2016,
+     288,
+     96,
+     96
+    ],
+    [
+     2112,
+     288,
+     96,
+     96
+    ],
+    [
+     2208,
+     288,
+     96,
+     96
+    ]
+   ]
+  },
+  "walk_down_right": {
+   "key": "walk_down_right",
+   "anim": "walk",
+   "direction": "down_right",
+   "layer": "full",
+   "col": 24,
+   "row": 3,
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "description": "Marche",
+   "x": 2304,
+   "y": 288,
+   "rects": [
+    [
+     2304,
+     288,
+     96,
+     96
+    ],
+    [
+     2400,
+     288,
+     96,
+     96
+    ],
+    [
+     2496,
+     288,
+     96,
+     96
+    ],
+    [
+     2592,
+     288,
+     96,
+     96
+    ],
+    [
+     2688,
+     288,
+     96,
+     96
+    ],
+    [
+     2784,
+     288,
+     96,
+     96
+    ],
+    [
+     2880,
+     288,
+     96,
+     96
+    ],
+    [
+     2976,
+     288,
+     96,
+     96
+    ]
+   ]
+  },
+  "run_down": {
+   "key": "run_down",
+   "anim": "run",
+   "direction": "down",
+   "layer": "full",
+   "col": 0,
+   "row": 4,
+   "frames": 8,
+   "fps": 14,
+   "loop": true,
+   "description": "Course",
+   "x": 0,
+   "y": 384,
+   "rects": [
+    [
+     0,
+     384,
+     96,
+     96
+    ],
+    [
+     96,
+     384,
+     96,
+     96
+    ],
+    [
+     192,
+     384,
+     96,
+     96
+    ],
+    [
+     288,
+     384,
+     96,
+     96
+    ],
+    [
+     384,
+     384,
+     96,
+     96
+    ],
+    [
+     480,
+     384,
+     96,
+     96
+    ],
+    [
+     576,
+     384,
+     96,
+     96
+    ],
+    [
+     672,
+     384,
+     96,
+     96
+    ]
+   ]
+  },
+  "run_down_left": {
+   "key": "run_down_left",
+   "anim": "run",
+   "direction": "down_left",
+   "layer": "full",
+   "col": 8,
+   "row": 4,
+   "frames": 8,
+   "fps": 14,
+   "loop": true,
+   "description": "Course",
+   "x": 768,
+   "y": 384,
+   "rects": [
+    [
+     768,
+     384,
+     96,
+     96
+    ],
+    [
+     864,
+     384,
+     96,
+     96
+    ],
+    [
+     960,
+     384,
+     96,
+     96
+    ],
+    [
+     1056,
+     384,
+     96,
+     96
+    ],
+    [
+     1152,
+     384,
+     96,
+     96
+    ],
+    [
+     1248,
+     384,
+     96,
+     96
+    ],
+    [
+     1344,
+     384,
+     96,
+     96
+    ],
+    [
+     1440,
+     384,
+     96,
+     96
+    ]
+   ]
+  },
+  "run_left": {
+   "key": "run_left",
+   "anim": "run",
+   "direction": "left",
+   "layer": "full",
+   "col": 16,
+   "row": 4,
+   "frames": 8,
+   "fps": 14,
+   "loop": true,
+   "description": "Course",
+   "x": 1536,
+   "y": 384,
+   "rects": [
+    [
+     1536,
+     384,
+     96,
+     96
+    ],
+    [
+     1632,
+     384,
+     96,
+     96
+    ],
+    [
+     1728,
+     384,
+     96,
+     96
+    ],
+    [
+     1824,
+     384,
+     96,
+     96
+    ],
+    [
+     1920,
+     384,
+     96,
+     96
+    ],
+    [
+     2016,
+     384,
+     96,
+     96
+    ],
+    [
+     2112,
+     384,
+     96,
+     96
+    ],
+    [
+     2208,
+     384,
+     96,
+     96
+    ]
+   ]
+  },
+  "run_up_left": {
+   "key": "run_up_left",
+   "anim": "run",
+   "direction": "up_left",
+   "layer": "full",
+   "col": 24,
+   "row": 4,
+   "frames": 8,
+   "fps": 14,
+   "loop": true,
+   "description": "Course",
+   "x": 2304,
+   "y": 384,
+   "rects": [
+    [
+     2304,
+     384,
+     96,
+     96
+    ],
+    [
+     2400,
+     384,
+     96,
+     96
+    ],
+    [
+     2496,
+     384,
+     96,
+     96
+    ],
+    [
+     2592,
+     384,
+     96,
+     96
+    ],
+    [
+     2688,
+     384,
+     96,
+     96
+    ],
+    [
+     2784,
+     384,
+     96,
+     96
+    ],
+    [
+     2880,
+     384,
+     96,
+     96
+    ],
+    [
+     2976,
+     384,
+     96,
+     96
+    ]
+   ]
+  },
+  "run_up": {
+   "key": "run_up",
+   "anim": "run",
+   "direction": "up",
+   "layer": "full",
+   "col": 0,
+   "row": 5,
+   "frames": 8,
+   "fps": 14,
+   "loop": true,
+   "description": "Course",
+   "x": 0,
+   "y": 480,
+   "rects": [
+    [
+     0,
+     480,
+     96,
+     96
+    ],
+    [
+     96,
+     480,
+     96,
+     96
+    ],
+    [
+     192,
+     480,
+     96,
+     96
+    ],
+    [
+     288,
+     480,
+     96,
+     96
+    ],
+    [
+     384,
+     480,
+     96,
+     96
+    ],
+    [
+     480,
+     480,
+     96,
+     96
+    ],
+    [
+     576,
+     480,
+     96,
+     96
+    ],
+    [
+     672,
+     480,
+     96,
+     96
+    ]
+   ]
+  },
+  "run_up_right": {
+   "key": "run_up_right",
+   "anim": "run",
+   "direction": "up_right",
+   "layer": "full",
+   "col": 8,
+   "row": 5,
+   "frames": 8,
+   "fps": 14,
+   "loop": true,
+   "description": "Course",
+   "x": 768,
+   "y": 480,
+   "rects": [
+    [
+     768,
+     480,
+     96,
+     96
+    ],
+    [
+     864,
+     480,
+     96,
+     96
+    ],
+    [
+     960,
+     480,
+     96,
+     96
+    ],
+    [
+     1056,
+     480,
+     96,
+     96
+    ],
+    [
+     1152,
+     480,
+     96,
+     96
+    ],
+    [
+     1248,
+     480,
+     96,
+     96
+    ],
+    [
+     1344,
+     480,
+     96,
+     96
+    ],
+    [
+     1440,
+     480,
+     96,
+     96
+    ]
+   ]
+  },
+  "run_right": {
+   "key": "run_right",
+   "anim": "run",
+   "direction": "right",
+   "layer": "full",
+   "col": 16,
+   "row": 5,
+   "frames": 8,
+   "fps": 14,
+   "loop": true,
+   "description": "Course",
+   "x": 1536,
+   "y": 480,
+   "rects": [
+    [
+     1536,
+     480,
+     96,
+     96
+    ],
+    [
+     1632,
+     480,
+     96,
+     96
+    ],
+    [
+     1728,
+     480,
+     96,
+     96
+    ],
+    [
+     1824,
+     480,
+     96,
+     96
+    ],
+    [
+     1920,
+     480,
+     96,
+     96
+    ],
+    [
+     2016,
+     480,
+     96,
+     96
+    ],
+    [
+     2112,
+     480,
+     96,
+     96
+    ],
+    [
+     2208,
+     480,
+     96,
+     96
+    ]
+   ]
+  },
+  "run_down_right": {
+   "key": "run_down_right",
+   "anim": "run",
+   "direction": "down_right",
+   "layer": "full",
+   "col": 24,
+   "row": 5,
+   "frames": 8,
+   "fps": 14,
+   "loop": true,
+   "description": "Course",
+   "x": 2304,
+   "y": 480,
+   "rects": [
+    [
+     2304,
+     480,
+     96,
+     96
+    ],
+    [
+     2400,
+     480,
+     96,
+     96
+    ],
+    [
+     2496,
+     480,
+     96,
+     96
+    ],
+    [
+     2592,
+     480,
+     96,
+     96
+    ],
+    [
+     2688,
+     480,
+     96,
+     96
+    ],
+    [
+     2784,
+     480,
+     96,
+     96
+    ],
+    [
+     2880,
+     480,
+     96,
+     96
+    ],
+    [
+     2976,
+     480,
+     96,
+     96
+    ]
+   ]
+  },
+  "turn": {
+   "key": "turn",
+   "anim": "turn",
+   "direction": null,
+   "layer": "full",
+   "col": 0,
+   "row": 6,
+   "frames": 16,
+   "fps": 20,
+   "loop": true,
+   "description": "Tour complet par pas de 22,5° (bas → bas-gauche → gauche → …). Jouer les images entre l'orientation de départ et celle d'arrivée.",
+   "x": 0,
+   "y": 576,
+   "rects": [
+    [
+     0,
+     576,
+     96,
+     96
+    ],
+    [
+     96,
+     576,
+     96,
+     96
+    ],
+    [
+     192,
+     576,
+     96,
+     96
+    ],
+    [
+     288,
+     576,
+     96,
+     96
+    ],
+    [
+     384,
+     576,
+     96,
+     96
+    ],
+    [
+     480,
+     576,
+     96,
+     96
+    ],
+    [
+     576,
+     576,
+     96,
+     96
+    ],
+    [
+     672,
+     576,
+     96,
+     96
+    ],
+    [
+     768,
+     576,
+     96,
+     96
+    ],
+    [
+     864,
+     576,
+     96,
+     96
+    ],
+    [
+     960,
+     576,
+     96,
+     96
+    ],
+    [
+     1056,
+     576,
+     96,
+     96
+    ],
+    [
+     1152,
+     576,
+     96,
+     96
+    ],
+    [
+     1248,
+     576,
+     96,
+     96
+    ],
+    [
+     1344,
+     576,
+     96,
+     96
+    ],
+    [
+     1440,
+     576,
+     96,
+     96
+    ]
+   ]
+  },
+  "aim_down": {
+   "key": "aim_down",
+   "anim": "aim",
+   "direction": "down",
+   "layer": "full",
+   "col": 0,
+   "row": 7,
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "description": "Visée, pistolet tendu vers la cible",
+   "x": 0,
+   "y": 672,
+   "rects": [
+    [
+     0,
+     672,
+     96,
+     96
+    ],
+    [
+     96,
+     672,
+     96,
+     96
+    ],
+    [
+     192,
+     672,
+     96,
+     96
+    ],
+    [
+     288,
+     672,
+     96,
+     96
+    ],
+    [
+     384,
+     672,
+     96,
+     96
+    ],
+    [
+     480,
+     672,
+     96,
+     96
+    ]
+   ]
+  },
+  "aim_down_left": {
+   "key": "aim_down_left",
+   "anim": "aim",
+   "direction": "down_left",
+   "layer": "full",
+   "col": 6,
+   "row": 7,
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "description": "Visée, pistolet tendu vers la cible",
+   "x": 576,
+   "y": 672,
+   "rects": [
+    [
+     576,
+     672,
+     96,
+     96
+    ],
+    [
+     672,
+     672,
+     96,
+     96
+    ],
+    [
+     768,
+     672,
+     96,
+     96
+    ],
+    [
+     864,
+     672,
+     96,
+     96
+    ],
+    [
+     960,
+     672,
+     96,
+     96
+    ],
+    [
+     1056,
+     672,
+     96,
+     96
+    ]
+   ]
+  },
+  "aim_left": {
+   "key": "aim_left",
+   "anim": "aim",
+   "direction": "left",
+   "layer": "full",
+   "col": 12,
+   "row": 7,
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "description": "Visée, pistolet tendu vers la cible",
+   "x": 1152,
+   "y": 672,
+   "rects": [
+    [
+     1152,
+     672,
+     96,
+     96
+    ],
+    [
+     1248,
+     672,
+     96,
+     96
+    ],
+    [
+     1344,
+     672,
+     96,
+     96
+    ],
+    [
+     1440,
+     672,
+     96,
+     96
+    ],
+    [
+     1536,
+     672,
+     96,
+     96
+    ],
+    [
+     1632,
+     672,
+     96,
+     96
+    ]
+   ]
+  },
+  "aim_up_left": {
+   "key": "aim_up_left",
+   "anim": "aim",
+   "direction": "up_left",
+   "layer": "full",
+   "col": 18,
+   "row": 7,
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "description": "Visée, pistolet tendu vers la cible",
+   "x": 1728,
+   "y": 672,
+   "rects": [
+    [
+     1728,
+     672,
+     96,
+     96
+    ],
+    [
+     1824,
+     672,
+     96,
+     96
+    ],
+    [
+     1920,
+     672,
+     96,
+     96
+    ],
+    [
+     2016,
+     672,
+     96,
+     96
+    ],
+    [
+     2112,
+     672,
+     96,
+     96
+    ],
+    [
+     2208,
+     672,
+     96,
+     96
+    ]
+   ]
+  },
+  "aim_up": {
+   "key": "aim_up",
+   "anim": "aim",
+   "direction": "up",
+   "layer": "full",
+   "col": 24,
+   "row": 7,
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "description": "Visée, pistolet tendu vers la cible",
+   "x": 2304,
+   "y": 672,
+   "rects": [
+    [
+     2304,
+     672,
+     96,
+     96
+    ],
+    [
+     2400,
+     672,
+     96,
+     96
+    ],
+    [
+     2496,
+     672,
+     96,
+     96
+    ],
+    [
+     2592,
+     672,
+     96,
+     96
+    ],
+    [
+     2688,
+     672,
+     96,
+     96
+    ],
+    [
+     2784,
+     672,
+     96,
+     96
+    ]
+   ]
+  },
+  "aim_up_right": {
+   "key": "aim_up_right",
+   "anim": "aim",
+   "direction": "up_right",
+   "layer": "full",
+   "col": 0,
+   "row": 8,
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "description": "Visée, pistolet tendu vers la cible",
+   "x": 0,
+   "y": 768,
+   "rects": [
+    [
+     0,
+     768,
+     96,
+     96
+    ],
+    [
+     96,
+     768,
+     96,
+     96
+    ],
+    [
+     192,
+     768,
+     96,
+     96
+    ],
+    [
+     288,
+     768,
+     96,
+     96
+    ],
+    [
+     384,
+     768,
+     96,
+     96
+    ],
+    [
+     480,
+     768,
+     96,
+     96
+    ]
+   ]
+  },
+  "aim_right": {
+   "key": "aim_right",
+   "anim": "aim",
+   "direction": "right",
+   "layer": "full",
+   "col": 6,
+   "row": 8,
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "description": "Visée, pistolet tendu vers la cible",
+   "x": 576,
+   "y": 768,
+   "rects": [
+    [
+     576,
+     768,
+     96,
+     96
+    ],
+    [
+     672,
+     768,
+     96,
+     96
+    ],
+    [
+     768,
+     768,
+     96,
+     96
+    ],
+    [
+     864,
+     768,
+     96,
+     96
+    ],
+    [
+     960,
+     768,
+     96,
+     96
+    ],
+    [
+     1056,
+     768,
+     96,
+     96
+    ]
+   ]
+  },
+  "aim_down_right": {
+   "key": "aim_down_right",
+   "anim": "aim",
+   "direction": "down_right",
+   "layer": "full",
+   "col": 12,
+   "row": 8,
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "description": "Visée, pistolet tendu vers la cible",
+   "x": 1152,
+   "y": 768,
+   "rects": [
+    [
+     1152,
+     768,
+     96,
+     96
+    ],
+    [
+     1248,
+     768,
+     96,
+     96
+    ],
+    [
+     1344,
+     768,
+     96,
+     96
+    ],
+    [
+     1440,
+     768,
+     96,
+     96
+    ],
+    [
+     1536,
+     768,
+     96,
+     96
+    ],
+    [
+     1632,
+     768,
+     96,
+     96
+    ]
+   ]
+  },
+  "shoot_down": {
+   "key": "shoot_down",
+   "anim": "shoot",
+   "direction": "down",
+   "layer": "full",
+   "col": 0,
+   "row": 9,
+   "frames": 6,
+   "fps": 20,
+   "loop": false,
+   "description": "Tir : éclair de bouche, recul, retour en visée",
+   "x": 0,
+   "y": 864,
+   "rects": [
+    [
+     0,
+     864,
+     96,
+     96
+    ],
+    [
+     96,
+     864,
+     96,
+     96
+    ],
+    [
+     192,
+     864,
+     96,
+     96
+    ],
+    [
+     288,
+     864,
+     96,
+     96
+    ],
+    [
+     384,
+     864,
+     96,
+     96
+    ],
+    [
+     480,
+     864,
+     96,
+     96
+    ]
+   ]
+  },
+  "shoot_down_left": {
+   "key": "shoot_down_left",
+   "anim": "shoot",
+   "direction": "down_left",
+   "layer": "full",
+   "col": 6,
+   "row": 9,
+   "frames": 6,
+   "fps": 20,
+   "loop": false,
+   "description": "Tir : éclair de bouche, recul, retour en visée",
+   "x": 576,
+   "y": 864,
+   "rects": [
+    [
+     576,
+     864,
+     96,
+     96
+    ],
+    [
+     672,
+     864,
+     96,
+     96
+    ],
+    [
+     768,
+     864,
+     96,
+     96
+    ],
+    [
+     864,
+     864,
+     96,
+     96
+    ],
+    [
+     960,
+     864,
+     96,
+     96
+    ],
+    [
+     1056,
+     864,
+     96,
+     96
+    ]
+   ]
+  },
+  "shoot_left": {
+   "key": "shoot_left",
+   "anim": "shoot",
+   "direction": "left",
+   "layer": "full",
+   "col": 12,
+   "row": 9,
+   "frames": 6,
+   "fps": 20,
+   "loop": false,
+   "description": "Tir : éclair de bouche, recul, retour en visée",
+   "x": 1152,
+   "y": 864,
+   "rects": [
+    [
+     1152,
+     864,
+     96,
+     96
+    ],
+    [
+     1248,
+     864,
+     96,
+     96
+    ],
+    [
+     1344,
+     864,
+     96,
+     96
+    ],
+    [
+     1440,
+     864,
+     96,
+     96
+    ],
+    [
+     1536,
+     864,
+     96,
+     96
+    ],
+    [
+     1632,
+     864,
+     96,
+     96
+    ]
+   ]
+  },
+  "shoot_up_left": {
+   "key": "shoot_up_left",
+   "anim": "shoot",
+   "direction": "up_left",
+   "layer": "full",
+   "col": 18,
+   "row": 9,
+   "frames": 6,
+   "fps": 20,
+   "loop": false,
+   "description": "Tir : éclair de bouche, recul, retour en visée",
+   "x": 1728,
+   "y": 864,
+   "rects": [
+    [
+     1728,
+     864,
+     96,
+     96
+    ],
+    [
+     1824,
+     864,
+     96,
+     96
+    ],
+    [
+     1920,
+     864,
+     96,
+     96
+    ],
+    [
+     2016,
+     864,
+     96,
+     96
+    ],
+    [
+     2112,
+     864,
+     96,
+     96
+    ],
+    [
+     2208,
+     864,
+     96,
+     96
+    ]
+   ]
+  },
+  "shoot_up": {
+   "key": "shoot_up",
+   "anim": "shoot",
+   "direction": "up",
+   "layer": "full",
+   "col": 24,
+   "row": 9,
+   "frames": 6,
+   "fps": 20,
+   "loop": false,
+   "description": "Tir : éclair de bouche, recul, retour en visée",
+   "x": 2304,
+   "y": 864,
+   "rects": [
+    [
+     2304,
+     864,
+     96,
+     96
+    ],
+    [
+     2400,
+     864,
+     96,
+     96
+    ],
+    [
+     2496,
+     864,
+     96,
+     96
+    ],
+    [
+     2592,
+     864,
+     96,
+     96
+    ],
+    [
+     2688,
+     864,
+     96,
+     96
+    ],
+    [
+     2784,
+     864,
+     96,
+     96
+    ]
+   ]
+  },
+  "shoot_up_right": {
+   "key": "shoot_up_right",
+   "anim": "shoot",
+   "direction": "up_right",
+   "layer": "full",
+   "col": 0,
+   "row": 10,
+   "frames": 6,
+   "fps": 20,
+   "loop": false,
+   "description": "Tir : éclair de bouche, recul, retour en visée",
+   "x": 0,
+   "y": 960,
+   "rects": [
+    [
+     0,
+     960,
+     96,
+     96
+    ],
+    [
+     96,
+     960,
+     96,
+     96
+    ],
+    [
+     192,
+     960,
+     96,
+     96
+    ],
+    [
+     288,
+     960,
+     96,
+     96
+    ],
+    [
+     384,
+     960,
+     96,
+     96
+    ],
+    [
+     480,
+     960,
+     96,
+     96
+    ]
+   ]
+  },
+  "shoot_right": {
+   "key": "shoot_right",
+   "anim": "shoot",
+   "direction": "right",
+   "layer": "full",
+   "col": 6,
+   "row": 10,
+   "frames": 6,
+   "fps": 20,
+   "loop": false,
+   "description": "Tir : éclair de bouche, recul, retour en visée",
+   "x": 576,
+   "y": 960,
+   "rects": [
+    [
+     576,
+     960,
+     96,
+     96
+    ],
+    [
+     672,
+     960,
+     96,
+     96
+    ],
+    [
+     768,
+     960,
+     96,
+     96
+    ],
+    [
+     864,
+     960,
+     96,
+     96
+    ],
+    [
+     960,
+     960,
+     96,
+     96
+    ],
+    [
+     1056,
+     960,
+     96,
+     96
+    ]
+   ]
+  },
+  "shoot_down_right": {
+   "key": "shoot_down_right",
+   "anim": "shoot",
+   "direction": "down_right",
+   "layer": "full",
+   "col": 12,
+   "row": 10,
+   "frames": 6,
+   "fps": 20,
+   "loop": false,
+   "description": "Tir : éclair de bouche, recul, retour en visée",
+   "x": 1152,
+   "y": 960,
+   "rects": [
+    [
+     1152,
+     960,
+     96,
+     96
+    ],
+    [
+     1248,
+     960,
+     96,
+     96
+    ],
+    [
+     1344,
+     960,
+     96,
+     96
+    ],
+    [
+     1440,
+     960,
+     96,
+     96
+    ],
+    [
+     1536,
+     960,
+     96,
+     96
+    ],
+    [
+     1632,
+     960,
+     96,
+     96
+    ]
+   ]
+  },
+  "weapon_recoil_down": {
+   "key": "weapon_recoil_down",
+   "anim": "weapon_recoil",
+   "direction": "down",
+   "layer": "full",
+   "col": 0,
+   "row": 11,
+   "frames": 4,
+   "fps": 20,
+   "loop": false,
+   "description": "Recul de l'arme seul (sans éclair)",
+   "x": 0,
+   "y": 1056,
+   "rects": [
+    [
+     0,
+     1056,
+     96,
+     96
+    ],
+    [
+     96,
+     1056,
+     96,
+     96
+    ],
+    [
+     192,
+     1056,
+     96,
+     96
+    ],
+    [
+     288,
+     1056,
+     96,
+     96
+    ]
+   ]
+  },
+  "weapon_recoil_down_left": {
+   "key": "weapon_recoil_down_left",
+   "anim": "weapon_recoil",
+   "direction": "down_left",
+   "layer": "full",
+   "col": 4,
+   "row": 11,
+   "frames": 4,
+   "fps": 20,
+   "loop": false,
+   "description": "Recul de l'arme seul (sans éclair)",
+   "x": 384,
+   "y": 1056,
+   "rects": [
+    [
+     384,
+     1056,
+     96,
+     96
+    ],
+    [
+     480,
+     1056,
+     96,
+     96
+    ],
+    [
+     576,
+     1056,
+     96,
+     96
+    ],
+    [
+     672,
+     1056,
+     96,
+     96
+    ]
+   ]
+  },
+  "weapon_recoil_left": {
+   "key": "weapon_recoil_left",
+   "anim": "weapon_recoil",
+   "direction": "left",
+   "layer": "full",
+   "col": 8,
+   "row": 11,
+   "frames": 4,
+   "fps": 20,
+   "loop": false,
+   "description": "Recul de l'arme seul (sans éclair)",
+   "x": 768,
+   "y": 1056,
+   "rects": [
+    [
+     768,
+     1056,
+     96,
+     96
+    ],
+    [
+     864,
+     1056,
+     96,
+     96
+    ],
+    [
+     960,
+     1056,
+     96,
+     96
+    ],
+    [
+     1056,
+     1056,
+     96,
+     96
+    ]
+   ]
+  },
+  "weapon_recoil_up_left": {
+   "key": "weapon_recoil_up_left",
+   "anim": "weapon_recoil",
+   "direction": "up_left",
+   "layer": "full",
+   "col": 12,
+   "row": 11,
+   "frames": 4,
+   "fps": 20,
+   "loop": false,
+   "description": "Recul de l'arme seul (sans éclair)",
+   "x": 1152,
+   "y": 1056,
+   "rects": [
+    [
+     1152,
+     1056,
+     96,
+     96
+    ],
+    [
+     1248,
+     1056,
+     96,
+     96
+    ],
+    [
+     1344,
+     1056,
+     96,
+     96
+    ],
+    [
+     1440,
+     1056,
+     96,
+     96
+    ]
+   ]
+  },
+  "weapon_recoil_up": {
+   "key": "weapon_recoil_up",
+   "anim": "weapon_recoil",
+   "direction": "up",
+   "layer": "full",
+   "col": 16,
+   "row": 11,
+   "frames": 4,
+   "fps": 20,
+   "loop": false,
+   "description": "Recul de l'arme seul (sans éclair)",
+   "x": 1536,
+   "y": 1056,
+   "rects": [
+    [
+     1536,
+     1056,
+     96,
+     96
+    ],
+    [
+     1632,
+     1056,
+     96,
+     96
+    ],
+    [
+     1728,
+     1056,
+     96,
+     96
+    ],
+    [
+     1824,
+     1056,
+     96,
+     96
+    ]
+   ]
+  },
+  "weapon_recoil_up_right": {
+   "key": "weapon_recoil_up_right",
+   "anim": "weapon_recoil",
+   "direction": "up_right",
+   "layer": "full",
+   "col": 20,
+   "row": 11,
+   "frames": 4,
+   "fps": 20,
+   "loop": false,
+   "description": "Recul de l'arme seul (sans éclair)",
+   "x": 1920,
+   "y": 1056,
+   "rects": [
+    [
+     1920,
+     1056,
+     96,
+     96
+    ],
+    [
+     2016,
+     1056,
+     96,
+     96
+    ],
+    [
+     2112,
+     1056,
+     96,
+     96
+    ],
+    [
+     2208,
+     1056,
+     96,
+     96
+    ]
+   ]
+  },
+  "weapon_recoil_right": {
+   "key": "weapon_recoil_right",
+   "anim": "weapon_recoil",
+   "direction": "right",
+   "layer": "full",
+   "col": 24,
+   "row": 11,
+   "frames": 4,
+   "fps": 20,
+   "loop": false,
+   "description": "Recul de l'arme seul (sans éclair)",
+   "x": 2304,
+   "y": 1056,
+   "rects": [
+    [
+     2304,
+     1056,
+     96,
+     96
+    ],
+    [
+     2400,
+     1056,
+     96,
+     96
+    ],
+    [
+     2496,
+     1056,
+     96,
+     96
+    ],
+    [
+     2592,
+     1056,
+     96,
+     96
+    ]
+   ]
+  },
+  "weapon_recoil_down_right": {
+   "key": "weapon_recoil_down_right",
+   "anim": "weapon_recoil",
+   "direction": "down_right",
+   "layer": "full",
+   "col": 28,
+   "row": 11,
+   "frames": 4,
+   "fps": 20,
+   "loop": false,
+   "description": "Recul de l'arme seul (sans éclair)",
+   "x": 2688,
+   "y": 1056,
+   "rects": [
+    [
+     2688,
+     1056,
+     96,
+     96
+    ],
+    [
+     2784,
+     1056,
+     96,
+     96
+    ],
+    [
+     2880,
+     1056,
+     96,
+     96
+    ],
+    [
+     2976,
+     1056,
+     96,
+     96
+    ]
+   ]
+  },
+  "reload_down": {
+   "key": "reload_down",
+   "anim": "reload",
+   "direction": "down",
+   "layer": "full",
+   "col": 0,
+   "row": 12,
+   "frames": 12,
+   "fps": 14,
+   "loop": false,
+   "description": "Rechargement : éjection du chargeur, nouveau chargeur, armement",
+   "x": 0,
+   "y": 1152,
+   "rects": [
+    [
+     0,
+     1152,
+     96,
+     96
+    ],
+    [
+     96,
+     1152,
+     96,
+     96
+    ],
+    [
+     192,
+     1152,
+     96,
+     96
+    ],
+    [
+     288,
+     1152,
+     96,
+     96
+    ],
+    [
+     384,
+     1152,
+     96,
+     96
+    ],
+    [
+     480,
+     1152,
+     96,
+     96
+    ],
+    [
+     576,
+     1152,
+     96,
+     96
+    ],
+    [
+     672,
+     1152,
+     96,
+     96
+    ],
+    [
+     768,
+     1152,
+     96,
+     96
+    ],
+    [
+     864,
+     1152,
+     96,
+     96
+    ],
+    [
+     960,
+     1152,
+     96,
+     96
+    ],
+    [
+     1056,
+     1152,
+     96,
+     96
+    ]
+   ]
+  },
+  "reload_down_left": {
+   "key": "reload_down_left",
+   "anim": "reload",
+   "direction": "down_left",
+   "layer": "full",
+   "col": 12,
+   "row": 12,
+   "frames": 12,
+   "fps": 14,
+   "loop": false,
+   "description": "Rechargement : éjection du chargeur, nouveau chargeur, armement",
+   "x": 1152,
+   "y": 1152,
+   "rects": [
+    [
+     1152,
+     1152,
+     96,
+     96
+    ],
+    [
+     1248,
+     1152,
+     96,
+     96
+    ],
+    [
+     1344,
+     1152,
+     96,
+     96
+    ],
+    [
+     1440,
+     1152,
+     96,
+     96
+    ],
+    [
+     1536,
+     1152,
+     96,
+     96
+    ],
+    [
+     1632,
+     1152,
+     96,
+     96
+    ],
+    [
+     1728,
+     1152,
+     96,
+     96
+    ],
+    [
+     1824,
+     1152,
+     96,
+     96
+    ],
+    [
+     1920,
+     1152,
+     96,
+     96
+    ],
+    [
+     2016,
+     1152,
+     96,
+     96
+    ],
+    [
+     2112,
+     1152,
+     96,
+     96
+    ],
+    [
+     2208,
+     1152,
+     96,
+     96
+    ]
+   ]
+  },
+  "reload_left": {
+   "key": "reload_left",
+   "anim": "reload",
+   "direction": "left",
+   "layer": "full",
+   "col": 0,
+   "row": 13,
+   "frames": 12,
+   "fps": 14,
+   "loop": false,
+   "description": "Rechargement : éjection du chargeur, nouveau chargeur, armement",
+   "x": 0,
+   "y": 1248,
+   "rects": [
+    [
+     0,
+     1248,
+     96,
+     96
+    ],
+    [
+     96,
+     1248,
+     96,
+     96
+    ],
+    [
+     192,
+     1248,
+     96,
+     96
+    ],
+    [
+     288,
+     1248,
+     96,
+     96
+    ],
+    [
+     384,
+     1248,
+     96,
+     96
+    ],
+    [
+     480,
+     1248,
+     96,
+     96
+    ],
+    [
+     576,
+     1248,
+     96,
+     96
+    ],
+    [
+     672,
+     1248,
+     96,
+     96
+    ],
+    [
+     768,
+     1248,
+     96,
+     96
+    ],
+    [
+     864,
+     1248,
+     96,
+     96
+    ],
+    [
+     960,
+     1248,
+     96,
+     96
+    ],
+    [
+     1056,
+     1248,
+     96,
+     96
+    ]
+   ]
+  },
+  "reload_up_left": {
+   "key": "reload_up_left",
+   "anim": "reload",
+   "direction": "up_left",
+   "layer": "full",
+   "col": 12,
+   "row": 13,
+   "frames": 12,
+   "fps": 14,
+   "loop": false,
+   "description": "Rechargement : éjection du chargeur, nouveau chargeur, armement",
+   "x": 1152,
+   "y": 1248,
+   "rects": [
+    [
+     1152,
+     1248,
+     96,
+     96
+    ],
+    [
+     1248,
+     1248,
+     96,
+     96
+    ],
+    [
+     1344,
+     1248,
+     96,
+     96
+    ],
+    [
+     1440,
+     1248,
+     96,
+     96
+    ],
+    [
+     1536,
+     1248,
+     96,
+     96
+    ],
+    [
+     1632,
+     1248,
+     96,
+     96
+    ],
+    [
+     1728,
+     1248,
+     96,
+     96
+    ],
+    [
+     1824,
+     1248,
+     96,
+     96
+    ],
+    [
+     1920,
+     1248,
+     96,
+     96
+    ],
+    [
+     2016,
+     1248,
+     96,
+     96
+    ],
+    [
+     2112,
+     1248,
+     96,
+     96
+    ],
+    [
+     2208,
+     1248,
+     96,
+     96
+    ]
+   ]
+  },
+  "reload_up": {
+   "key": "reload_up",
+   "anim": "reload",
+   "direction": "up",
+   "layer": "full",
+   "col": 0,
+   "row": 14,
+   "frames": 12,
+   "fps": 14,
+   "loop": false,
+   "description": "Rechargement : éjection du chargeur, nouveau chargeur, armement",
+   "x": 0,
+   "y": 1344,
+   "rects": [
+    [
+     0,
+     1344,
+     96,
+     96
+    ],
+    [
+     96,
+     1344,
+     96,
+     96
+    ],
+    [
+     192,
+     1344,
+     96,
+     96
+    ],
+    [
+     288,
+     1344,
+     96,
+     96
+    ],
+    [
+     384,
+     1344,
+     96,
+     96
+    ],
+    [
+     480,
+     1344,
+     96,
+     96
+    ],
+    [
+     576,
+     1344,
+     96,
+     96
+    ],
+    [
+     672,
+     1344,
+     96,
+     96
+    ],
+    [
+     768,
+     1344,
+     96,
+     96
+    ],
+    [
+     864,
+     1344,
+     96,
+     96
+    ],
+    [
+     960,
+     1344,
+     96,
+     96
+    ],
+    [
+     1056,
+     1344,
+     96,
+     96
+    ]
+   ]
+  },
+  "reload_up_right": {
+   "key": "reload_up_right",
+   "anim": "reload",
+   "direction": "up_right",
+   "layer": "full",
+   "col": 12,
+   "row": 14,
+   "frames": 12,
+   "fps": 14,
+   "loop": false,
+   "description": "Rechargement : éjection du chargeur, nouveau chargeur, armement",
+   "x": 1152,
+   "y": 1344,
+   "rects": [
+    [
+     1152,
+     1344,
+     96,
+     96
+    ],
+    [
+     1248,
+     1344,
+     96,
+     96
+    ],
+    [
+     1344,
+     1344,
+     96,
+     96
+    ],
+    [
+     1440,
+     1344,
+     96,
+     96
+    ],
+    [
+     1536,
+     1344,
+     96,
+     96
+    ],
+    [
+     1632,
+     1344,
+     96,
+     96
+    ],
+    [
+     1728,
+     1344,
+     96,
+     96
+    ],
+    [
+     1824,
+     1344,
+     96,
+     96
+    ],
+    [
+     1920,
+     1344,
+     96,
+     96
+    ],
+    [
+     2016,
+     1344,
+     96,
+     96
+    ],
+    [
+     2112,
+     1344,
+     96,
+     96
+    ],
+    [
+     2208,
+     1344,
+     96,
+     96
+    ]
+   ]
+  },
+  "reload_right": {
+   "key": "reload_right",
+   "anim": "reload",
+   "direction": "right",
+   "layer": "full",
+   "col": 0,
+   "row": 15,
+   "frames": 12,
+   "fps": 14,
+   "loop": false,
+   "description": "Rechargement : éjection du chargeur, nouveau chargeur, armement",
+   "x": 0,
+   "y": 1440,
+   "rects": [
+    [
+     0,
+     1440,
+     96,
+     96
+    ],
+    [
+     96,
+     1440,
+     96,
+     96
+    ],
+    [
+     192,
+     1440,
+     96,
+     96
+    ],
+    [
+     288,
+     1440,
+     96,
+     96
+    ],
+    [
+     384,
+     1440,
+     96,
+     96
+    ],
+    [
+     480,
+     1440,
+     96,
+     96
+    ],
+    [
+     576,
+     1440,
+     96,
+     96
+    ],
+    [
+     672,
+     1440,
+     96,
+     96
+    ],
+    [
+     768,
+     1440,
+     96,
+     96
+    ],
+    [
+     864,
+     1440,
+     96,
+     96
+    ],
+    [
+     960,
+     1440,
+     96,
+     96
+    ],
+    [
+     1056,
+     1440,
+     96,
+     96
+    ]
+   ]
+  },
+  "reload_down_right": {
+   "key": "reload_down_right",
+   "anim": "reload",
+   "direction": "down_right",
+   "layer": "full",
+   "col": 12,
+   "row": 15,
+   "frames": 12,
+   "fps": 14,
+   "loop": false,
+   "description": "Rechargement : éjection du chargeur, nouveau chargeur, armement",
+   "x": 1152,
+   "y": 1440,
+   "rects": [
+    [
+     1152,
+     1440,
+     96,
+     96
+    ],
+    [
+     1248,
+     1440,
+     96,
+     96
+    ],
+    [
+     1344,
+     1440,
+     96,
+     96
+    ],
+    [
+     1440,
+     1440,
+     96,
+     96
+    ],
+    [
+     1536,
+     1440,
+     96,
+     96
+    ],
+    [
+     1632,
+     1440,
+     96,
+     96
+    ],
+    [
+     1728,
+     1440,
+     96,
+     96
+    ],
+    [
+     1824,
+     1440,
+     96,
+     96
+    ],
+    [
+     1920,
+     1440,
+     96,
+     96
+    ],
+    [
+     2016,
+     1440,
+     96,
+     96
+    ],
+    [
+     2112,
+     1440,
+     96,
+     96
+    ],
+    [
+     2208,
+     1440,
+     96,
+     96
+    ]
+   ]
+  },
+  "reload_complete_down": {
+   "key": "reload_complete_down",
+   "anim": "reload_complete",
+   "direction": "down",
+   "layer": "full",
+   "col": 0,
+   "row": 16,
+   "frames": 5,
+   "fps": 14,
+   "loop": false,
+   "description": "Fin du rechargement, retour en posture de combat",
+   "x": 0,
+   "y": 1536,
+   "rects": [
+    [
+     0,
+     1536,
+     96,
+     96
+    ],
+    [
+     96,
+     1536,
+     96,
+     96
+    ],
+    [
+     192,
+     1536,
+     96,
+     96
+    ],
+    [
+     288,
+     1536,
+     96,
+     96
+    ],
+    [
+     384,
+     1536,
+     96,
+     96
+    ]
+   ]
+  },
+  "reload_complete_down_left": {
+   "key": "reload_complete_down_left",
+   "anim": "reload_complete",
+   "direction": "down_left",
+   "layer": "full",
+   "col": 5,
+   "row": 16,
+   "frames": 5,
+   "fps": 14,
+   "loop": false,
+   "description": "Fin du rechargement, retour en posture de combat",
+   "x": 480,
+   "y": 1536,
+   "rects": [
+    [
+     480,
+     1536,
+     96,
+     96
+    ],
+    [
+     576,
+     1536,
+     96,
+     96
+    ],
+    [
+     672,
+     1536,
+     96,
+     96
+    ],
+    [
+     768,
+     1536,
+     96,
+     96
+    ],
+    [
+     864,
+     1536,
+     96,
+     96
+    ]
+   ]
+  },
+  "reload_complete_left": {
+   "key": "reload_complete_left",
+   "anim": "reload_complete",
+   "direction": "left",
+   "layer": "full",
+   "col": 10,
+   "row": 16,
+   "frames": 5,
+   "fps": 14,
+   "loop": false,
+   "description": "Fin du rechargement, retour en posture de combat",
+   "x": 960,
+   "y": 1536,
+   "rects": [
+    [
+     960,
+     1536,
+     96,
+     96
+    ],
+    [
+     1056,
+     1536,
+     96,
+     96
+    ],
+    [
+     1152,
+     1536,
+     96,
+     96
+    ],
+    [
+     1248,
+     1536,
+     96,
+     96
+    ],
+    [
+     1344,
+     1536,
+     96,
+     96
+    ]
+   ]
+  },
+  "reload_complete_up_left": {
+   "key": "reload_complete_up_left",
+   "anim": "reload_complete",
+   "direction": "up_left",
+   "layer": "full",
+   "col": 15,
+   "row": 16,
+   "frames": 5,
+   "fps": 14,
+   "loop": false,
+   "description": "Fin du rechargement, retour en posture de combat",
+   "x": 1440,
+   "y": 1536,
+   "rects": [
+    [
+     1440,
+     1536,
+     96,
+     96
+    ],
+    [
+     1536,
+     1536,
+     96,
+     96
+    ],
+    [
+     1632,
+     1536,
+     96,
+     96
+    ],
+    [
+     1728,
+     1536,
+     96,
+     96
+    ],
+    [
+     1824,
+     1536,
+     96,
+     96
+    ]
+   ]
+  },
+  "reload_complete_up": {
+   "key": "reload_complete_up",
+   "anim": "reload_complete",
+   "direction": "up",
+   "layer": "full",
+   "col": 20,
+   "row": 16,
+   "frames": 5,
+   "fps": 14,
+   "loop": false,
+   "description": "Fin du rechargement, retour en posture de combat",
+   "x": 1920,
+   "y": 1536,
+   "rects": [
+    [
+     1920,
+     1536,
+     96,
+     96
+    ],
+    [
+     2016,
+     1536,
+     96,
+     96
+    ],
+    [
+     2112,
+     1536,
+     96,
+     96
+    ],
+    [
+     2208,
+     1536,
+     96,
+     96
+    ],
+    [
+     2304,
+     1536,
+     96,
+     96
+    ]
+   ]
+  },
+  "reload_complete_up_right": {
+   "key": "reload_complete_up_right",
+   "anim": "reload_complete",
+   "direction": "up_right",
+   "layer": "full",
+   "col": 25,
+   "row": 16,
+   "frames": 5,
+   "fps": 14,
+   "loop": false,
+   "description": "Fin du rechargement, retour en posture de combat",
+   "x": 2400,
+   "y": 1536,
+   "rects": [
+    [
+     2400,
+     1536,
+     96,
+     96
+    ],
+    [
+     2496,
+     1536,
+     96,
+     96
+    ],
+    [
+     2592,
+     1536,
+     96,
+     96
+    ],
+    [
+     2688,
+     1536,
+     96,
+     96
+    ],
+    [
+     2784,
+     1536,
+     96,
+     96
+    ]
+   ]
+  },
+  "reload_complete_right": {
+   "key": "reload_complete_right",
+   "anim": "reload_complete",
+   "direction": "right",
+   "layer": "full",
+   "col": 0,
+   "row": 17,
+   "frames": 5,
+   "fps": 14,
+   "loop": false,
+   "description": "Fin du rechargement, retour en posture de combat",
+   "x": 0,
+   "y": 1632,
+   "rects": [
+    [
+     0,
+     1632,
+     96,
+     96
+    ],
+    [
+     96,
+     1632,
+     96,
+     96
+    ],
+    [
+     192,
+     1632,
+     96,
+     96
+    ],
+    [
+     288,
+     1632,
+     96,
+     96
+    ],
+    [
+     384,
+     1632,
+     96,
+     96
+    ]
+   ]
+  },
+  "reload_complete_down_right": {
+   "key": "reload_complete_down_right",
+   "anim": "reload_complete",
+   "direction": "down_right",
+   "layer": "full",
+   "col": 5,
+   "row": 17,
+   "frames": 5,
+   "fps": 14,
+   "loop": false,
+   "description": "Fin du rechargement, retour en posture de combat",
+   "x": 480,
+   "y": 1632,
+   "rects": [
+    [
+     480,
+     1632,
+     96,
+     96
+    ],
+    [
+     576,
+     1632,
+     96,
+     96
+    ],
+    [
+     672,
+     1632,
+     96,
+     96
+    ],
+    [
+     768,
+     1632,
+     96,
+     96
+    ],
+    [
+     864,
+     1632,
+     96,
+     96
+    ]
+   ]
+  },
+  "out_of_ammo_down": {
+   "key": "out_of_ammo_down",
+   "anim": "out_of_ammo",
+   "direction": "down",
+   "layer": "full",
+   "col": 0,
+   "row": 18,
+   "frames": 8,
+   "fps": 10,
+   "loop": false,
+   "description": "Clic à vide, regard sur le pistolet, hochement de tête",
+   "x": 0,
+   "y": 1728,
+   "rects": [
+    [
+     0,
+     1728,
+     96,
+     96
+    ],
+    [
+     96,
+     1728,
+     96,
+     96
+    ],
+    [
+     192,
+     1728,
+     96,
+     96
+    ],
+    [
+     288,
+     1728,
+     96,
+     96
+    ],
+    [
+     384,
+     1728,
+     96,
+     96
+    ],
+    [
+     480,
+     1728,
+     96,
+     96
+    ],
+    [
+     576,
+     1728,
+     96,
+     96
+    ],
+    [
+     672,
+     1728,
+     96,
+     96
+    ]
+   ]
+  },
+  "out_of_ammo_down_left": {
+   "key": "out_of_ammo_down_left",
+   "anim": "out_of_ammo",
+   "direction": "down_left",
+   "layer": "full",
+   "col": 8,
+   "row": 18,
+   "frames": 8,
+   "fps": 10,
+   "loop": false,
+   "description": "Clic à vide, regard sur le pistolet, hochement de tête",
+   "x": 768,
+   "y": 1728,
+   "rects": [
+    [
+     768,
+     1728,
+     96,
+     96
+    ],
+    [
+     864,
+     1728,
+     96,
+     96
+    ],
+    [
+     960,
+     1728,
+     96,
+     96
+    ],
+    [
+     1056,
+     1728,
+     96,
+     96
+    ],
+    [
+     1152,
+     1728,
+     96,
+     96
+    ],
+    [
+     1248,
+     1728,
+     96,
+     96
+    ],
+    [
+     1344,
+     1728,
+     96,
+     96
+    ],
+    [
+     1440,
+     1728,
+     96,
+     96
+    ]
+   ]
+  },
+  "out_of_ammo_left": {
+   "key": "out_of_ammo_left",
+   "anim": "out_of_ammo",
+   "direction": "left",
+   "layer": "full",
+   "col": 16,
+   "row": 18,
+   "frames": 8,
+   "fps": 10,
+   "loop": false,
+   "description": "Clic à vide, regard sur le pistolet, hochement de tête",
+   "x": 1536,
+   "y": 1728,
+   "rects": [
+    [
+     1536,
+     1728,
+     96,
+     96
+    ],
+    [
+     1632,
+     1728,
+     96,
+     96
+    ],
+    [
+     1728,
+     1728,
+     96,
+     96
+    ],
+    [
+     1824,
+     1728,
+     96,
+     96
+    ],
+    [
+     1920,
+     1728,
+     96,
+     96
+    ],
+    [
+     2016,
+     1728,
+     96,
+     96
+    ],
+    [
+     2112,
+     1728,
+     96,
+     96
+    ],
+    [
+     2208,
+     1728,
+     96,
+     96
+    ]
+   ]
+  },
+  "out_of_ammo_up_left": {
+   "key": "out_of_ammo_up_left",
+   "anim": "out_of_ammo",
+   "direction": "up_left",
+   "layer": "full",
+   "col": 24,
+   "row": 18,
+   "frames": 8,
+   "fps": 10,
+   "loop": false,
+   "description": "Clic à vide, regard sur le pistolet, hochement de tête",
+   "x": 2304,
+   "y": 1728,
+   "rects": [
+    [
+     2304,
+     1728,
+     96,
+     96
+    ],
+    [
+     2400,
+     1728,
+     96,
+     96
+    ],
+    [
+     2496,
+     1728,
+     96,
+     96
+    ],
+    [
+     2592,
+     1728,
+     96,
+     96
+    ],
+    [
+     2688,
+     1728,
+     96,
+     96
+    ],
+    [
+     2784,
+     1728,
+     96,
+     96
+    ],
+    [
+     2880,
+     1728,
+     96,
+     96
+    ],
+    [
+     2976,
+     1728,
+     96,
+     96
+    ]
+   ]
+  },
+  "out_of_ammo_up": {
+   "key": "out_of_ammo_up",
+   "anim": "out_of_ammo",
+   "direction": "up",
+   "layer": "full",
+   "col": 0,
+   "row": 19,
+   "frames": 8,
+   "fps": 10,
+   "loop": false,
+   "description": "Clic à vide, regard sur le pistolet, hochement de tête",
+   "x": 0,
+   "y": 1824,
+   "rects": [
+    [
+     0,
+     1824,
+     96,
+     96
+    ],
+    [
+     96,
+     1824,
+     96,
+     96
+    ],
+    [
+     192,
+     1824,
+     96,
+     96
+    ],
+    [
+     288,
+     1824,
+     96,
+     96
+    ],
+    [
+     384,
+     1824,
+     96,
+     96
+    ],
+    [
+     480,
+     1824,
+     96,
+     96
+    ],
+    [
+     576,
+     1824,
+     96,
+     96
+    ],
+    [
+     672,
+     1824,
+     96,
+     96
+    ]
+   ]
+  },
+  "out_of_ammo_up_right": {
+   "key": "out_of_ammo_up_right",
+   "anim": "out_of_ammo",
+   "direction": "up_right",
+   "layer": "full",
+   "col": 8,
+   "row": 19,
+   "frames": 8,
+   "fps": 10,
+   "loop": false,
+   "description": "Clic à vide, regard sur le pistolet, hochement de tête",
+   "x": 768,
+   "y": 1824,
+   "rects": [
+    [
+     768,
+     1824,
+     96,
+     96
+    ],
+    [
+     864,
+     1824,
+     96,
+     96
+    ],
+    [
+     960,
+     1824,
+     96,
+     96
+    ],
+    [
+     1056,
+     1824,
+     96,
+     96
+    ],
+    [
+     1152,
+     1824,
+     96,
+     96
+    ],
+    [
+     1248,
+     1824,
+     96,
+     96
+    ],
+    [
+     1344,
+     1824,
+     96,
+     96
+    ],
+    [
+     1440,
+     1824,
+     96,
+     96
+    ]
+   ]
+  },
+  "out_of_ammo_right": {
+   "key": "out_of_ammo_right",
+   "anim": "out_of_ammo",
+   "direction": "right",
+   "layer": "full",
+   "col": 16,
+   "row": 19,
+   "frames": 8,
+   "fps": 10,
+   "loop": false,
+   "description": "Clic à vide, regard sur le pistolet, hochement de tête",
+   "x": 1536,
+   "y": 1824,
+   "rects": [
+    [
+     1536,
+     1824,
+     96,
+     96
+    ],
+    [
+     1632,
+     1824,
+     96,
+     96
+    ],
+    [
+     1728,
+     1824,
+     96,
+     96
+    ],
+    [
+     1824,
+     1824,
+     96,
+     96
+    ],
+    [
+     1920,
+     1824,
+     96,
+     96
+    ],
+    [
+     2016,
+     1824,
+     96,
+     96
+    ],
+    [
+     2112,
+     1824,
+     96,
+     96
+    ],
+    [
+     2208,
+     1824,
+     96,
+     96
+    ]
+   ]
+  },
+  "out_of_ammo_down_right": {
+   "key": "out_of_ammo_down_right",
+   "anim": "out_of_ammo",
+   "direction": "down_right",
+   "layer": "full",
+   "col": 24,
+   "row": 19,
+   "frames": 8,
+   "fps": 10,
+   "loop": false,
+   "description": "Clic à vide, regard sur le pistolet, hochement de tête",
+   "x": 2304,
+   "y": 1824,
+   "rects": [
+    [
+     2304,
+     1824,
+     96,
+     96
+    ],
+    [
+     2400,
+     1824,
+     96,
+     96
+    ],
+    [
+     2496,
+     1824,
+     96,
+     96
+    ],
+    [
+     2592,
+     1824,
+     96,
+     96
+    ],
+    [
+     2688,
+     1824,
+     96,
+     96
+    ],
+    [
+     2784,
+     1824,
+     96,
+     96
+    ],
+    [
+     2880,
+     1824,
+     96,
+     96
+    ],
+    [
+     2976,
+     1824,
+     96,
+     96
+    ]
+   ]
+  },
+  "hit_down": {
+   "key": "hit_down",
+   "anim": "hit",
+   "direction": "down",
+   "layer": "full",
+   "col": 0,
+   "row": 20,
+   "frames": 4,
+   "fps": 16,
+   "loop": false,
+   "description": "Touché par un projectile",
+   "x": 0,
+   "y": 1920,
+   "rects": [
+    [
+     0,
+     1920,
+     96,
+     96
+    ],
+    [
+     96,
+     1920,
+     96,
+     96
+    ],
+    [
+     192,
+     1920,
+     96,
+     96
+    ],
+    [
+     288,
+     1920,
+     96,
+     96
+    ]
+   ]
+  },
+  "hit_down_left": {
+   "key": "hit_down_left",
+   "anim": "hit",
+   "direction": "down_left",
+   "layer": "full",
+   "col": 4,
+   "row": 20,
+   "frames": 4,
+   "fps": 16,
+   "loop": false,
+   "description": "Touché par un projectile",
+   "x": 384,
+   "y": 1920,
+   "rects": [
+    [
+     384,
+     1920,
+     96,
+     96
+    ],
+    [
+     480,
+     1920,
+     96,
+     96
+    ],
+    [
+     576,
+     1920,
+     96,
+     96
+    ],
+    [
+     672,
+     1920,
+     96,
+     96
+    ]
+   ]
+  },
+  "hit_left": {
+   "key": "hit_left",
+   "anim": "hit",
+   "direction": "left",
+   "layer": "full",
+   "col": 8,
+   "row": 20,
+   "frames": 4,
+   "fps": 16,
+   "loop": false,
+   "description": "Touché par un projectile",
+   "x": 768,
+   "y": 1920,
+   "rects": [
+    [
+     768,
+     1920,
+     96,
+     96
+    ],
+    [
+     864,
+     1920,
+     96,
+     96
+    ],
+    [
+     960,
+     1920,
+     96,
+     96
+    ],
+    [
+     1056,
+     1920,
+     96,
+     96
+    ]
+   ]
+  },
+  "hit_up_left": {
+   "key": "hit_up_left",
+   "anim": "hit",
+   "direction": "up_left",
+   "layer": "full",
+   "col": 12,
+   "row": 20,
+   "frames": 4,
+   "fps": 16,
+   "loop": false,
+   "description": "Touché par un projectile",
+   "x": 1152,
+   "y": 1920,
+   "rects": [
+    [
+     1152,
+     1920,
+     96,
+     96
+    ],
+    [
+     1248,
+     1920,
+     96,
+     96
+    ],
+    [
+     1344,
+     1920,
+     96,
+     96
+    ],
+    [
+     1440,
+     1920,
+     96,
+     96
+    ]
+   ]
+  },
+  "hit_up": {
+   "key": "hit_up",
+   "anim": "hit",
+   "direction": "up",
+   "layer": "full",
+   "col": 16,
+   "row": 20,
+   "frames": 4,
+   "fps": 16,
+   "loop": false,
+   "description": "Touché par un projectile",
+   "x": 1536,
+   "y": 1920,
+   "rects": [
+    [
+     1536,
+     1920,
+     96,
+     96
+    ],
+    [
+     1632,
+     1920,
+     96,
+     96
+    ],
+    [
+     1728,
+     1920,
+     96,
+     96
+    ],
+    [
+     1824,
+     1920,
+     96,
+     96
+    ]
+   ]
+  },
+  "hit_up_right": {
+   "key": "hit_up_right",
+   "anim": "hit",
+   "direction": "up_right",
+   "layer": "full",
+   "col": 20,
+   "row": 20,
+   "frames": 4,
+   "fps": 16,
+   "loop": false,
+   "description": "Touché par un projectile",
+   "x": 1920,
+   "y": 1920,
+   "rects": [
+    [
+     1920,
+     1920,
+     96,
+     96
+    ],
+    [
+     2016,
+     1920,
+     96,
+     96
+    ],
+    [
+     2112,
+     1920,
+     96,
+     96
+    ],
+    [
+     2208,
+     1920,
+     96,
+     96
+    ]
+   ]
+  },
+  "hit_right": {
+   "key": "hit_right",
+   "anim": "hit",
+   "direction": "right",
+   "layer": "full",
+   "col": 24,
+   "row": 20,
+   "frames": 4,
+   "fps": 16,
+   "loop": false,
+   "description": "Touché par un projectile",
+   "x": 2304,
+   "y": 1920,
+   "rects": [
+    [
+     2304,
+     1920,
+     96,
+     96
+    ],
+    [
+     2400,
+     1920,
+     96,
+     96
+    ],
+    [
+     2496,
+     1920,
+     96,
+     96
+    ],
+    [
+     2592,
+     1920,
+     96,
+     96
+    ]
+   ]
+  },
+  "hit_down_right": {
+   "key": "hit_down_right",
+   "anim": "hit",
+   "direction": "down_right",
+   "layer": "full",
+   "col": 28,
+   "row": 20,
+   "frames": 4,
+   "fps": 16,
+   "loop": false,
+   "description": "Touché par un projectile",
+   "x": 2688,
+   "y": 1920,
+   "rects": [
+    [
+     2688,
+     1920,
+     96,
+     96
+    ],
+    [
+     2784,
+     1920,
+     96,
+     96
+    ],
+    [
+     2880,
+     1920,
+     96,
+     96
+    ],
+    [
+     2976,
+     1920,
+     96,
+     96
+    ]
+   ]
+  },
+  "damage_recovery_down": {
+   "key": "damage_recovery_down",
+   "anim": "damage_recovery",
+   "direction": "down",
+   "layer": "full",
+   "col": 0,
+   "row": 21,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "description": "Retour progressif à la posture normale après des dégâts",
+   "x": 0,
+   "y": 2016,
+   "rects": [
+    [
+     0,
+     2016,
+     96,
+     96
+    ],
+    [
+     96,
+     2016,
+     96,
+     96
+    ],
+    [
+     192,
+     2016,
+     96,
+     96
+    ],
+    [
+     288,
+     2016,
+     96,
+     96
+    ],
+    [
+     384,
+     2016,
+     96,
+     96
+    ],
+    [
+     480,
+     2016,
+     96,
+     96
+    ]
+   ]
+  },
+  "damage_recovery_down_left": {
+   "key": "damage_recovery_down_left",
+   "anim": "damage_recovery",
+   "direction": "down_left",
+   "layer": "full",
+   "col": 6,
+   "row": 21,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "description": "Retour progressif à la posture normale après des dégâts",
+   "x": 576,
+   "y": 2016,
+   "rects": [
+    [
+     576,
+     2016,
+     96,
+     96
+    ],
+    [
+     672,
+     2016,
+     96,
+     96
+    ],
+    [
+     768,
+     2016,
+     96,
+     96
+    ],
+    [
+     864,
+     2016,
+     96,
+     96
+    ],
+    [
+     960,
+     2016,
+     96,
+     96
+    ],
+    [
+     1056,
+     2016,
+     96,
+     96
+    ]
+   ]
+  },
+  "damage_recovery_left": {
+   "key": "damage_recovery_left",
+   "anim": "damage_recovery",
+   "direction": "left",
+   "layer": "full",
+   "col": 12,
+   "row": 21,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "description": "Retour progressif à la posture normale après des dégâts",
+   "x": 1152,
+   "y": 2016,
+   "rects": [
+    [
+     1152,
+     2016,
+     96,
+     96
+    ],
+    [
+     1248,
+     2016,
+     96,
+     96
+    ],
+    [
+     1344,
+     2016,
+     96,
+     96
+    ],
+    [
+     1440,
+     2016,
+     96,
+     96
+    ],
+    [
+     1536,
+     2016,
+     96,
+     96
+    ],
+    [
+     1632,
+     2016,
+     96,
+     96
+    ]
+   ]
+  },
+  "damage_recovery_up_left": {
+   "key": "damage_recovery_up_left",
+   "anim": "damage_recovery",
+   "direction": "up_left",
+   "layer": "full",
+   "col": 18,
+   "row": 21,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "description": "Retour progressif à la posture normale après des dégâts",
+   "x": 1728,
+   "y": 2016,
+   "rects": [
+    [
+     1728,
+     2016,
+     96,
+     96
+    ],
+    [
+     1824,
+     2016,
+     96,
+     96
+    ],
+    [
+     1920,
+     2016,
+     96,
+     96
+    ],
+    [
+     2016,
+     2016,
+     96,
+     96
+    ],
+    [
+     2112,
+     2016,
+     96,
+     96
+    ],
+    [
+     2208,
+     2016,
+     96,
+     96
+    ]
+   ]
+  },
+  "damage_recovery_up": {
+   "key": "damage_recovery_up",
+   "anim": "damage_recovery",
+   "direction": "up",
+   "layer": "full",
+   "col": 24,
+   "row": 21,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "description": "Retour progressif à la posture normale après des dégâts",
+   "x": 2304,
+   "y": 2016,
+   "rects": [
+    [
+     2304,
+     2016,
+     96,
+     96
+    ],
+    [
+     2400,
+     2016,
+     96,
+     96
+    ],
+    [
+     2496,
+     2016,
+     96,
+     96
+    ],
+    [
+     2592,
+     2016,
+     96,
+     96
+    ],
+    [
+     2688,
+     2016,
+     96,
+     96
+    ],
+    [
+     2784,
+     2016,
+     96,
+     96
+    ]
+   ]
+  },
+  "damage_recovery_up_right": {
+   "key": "damage_recovery_up_right",
+   "anim": "damage_recovery",
+   "direction": "up_right",
+   "layer": "full",
+   "col": 0,
+   "row": 22,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "description": "Retour progressif à la posture normale après des dégâts",
+   "x": 0,
+   "y": 2112,
+   "rects": [
+    [
+     0,
+     2112,
+     96,
+     96
+    ],
+    [
+     96,
+     2112,
+     96,
+     96
+    ],
+    [
+     192,
+     2112,
+     96,
+     96
+    ],
+    [
+     288,
+     2112,
+     96,
+     96
+    ],
+    [
+     384,
+     2112,
+     96,
+     96
+    ],
+    [
+     480,
+     2112,
+     96,
+     96
+    ]
+   ]
+  },
+  "damage_recovery_right": {
+   "key": "damage_recovery_right",
+   "anim": "damage_recovery",
+   "direction": "right",
+   "layer": "full",
+   "col": 6,
+   "row": 22,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "description": "Retour progressif à la posture normale après des dégâts",
+   "x": 576,
+   "y": 2112,
+   "rects": [
+    [
+     576,
+     2112,
+     96,
+     96
+    ],
+    [
+     672,
+     2112,
+     96,
+     96
+    ],
+    [
+     768,
+     2112,
+     96,
+     96
+    ],
+    [
+     864,
+     2112,
+     96,
+     96
+    ],
+    [
+     960,
+     2112,
+     96,
+     96
+    ],
+    [
+     1056,
+     2112,
+     96,
+     96
+    ]
+   ]
+  },
+  "damage_recovery_down_right": {
+   "key": "damage_recovery_down_right",
+   "anim": "damage_recovery",
+   "direction": "down_right",
+   "layer": "full",
+   "col": 12,
+   "row": 22,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "description": "Retour progressif à la posture normale après des dégâts",
+   "x": 1152,
+   "y": 2112,
+   "rects": [
+    [
+     1152,
+     2112,
+     96,
+     96
+    ],
+    [
+     1248,
+     2112,
+     96,
+     96
+    ],
+    [
+     1344,
+     2112,
+     96,
+     96
+    ],
+    [
+     1440,
+     2112,
+     96,
+     96
+    ],
+    [
+     1536,
+     2112,
+     96,
+     96
+    ],
+    [
+     1632,
+     2112,
+     96,
+     96
+    ]
+   ]
+  },
+  "knockback_down": {
+   "key": "knockback_down",
+   "anim": "knockback",
+   "direction": "down",
+   "layer": "full",
+   "col": 0,
+   "row": 23,
+   "frames": 8,
+   "fps": 16,
+   "loop": false,
+   "description": "Repoussé en arrière, déséquilibre puis rétablissement",
+   "x": 0,
+   "y": 2208,
+   "rects": [
+    [
+     0,
+     2208,
+     96,
+     96
+    ],
+    [
+     96,
+     2208,
+     96,
+     96
+    ],
+    [
+     192,
+     2208,
+     96,
+     96
+    ],
+    [
+     288,
+     2208,
+     96,
+     96
+    ],
+    [
+     384,
+     2208,
+     96,
+     96
+    ],
+    [
+     480,
+     2208,
+     96,
+     96
+    ],
+    [
+     576,
+     2208,
+     96,
+     96
+    ],
+    [
+     672,
+     2208,
+     96,
+     96
+    ]
+   ]
+  },
+  "knockback_down_left": {
+   "key": "knockback_down_left",
+   "anim": "knockback",
+   "direction": "down_left",
+   "layer": "full",
+   "col": 8,
+   "row": 23,
+   "frames": 8,
+   "fps": 16,
+   "loop": false,
+   "description": "Repoussé en arrière, déséquilibre puis rétablissement",
+   "x": 768,
+   "y": 2208,
+   "rects": [
+    [
+     768,
+     2208,
+     96,
+     96
+    ],
+    [
+     864,
+     2208,
+     96,
+     96
+    ],
+    [
+     960,
+     2208,
+     96,
+     96
+    ],
+    [
+     1056,
+     2208,
+     96,
+     96
+    ],
+    [
+     1152,
+     2208,
+     96,
+     96
+    ],
+    [
+     1248,
+     2208,
+     96,
+     96
+    ],
+    [
+     1344,
+     2208,
+     96,
+     96
+    ],
+    [
+     1440,
+     2208,
+     96,
+     96
+    ]
+   ]
+  },
+  "knockback_left": {
+   "key": "knockback_left",
+   "anim": "knockback",
+   "direction": "left",
+   "layer": "full",
+   "col": 16,
+   "row": 23,
+   "frames": 8,
+   "fps": 16,
+   "loop": false,
+   "description": "Repoussé en arrière, déséquilibre puis rétablissement",
+   "x": 1536,
+   "y": 2208,
+   "rects": [
+    [
+     1536,
+     2208,
+     96,
+     96
+    ],
+    [
+     1632,
+     2208,
+     96,
+     96
+    ],
+    [
+     1728,
+     2208,
+     96,
+     96
+    ],
+    [
+     1824,
+     2208,
+     96,
+     96
+    ],
+    [
+     1920,
+     2208,
+     96,
+     96
+    ],
+    [
+     2016,
+     2208,
+     96,
+     96
+    ],
+    [
+     2112,
+     2208,
+     96,
+     96
+    ],
+    [
+     2208,
+     2208,
+     96,
+     96
+    ]
+   ]
+  },
+  "knockback_up_left": {
+   "key": "knockback_up_left",
+   "anim": "knockback",
+   "direction": "up_left",
+   "layer": "full",
+   "col": 24,
+   "row": 23,
+   "frames": 8,
+   "fps": 16,
+   "loop": false,
+   "description": "Repoussé en arrière, déséquilibre puis rétablissement",
+   "x": 2304,
+   "y": 2208,
+   "rects": [
+    [
+     2304,
+     2208,
+     96,
+     96
+    ],
+    [
+     2400,
+     2208,
+     96,
+     96
+    ],
+    [
+     2496,
+     2208,
+     96,
+     96
+    ],
+    [
+     2592,
+     2208,
+     96,
+     96
+    ],
+    [
+     2688,
+     2208,
+     96,
+     96
+    ],
+    [
+     2784,
+     2208,
+     96,
+     96
+    ],
+    [
+     2880,
+     2208,
+     96,
+     96
+    ],
+    [
+     2976,
+     2208,
+     96,
+     96
+    ]
+   ]
+  },
+  "knockback_up": {
+   "key": "knockback_up",
+   "anim": "knockback",
+   "direction": "up",
+   "layer": "full",
+   "col": 0,
+   "row": 24,
+   "frames": 8,
+   "fps": 16,
+   "loop": false,
+   "description": "Repoussé en arrière, déséquilibre puis rétablissement",
+   "x": 0,
+   "y": 2304,
+   "rects": [
+    [
+     0,
+     2304,
+     96,
+     96
+    ],
+    [
+     96,
+     2304,
+     96,
+     96
+    ],
+    [
+     192,
+     2304,
+     96,
+     96
+    ],
+    [
+     288,
+     2304,
+     96,
+     96
+    ],
+    [
+     384,
+     2304,
+     96,
+     96
+    ],
+    [
+     480,
+     2304,
+     96,
+     96
+    ],
+    [
+     576,
+     2304,
+     96,
+     96
+    ],
+    [
+     672,
+     2304,
+     96,
+     96
+    ]
+   ]
+  },
+  "knockback_up_right": {
+   "key": "knockback_up_right",
+   "anim": "knockback",
+   "direction": "up_right",
+   "layer": "full",
+   "col": 8,
+   "row": 24,
+   "frames": 8,
+   "fps": 16,
+   "loop": false,
+   "description": "Repoussé en arrière, déséquilibre puis rétablissement",
+   "x": 768,
+   "y": 2304,
+   "rects": [
+    [
+     768,
+     2304,
+     96,
+     96
+    ],
+    [
+     864,
+     2304,
+     96,
+     96
+    ],
+    [
+     960,
+     2304,
+     96,
+     96
+    ],
+    [
+     1056,
+     2304,
+     96,
+     96
+    ],
+    [
+     1152,
+     2304,
+     96,
+     96
+    ],
+    [
+     1248,
+     2304,
+     96,
+     96
+    ],
+    [
+     1344,
+     2304,
+     96,
+     96
+    ],
+    [
+     1440,
+     2304,
+     96,
+     96
+    ]
+   ]
+  },
+  "knockback_right": {
+   "key": "knockback_right",
+   "anim": "knockback",
+   "direction": "right",
+   "layer": "full",
+   "col": 16,
+   "row": 24,
+   "frames": 8,
+   "fps": 16,
+   "loop": false,
+   "description": "Repoussé en arrière, déséquilibre puis rétablissement",
+   "x": 1536,
+   "y": 2304,
+   "rects": [
+    [
+     1536,
+     2304,
+     96,
+     96
+    ],
+    [
+     1632,
+     2304,
+     96,
+     96
+    ],
+    [
+     1728,
+     2304,
+     96,
+     96
+    ],
+    [
+     1824,
+     2304,
+     96,
+     96
+    ],
+    [
+     1920,
+     2304,
+     96,
+     96
+    ],
+    [
+     2016,
+     2304,
+     96,
+     96
+    ],
+    [
+     2112,
+     2304,
+     96,
+     96
+    ],
+    [
+     2208,
+     2304,
+     96,
+     96
+    ]
+   ]
+  },
+  "knockback_down_right": {
+   "key": "knockback_down_right",
+   "anim": "knockback",
+   "direction": "down_right",
+   "layer": "full",
+   "col": 24,
+   "row": 24,
+   "frames": 8,
+   "fps": 16,
+   "loop": false,
+   "description": "Repoussé en arrière, déséquilibre puis rétablissement",
+   "x": 2304,
+   "y": 2304,
+   "rects": [
+    [
+     2304,
+     2304,
+     96,
+     96
+    ],
+    [
+     2400,
+     2304,
+     96,
+     96
+    ],
+    [
+     2496,
+     2304,
+     96,
+     96
+    ],
+    [
+     2592,
+     2304,
+     96,
+     96
+    ],
+    [
+     2688,
+     2304,
+     96,
+     96
+    ],
+    [
+     2784,
+     2304,
+     96,
+     96
+    ],
+    [
+     2880,
+     2304,
+     96,
+     96
+    ],
+    [
+     2976,
+     2304,
+     96,
+     96
+    ]
+   ]
+  },
+  "respawn_down": {
+   "key": "respawn_down",
+   "anim": "respawn",
+   "direction": "down",
+   "layer": "full",
+   "col": 0,
+   "row": 25,
+   "frames": 12,
+   "fps": 16,
+   "loop": false,
+   "description": "Réapparition : arrivée lumineuse, atterrissage, l'éclat s'estompe",
+   "x": 0,
+   "y": 2400,
+   "rects": [
+    [
+     0,
+     2400,
+     96,
+     96
+    ],
+    [
+     96,
+     2400,
+     96,
+     96
+    ],
+    [
+     192,
+     2400,
+     96,
+     96
+    ],
+    [
+     288,
+     2400,
+     96,
+     96
+    ],
+    [
+     384,
+     2400,
+     96,
+     96
+    ],
+    [
+     480,
+     2400,
+     96,
+     96
+    ],
+    [
+     576,
+     2400,
+     96,
+     96
+    ],
+    [
+     672,
+     2400,
+     96,
+     96
+    ],
+    [
+     768,
+     2400,
+     96,
+     96
+    ],
+    [
+     864,
+     2400,
+     96,
+     96
+    ],
+    [
+     960,
+     2400,
+     96,
+     96
+    ],
+    [
+     1056,
+     2400,
+     96,
+     96
+    ]
+   ]
+  },
+  "spawn_effect_down": {
+   "key": "spawn_effect_down",
+   "anim": "spawn_effect",
+   "direction": "down",
+   "layer": "full",
+   "col": 0,
+   "row": 26,
+   "frames": 12,
+   "fps": 14,
+   "loop": false,
+   "description": "Apparition progressive (matérialisation)",
+   "x": 0,
+   "y": 2496,
+   "rects": [
+    [
+     0,
+     2496,
+     96,
+     96
+    ],
+    [
+     96,
+     2496,
+     96,
+     96
+    ],
+    [
+     192,
+     2496,
+     96,
+     96
+    ],
+    [
+     288,
+     2496,
+     96,
+     96
+    ],
+    [
+     384,
+     2496,
+     96,
+     96
+    ],
+    [
+     480,
+     2496,
+     96,
+     96
+    ],
+    [
+     576,
+     2496,
+     96,
+     96
+    ],
+    [
+     672,
+     2496,
+     96,
+     96
+    ],
+    [
+     768,
+     2496,
+     96,
+     96
+    ],
+    [
+     864,
+     2496,
+     96,
+     96
+    ],
+    [
+     960,
+     2496,
+     96,
+     96
+    ],
+    [
+     1056,
+     2496,
+     96,
+     96
+    ]
+   ]
+  },
+  "invulnerability_down": {
+   "key": "invulnerability_down",
+   "anim": "invulnerability",
+   "direction": "down",
+   "layer": "full",
+   "col": 0,
+   "row": 27,
+   "frames": 8,
+   "fps": 12,
+   "loop": true,
+   "description": "Protection temporaire : aura pulsante et léger clignotement",
+   "x": 0,
+   "y": 2592,
+   "rects": [
+    [
+     0,
+     2592,
+     96,
+     96
+    ],
+    [
+     96,
+     2592,
+     96,
+     96
+    ],
+    [
+     192,
+     2592,
+     96,
+     96
+    ],
+    [
+     288,
+     2592,
+     96,
+     96
+    ],
+    [
+     384,
+     2592,
+     96,
+     96
+    ],
+    [
+     480,
+     2592,
+     96,
+     96
+    ],
+    [
+     576,
+     2592,
+     96,
+     96
+    ],
+    [
+     672,
+     2592,
+     96,
+     96
+    ]
+   ]
+  },
+  "invulnerability_down_left": {
+   "key": "invulnerability_down_left",
+   "anim": "invulnerability",
+   "direction": "down_left",
+   "layer": "full",
+   "col": 8,
+   "row": 27,
+   "frames": 8,
+   "fps": 12,
+   "loop": true,
+   "description": "Protection temporaire : aura pulsante et léger clignotement",
+   "x": 768,
+   "y": 2592,
+   "rects": [
+    [
+     768,
+     2592,
+     96,
+     96
+    ],
+    [
+     864,
+     2592,
+     96,
+     96
+    ],
+    [
+     960,
+     2592,
+     96,
+     96
+    ],
+    [
+     1056,
+     2592,
+     96,
+     96
+    ],
+    [
+     1152,
+     2592,
+     96,
+     96
+    ],
+    [
+     1248,
+     2592,
+     96,
+     96
+    ],
+    [
+     1344,
+     2592,
+     96,
+     96
+    ],
+    [
+     1440,
+     2592,
+     96,
+     96
+    ]
+   ]
+  },
+  "invulnerability_left": {
+   "key": "invulnerability_left",
+   "anim": "invulnerability",
+   "direction": "left",
+   "layer": "full",
+   "col": 16,
+   "row": 27,
+   "frames": 8,
+   "fps": 12,
+   "loop": true,
+   "description": "Protection temporaire : aura pulsante et léger clignotement",
+   "x": 1536,
+   "y": 2592,
+   "rects": [
+    [
+     1536,
+     2592,
+     96,
+     96
+    ],
+    [
+     1632,
+     2592,
+     96,
+     96
+    ],
+    [
+     1728,
+     2592,
+     96,
+     96
+    ],
+    [
+     1824,
+     2592,
+     96,
+     96
+    ],
+    [
+     1920,
+     2592,
+     96,
+     96
+    ],
+    [
+     2016,
+     2592,
+     96,
+     96
+    ],
+    [
+     2112,
+     2592,
+     96,
+     96
+    ],
+    [
+     2208,
+     2592,
+     96,
+     96
+    ]
+   ]
+  },
+  "invulnerability_up_left": {
+   "key": "invulnerability_up_left",
+   "anim": "invulnerability",
+   "direction": "up_left",
+   "layer": "full",
+   "col": 24,
+   "row": 27,
+   "frames": 8,
+   "fps": 12,
+   "loop": true,
+   "description": "Protection temporaire : aura pulsante et léger clignotement",
+   "x": 2304,
+   "y": 2592,
+   "rects": [
+    [
+     2304,
+     2592,
+     96,
+     96
+    ],
+    [
+     2400,
+     2592,
+     96,
+     96
+    ],
+    [
+     2496,
+     2592,
+     96,
+     96
+    ],
+    [
+     2592,
+     2592,
+     96,
+     96
+    ],
+    [
+     2688,
+     2592,
+     96,
+     96
+    ],
+    [
+     2784,
+     2592,
+     96,
+     96
+    ],
+    [
+     2880,
+     2592,
+     96,
+     96
+    ],
+    [
+     2976,
+     2592,
+     96,
+     96
+    ]
+   ]
+  },
+  "invulnerability_up": {
+   "key": "invulnerability_up",
+   "anim": "invulnerability",
+   "direction": "up",
+   "layer": "full",
+   "col": 0,
+   "row": 28,
+   "frames": 8,
+   "fps": 12,
+   "loop": true,
+   "description": "Protection temporaire : aura pulsante et léger clignotement",
+   "x": 0,
+   "y": 2688,
+   "rects": [
+    [
+     0,
+     2688,
+     96,
+     96
+    ],
+    [
+     96,
+     2688,
+     96,
+     96
+    ],
+    [
+     192,
+     2688,
+     96,
+     96
+    ],
+    [
+     288,
+     2688,
+     96,
+     96
+    ],
+    [
+     384,
+     2688,
+     96,
+     96
+    ],
+    [
+     480,
+     2688,
+     96,
+     96
+    ],
+    [
+     576,
+     2688,
+     96,
+     96
+    ],
+    [
+     672,
+     2688,
+     96,
+     96
+    ]
+   ]
+  },
+  "invulnerability_up_right": {
+   "key": "invulnerability_up_right",
+   "anim": "invulnerability",
+   "direction": "up_right",
+   "layer": "full",
+   "col": 8,
+   "row": 28,
+   "frames": 8,
+   "fps": 12,
+   "loop": true,
+   "description": "Protection temporaire : aura pulsante et léger clignotement",
+   "x": 768,
+   "y": 2688,
+   "rects": [
+    [
+     768,
+     2688,
+     96,
+     96
+    ],
+    [
+     864,
+     2688,
+     96,
+     96
+    ],
+    [
+     960,
+     2688,
+     96,
+     96
+    ],
+    [
+     1056,
+     2688,
+     96,
+     96
+    ],
+    [
+     1152,
+     2688,
+     96,
+     96
+    ],
+    [
+     1248,
+     2688,
+     96,
+     96
+    ],
+    [
+     1344,
+     2688,
+     96,
+     96
+    ],
+    [
+     1440,
+     2688,
+     96,
+     96
+    ]
+   ]
+  },
+  "invulnerability_right": {
+   "key": "invulnerability_right",
+   "anim": "invulnerability",
+   "direction": "right",
+   "layer": "full",
+   "col": 16,
+   "row": 28,
+   "frames": 8,
+   "fps": 12,
+   "loop": true,
+   "description": "Protection temporaire : aura pulsante et léger clignotement",
+   "x": 1536,
+   "y": 2688,
+   "rects": [
+    [
+     1536,
+     2688,
+     96,
+     96
+    ],
+    [
+     1632,
+     2688,
+     96,
+     96
+    ],
+    [
+     1728,
+     2688,
+     96,
+     96
+    ],
+    [
+     1824,
+     2688,
+     96,
+     96
+    ],
+    [
+     1920,
+     2688,
+     96,
+     96
+    ],
+    [
+     2016,
+     2688,
+     96,
+     96
+    ],
+    [
+     2112,
+     2688,
+     96,
+     96
+    ],
+    [
+     2208,
+     2688,
+     96,
+     96
+    ]
+   ]
+  },
+  "invulnerability_down_right": {
+   "key": "invulnerability_down_right",
+   "anim": "invulnerability",
+   "direction": "down_right",
+   "layer": "full",
+   "col": 24,
+   "row": 28,
+   "frames": 8,
+   "fps": 12,
+   "loop": true,
+   "description": "Protection temporaire : aura pulsante et léger clignotement",
+   "x": 2304,
+   "y": 2688,
+   "rects": [
+    [
+     2304,
+     2688,
+     96,
+     96
+    ],
+    [
+     2400,
+     2688,
+     96,
+     96
+    ],
+    [
+     2496,
+     2688,
+     96,
+     96
+    ],
+    [
+     2592,
+     2688,
+     96,
+     96
+    ],
+    [
+     2688,
+     2688,
+     96,
+     96
+    ],
+    [
+     2784,
+     2688,
+     96,
+     96
+    ],
+    [
+     2880,
+     2688,
+     96,
+     96
+    ],
+    [
+     2976,
+     2688,
+     96,
+     96
+    ]
+   ]
+  },
+  "super_charge_down": {
+   "key": "super_charge_down",
+   "anim": "super_charge",
+   "direction": "down",
+   "layer": "full",
+   "col": 0,
+   "row": 29,
+   "frames": 10,
+   "fps": 12,
+   "loop": false,
+   "description": "Préparation du super : posture basse, l'énergie monte (boucler sur les images 6 à 9 si la charge dure)",
+   "loopFrom": 6,
+   "x": 0,
+   "y": 2784,
+   "rects": [
+    [
+     0,
+     2784,
+     96,
+     96
+    ],
+    [
+     96,
+     2784,
+     96,
+     96
+    ],
+    [
+     192,
+     2784,
+     96,
+     96
+    ],
+    [
+     288,
+     2784,
+     96,
+     96
+    ],
+    [
+     384,
+     2784,
+     96,
+     96
+    ],
+    [
+     480,
+     2784,
+     96,
+     96
+    ],
+    [
+     576,
+     2784,
+     96,
+     96
+    ],
+    [
+     672,
+     2784,
+     96,
+     96
+    ],
+    [
+     768,
+     2784,
+     96,
+     96
+    ],
+    [
+     864,
+     2784,
+     96,
+     96
+    ]
+   ]
+  },
+  "super_charge_down_left": {
+   "key": "super_charge_down_left",
+   "anim": "super_charge",
+   "direction": "down_left",
+   "layer": "full",
+   "col": 10,
+   "row": 29,
+   "frames": 10,
+   "fps": 12,
+   "loop": false,
+   "description": "Préparation du super : posture basse, l'énergie monte (boucler sur les images 6 à 9 si la charge dure)",
+   "loopFrom": 6,
+   "x": 960,
+   "y": 2784,
+   "rects": [
+    [
+     960,
+     2784,
+     96,
+     96
+    ],
+    [
+     1056,
+     2784,
+     96,
+     96
+    ],
+    [
+     1152,
+     2784,
+     96,
+     96
+    ],
+    [
+     1248,
+     2784,
+     96,
+     96
+    ],
+    [
+     1344,
+     2784,
+     96,
+     96
+    ],
+    [
+     1440,
+     2784,
+     96,
+     96
+    ],
+    [
+     1536,
+     2784,
+     96,
+     96
+    ],
+    [
+     1632,
+     2784,
+     96,
+     96
+    ],
+    [
+     1728,
+     2784,
+     96,
+     96
+    ],
+    [
+     1824,
+     2784,
+     96,
+     96
+    ]
+   ]
+  },
+  "super_charge_left": {
+   "key": "super_charge_left",
+   "anim": "super_charge",
+   "direction": "left",
+   "layer": "full",
+   "col": 20,
+   "row": 29,
+   "frames": 10,
+   "fps": 12,
+   "loop": false,
+   "description": "Préparation du super : posture basse, l'énergie monte (boucler sur les images 6 à 9 si la charge dure)",
+   "loopFrom": 6,
+   "x": 1920,
+   "y": 2784,
+   "rects": [
+    [
+     1920,
+     2784,
+     96,
+     96
+    ],
+    [
+     2016,
+     2784,
+     96,
+     96
+    ],
+    [
+     2112,
+     2784,
+     96,
+     96
+    ],
+    [
+     2208,
+     2784,
+     96,
+     96
+    ],
+    [
+     2304,
+     2784,
+     96,
+     96
+    ],
+    [
+     2400,
+     2784,
+     96,
+     96
+    ],
+    [
+     2496,
+     2784,
+     96,
+     96
+    ],
+    [
+     2592,
+     2784,
+     96,
+     96
+    ],
+    [
+     2688,
+     2784,
+     96,
+     96
+    ],
+    [
+     2784,
+     2784,
+     96,
+     96
+    ]
+   ]
+  },
+  "super_charge_up_left": {
+   "key": "super_charge_up_left",
+   "anim": "super_charge",
+   "direction": "up_left",
+   "layer": "full",
+   "col": 0,
+   "row": 30,
+   "frames": 10,
+   "fps": 12,
+   "loop": false,
+   "description": "Préparation du super : posture basse, l'énergie monte (boucler sur les images 6 à 9 si la charge dure)",
+   "loopFrom": 6,
+   "x": 0,
+   "y": 2880,
+   "rects": [
+    [
+     0,
+     2880,
+     96,
+     96
+    ],
+    [
+     96,
+     2880,
+     96,
+     96
+    ],
+    [
+     192,
+     2880,
+     96,
+     96
+    ],
+    [
+     288,
+     2880,
+     96,
+     96
+    ],
+    [
+     384,
+     2880,
+     96,
+     96
+    ],
+    [
+     480,
+     2880,
+     96,
+     96
+    ],
+    [
+     576,
+     2880,
+     96,
+     96
+    ],
+    [
+     672,
+     2880,
+     96,
+     96
+    ],
+    [
+     768,
+     2880,
+     96,
+     96
+    ],
+    [
+     864,
+     2880,
+     96,
+     96
+    ]
+   ]
+  },
+  "super_charge_up": {
+   "key": "super_charge_up",
+   "anim": "super_charge",
+   "direction": "up",
+   "layer": "full",
+   "col": 10,
+   "row": 30,
+   "frames": 10,
+   "fps": 12,
+   "loop": false,
+   "description": "Préparation du super : posture basse, l'énergie monte (boucler sur les images 6 à 9 si la charge dure)",
+   "loopFrom": 6,
+   "x": 960,
+   "y": 2880,
+   "rects": [
+    [
+     960,
+     2880,
+     96,
+     96
+    ],
+    [
+     1056,
+     2880,
+     96,
+     96
+    ],
+    [
+     1152,
+     2880,
+     96,
+     96
+    ],
+    [
+     1248,
+     2880,
+     96,
+     96
+    ],
+    [
+     1344,
+     2880,
+     96,
+     96
+    ],
+    [
+     1440,
+     2880,
+     96,
+     96
+    ],
+    [
+     1536,
+     2880,
+     96,
+     96
+    ],
+    [
+     1632,
+     2880,
+     96,
+     96
+    ],
+    [
+     1728,
+     2880,
+     96,
+     96
+    ],
+    [
+     1824,
+     2880,
+     96,
+     96
+    ]
+   ]
+  },
+  "super_charge_up_right": {
+   "key": "super_charge_up_right",
+   "anim": "super_charge",
+   "direction": "up_right",
+   "layer": "full",
+   "col": 20,
+   "row": 30,
+   "frames": 10,
+   "fps": 12,
+   "loop": false,
+   "description": "Préparation du super : posture basse, l'énergie monte (boucler sur les images 6 à 9 si la charge dure)",
+   "loopFrom": 6,
+   "x": 1920,
+   "y": 2880,
+   "rects": [
+    [
+     1920,
+     2880,
+     96,
+     96
+    ],
+    [
+     2016,
+     2880,
+     96,
+     96
+    ],
+    [
+     2112,
+     2880,
+     96,
+     96
+    ],
+    [
+     2208,
+     2880,
+     96,
+     96
+    ],
+    [
+     2304,
+     2880,
+     96,
+     96
+    ],
+    [
+     2400,
+     2880,
+     96,
+     96
+    ],
+    [
+     2496,
+     2880,
+     96,
+     96
+    ],
+    [
+     2592,
+     2880,
+     96,
+     96
+    ],
+    [
+     2688,
+     2880,
+     96,
+     96
+    ],
+    [
+     2784,
+     2880,
+     96,
+     96
+    ]
+   ]
+  },
+  "super_charge_right": {
+   "key": "super_charge_right",
+   "anim": "super_charge",
+   "direction": "right",
+   "layer": "full",
+   "col": 0,
+   "row": 31,
+   "frames": 10,
+   "fps": 12,
+   "loop": false,
+   "description": "Préparation du super : posture basse, l'énergie monte (boucler sur les images 6 à 9 si la charge dure)",
+   "loopFrom": 6,
+   "x": 0,
+   "y": 2976,
+   "rects": [
+    [
+     0,
+     2976,
+     96,
+     96
+    ],
+    [
+     96,
+     2976,
+     96,
+     96
+    ],
+    [
+     192,
+     2976,
+     96,
+     96
+    ],
+    [
+     288,
+     2976,
+     96,
+     96
+    ],
+    [
+     384,
+     2976,
+     96,
+     96
+    ],
+    [
+     480,
+     2976,
+     96,
+     96
+    ],
+    [
+     576,
+     2976,
+     96,
+     96
+    ],
+    [
+     672,
+     2976,
+     96,
+     96
+    ],
+    [
+     768,
+     2976,
+     96,
+     96
+    ],
+    [
+     864,
+     2976,
+     96,
+     96
+    ]
+   ]
+  },
+  "super_charge_down_right": {
+   "key": "super_charge_down_right",
+   "anim": "super_charge",
+   "direction": "down_right",
+   "layer": "full",
+   "col": 10,
+   "row": 31,
+   "frames": 10,
+   "fps": 12,
+   "loop": false,
+   "description": "Préparation du super : posture basse, l'énergie monte (boucler sur les images 6 à 9 si la charge dure)",
+   "loopFrom": 6,
+   "x": 960,
+   "y": 2976,
+   "rects": [
+    [
+     960,
+     2976,
+     96,
+     96
+    ],
+    [
+     1056,
+     2976,
+     96,
+     96
+    ],
+    [
+     1152,
+     2976,
+     96,
+     96
+    ],
+    [
+     1248,
+     2976,
+     96,
+     96
+    ],
+    [
+     1344,
+     2976,
+     96,
+     96
+    ],
+    [
+     1440,
+     2976,
+     96,
+     96
+    ],
+    [
+     1536,
+     2976,
+     96,
+     96
+    ],
+    [
+     1632,
+     2976,
+     96,
+     96
+    ],
+    [
+     1728,
+     2976,
+     96,
+     96
+    ],
+    [
+     1824,
+     2976,
+     96,
+     96
+    ]
+   ]
+  },
+  "super_attack_down": {
+   "key": "super_attack_down",
+   "anim": "super_attack",
+   "direction": "down",
+   "layer": "full",
+   "col": 0,
+   "row": 32,
+   "frames": 8,
+   "fps": 16,
+   "loop": false,
+   "description": "Super : rafale de cinq projectiles en éventail",
+   "x": 0,
+   "y": 3072,
+   "rects": [
+    [
+     0,
+     3072,
+     96,
+     96
+    ],
+    [
+     96,
+     3072,
+     96,
+     96
+    ],
+    [
+     192,
+     3072,
+     96,
+     96
+    ],
+    [
+     288,
+     3072,
+     96,
+     96
+    ],
+    [
+     384,
+     3072,
+     96,
+     96
+    ],
+    [
+     480,
+     3072,
+     96,
+     96
+    ],
+    [
+     576,
+     3072,
+     96,
+     96
+    ],
+    [
+     672,
+     3072,
+     96,
+     96
+    ]
+   ]
+  },
+  "super_attack_down_left": {
+   "key": "super_attack_down_left",
+   "anim": "super_attack",
+   "direction": "down_left",
+   "layer": "full",
+   "col": 8,
+   "row": 32,
+   "frames": 8,
+   "fps": 16,
+   "loop": false,
+   "description": "Super : rafale de cinq projectiles en éventail",
+   "x": 768,
+   "y": 3072,
+   "rects": [
+    [
+     768,
+     3072,
+     96,
+     96
+    ],
+    [
+     864,
+     3072,
+     96,
+     96
+    ],
+    [
+     960,
+     3072,
+     96,
+     96
+    ],
+    [
+     1056,
+     3072,
+     96,
+     96
+    ],
+    [
+     1152,
+     3072,
+     96,
+     96
+    ],
+    [
+     1248,
+     3072,
+     96,
+     96
+    ],
+    [
+     1344,
+     3072,
+     96,
+     96
+    ],
+    [
+     1440,
+     3072,
+     96,
+     96
+    ]
+   ]
+  },
+  "super_attack_left": {
+   "key": "super_attack_left",
+   "anim": "super_attack",
+   "direction": "left",
+   "layer": "full",
+   "col": 16,
+   "row": 32,
+   "frames": 8,
+   "fps": 16,
+   "loop": false,
+   "description": "Super : rafale de cinq projectiles en éventail",
+   "x": 1536,
+   "y": 3072,
+   "rects": [
+    [
+     1536,
+     3072,
+     96,
+     96
+    ],
+    [
+     1632,
+     3072,
+     96,
+     96
+    ],
+    [
+     1728,
+     3072,
+     96,
+     96
+    ],
+    [
+     1824,
+     3072,
+     96,
+     96
+    ],
+    [
+     1920,
+     3072,
+     96,
+     96
+    ],
+    [
+     2016,
+     3072,
+     96,
+     96
+    ],
+    [
+     2112,
+     3072,
+     96,
+     96
+    ],
+    [
+     2208,
+     3072,
+     96,
+     96
+    ]
+   ]
+  },
+  "super_attack_up_left": {
+   "key": "super_attack_up_left",
+   "anim": "super_attack",
+   "direction": "up_left",
+   "layer": "full",
+   "col": 24,
+   "row": 32,
+   "frames": 8,
+   "fps": 16,
+   "loop": false,
+   "description": "Super : rafale de cinq projectiles en éventail",
+   "x": 2304,
+   "y": 3072,
+   "rects": [
+    [
+     2304,
+     3072,
+     96,
+     96
+    ],
+    [
+     2400,
+     3072,
+     96,
+     96
+    ],
+    [
+     2496,
+     3072,
+     96,
+     96
+    ],
+    [
+     2592,
+     3072,
+     96,
+     96
+    ],
+    [
+     2688,
+     3072,
+     96,
+     96
+    ],
+    [
+     2784,
+     3072,
+     96,
+     96
+    ],
+    [
+     2880,
+     3072,
+     96,
+     96
+    ],
+    [
+     2976,
+     3072,
+     96,
+     96
+    ]
+   ]
+  },
+  "super_attack_up": {
+   "key": "super_attack_up",
+   "anim": "super_attack",
+   "direction": "up",
+   "layer": "full",
+   "col": 0,
+   "row": 33,
+   "frames": 8,
+   "fps": 16,
+   "loop": false,
+   "description": "Super : rafale de cinq projectiles en éventail",
+   "x": 0,
+   "y": 3168,
+   "rects": [
+    [
+     0,
+     3168,
+     96,
+     96
+    ],
+    [
+     96,
+     3168,
+     96,
+     96
+    ],
+    [
+     192,
+     3168,
+     96,
+     96
+    ],
+    [
+     288,
+     3168,
+     96,
+     96
+    ],
+    [
+     384,
+     3168,
+     96,
+     96
+    ],
+    [
+     480,
+     3168,
+     96,
+     96
+    ],
+    [
+     576,
+     3168,
+     96,
+     96
+    ],
+    [
+     672,
+     3168,
+     96,
+     96
+    ]
+   ]
+  },
+  "super_attack_up_right": {
+   "key": "super_attack_up_right",
+   "anim": "super_attack",
+   "direction": "up_right",
+   "layer": "full",
+   "col": 8,
+   "row": 33,
+   "frames": 8,
+   "fps": 16,
+   "loop": false,
+   "description": "Super : rafale de cinq projectiles en éventail",
+   "x": 768,
+   "y": 3168,
+   "rects": [
+    [
+     768,
+     3168,
+     96,
+     96
+    ],
+    [
+     864,
+     3168,
+     96,
+     96
+    ],
+    [
+     960,
+     3168,
+     96,
+     96
+    ],
+    [
+     1056,
+     3168,
+     96,
+     96
+    ],
+    [
+     1152,
+     3168,
+     96,
+     96
+    ],
+    [
+     1248,
+     3168,
+     96,
+     96
+    ],
+    [
+     1344,
+     3168,
+     96,
+     96
+    ],
+    [
+     1440,
+     3168,
+     96,
+     96
+    ]
+   ]
+  },
+  "super_attack_right": {
+   "key": "super_attack_right",
+   "anim": "super_attack",
+   "direction": "right",
+   "layer": "full",
+   "col": 16,
+   "row": 33,
+   "frames": 8,
+   "fps": 16,
+   "loop": false,
+   "description": "Super : rafale de cinq projectiles en éventail",
+   "x": 1536,
+   "y": 3168,
+   "rects": [
+    [
+     1536,
+     3168,
+     96,
+     96
+    ],
+    [
+     1632,
+     3168,
+     96,
+     96
+    ],
+    [
+     1728,
+     3168,
+     96,
+     96
+    ],
+    [
+     1824,
+     3168,
+     96,
+     96
+    ],
+    [
+     1920,
+     3168,
+     96,
+     96
+    ],
+    [
+     2016,
+     3168,
+     96,
+     96
+    ],
+    [
+     2112,
+     3168,
+     96,
+     96
+    ],
+    [
+     2208,
+     3168,
+     96,
+     96
+    ]
+   ]
+  },
+  "super_attack_down_right": {
+   "key": "super_attack_down_right",
+   "anim": "super_attack",
+   "direction": "down_right",
+   "layer": "full",
+   "col": 24,
+   "row": 33,
+   "frames": 8,
+   "fps": 16,
+   "loop": false,
+   "description": "Super : rafale de cinq projectiles en éventail",
+   "x": 2304,
+   "y": 3168,
+   "rects": [
+    [
+     2304,
+     3168,
+     96,
+     96
+    ],
+    [
+     2400,
+     3168,
+     96,
+     96
+    ],
+    [
+     2496,
+     3168,
+     96,
+     96
+    ],
+    [
+     2592,
+     3168,
+     96,
+     96
+    ],
+    [
+     2688,
+     3168,
+     96,
+     96
+    ],
+    [
+     2784,
+     3168,
+     96,
+     96
+    ],
+    [
+     2880,
+     3168,
+     96,
+     96
+    ],
+    [
+     2976,
+     3168,
+     96,
+     96
+    ]
+   ]
+  },
+  "super_recovery_down": {
+   "key": "super_recovery_down",
+   "anim": "super_recovery",
+   "direction": "down",
+   "layer": "full",
+   "col": 0,
+   "row": 34,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "description": "Récupération après le super",
+   "x": 0,
+   "y": 3264,
+   "rects": [
+    [
+     0,
+     3264,
+     96,
+     96
+    ],
+    [
+     96,
+     3264,
+     96,
+     96
+    ],
+    [
+     192,
+     3264,
+     96,
+     96
+    ],
+    [
+     288,
+     3264,
+     96,
+     96
+    ],
+    [
+     384,
+     3264,
+     96,
+     96
+    ],
+    [
+     480,
+     3264,
+     96,
+     96
+    ]
+   ]
+  },
+  "super_recovery_down_left": {
+   "key": "super_recovery_down_left",
+   "anim": "super_recovery",
+   "direction": "down_left",
+   "layer": "full",
+   "col": 6,
+   "row": 34,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "description": "Récupération après le super",
+   "x": 576,
+   "y": 3264,
+   "rects": [
+    [
+     576,
+     3264,
+     96,
+     96
+    ],
+    [
+     672,
+     3264,
+     96,
+     96
+    ],
+    [
+     768,
+     3264,
+     96,
+     96
+    ],
+    [
+     864,
+     3264,
+     96,
+     96
+    ],
+    [
+     960,
+     3264,
+     96,
+     96
+    ],
+    [
+     1056,
+     3264,
+     96,
+     96
+    ]
+   ]
+  },
+  "super_recovery_left": {
+   "key": "super_recovery_left",
+   "anim": "super_recovery",
+   "direction": "left",
+   "layer": "full",
+   "col": 12,
+   "row": 34,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "description": "Récupération après le super",
+   "x": 1152,
+   "y": 3264,
+   "rects": [
+    [
+     1152,
+     3264,
+     96,
+     96
+    ],
+    [
+     1248,
+     3264,
+     96,
+     96
+    ],
+    [
+     1344,
+     3264,
+     96,
+     96
+    ],
+    [
+     1440,
+     3264,
+     96,
+     96
+    ],
+    [
+     1536,
+     3264,
+     96,
+     96
+    ],
+    [
+     1632,
+     3264,
+     96,
+     96
+    ]
+   ]
+  },
+  "super_recovery_up_left": {
+   "key": "super_recovery_up_left",
+   "anim": "super_recovery",
+   "direction": "up_left",
+   "layer": "full",
+   "col": 18,
+   "row": 34,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "description": "Récupération après le super",
+   "x": 1728,
+   "y": 3264,
+   "rects": [
+    [
+     1728,
+     3264,
+     96,
+     96
+    ],
+    [
+     1824,
+     3264,
+     96,
+     96
+    ],
+    [
+     1920,
+     3264,
+     96,
+     96
+    ],
+    [
+     2016,
+     3264,
+     96,
+     96
+    ],
+    [
+     2112,
+     3264,
+     96,
+     96
+    ],
+    [
+     2208,
+     3264,
+     96,
+     96
+    ]
+   ]
+  },
+  "super_recovery_up": {
+   "key": "super_recovery_up",
+   "anim": "super_recovery",
+   "direction": "up",
+   "layer": "full",
+   "col": 24,
+   "row": 34,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "description": "Récupération après le super",
+   "x": 2304,
+   "y": 3264,
+   "rects": [
+    [
+     2304,
+     3264,
+     96,
+     96
+    ],
+    [
+     2400,
+     3264,
+     96,
+     96
+    ],
+    [
+     2496,
+     3264,
+     96,
+     96
+    ],
+    [
+     2592,
+     3264,
+     96,
+     96
+    ],
+    [
+     2688,
+     3264,
+     96,
+     96
+    ],
+    [
+     2784,
+     3264,
+     96,
+     96
+    ]
+   ]
+  },
+  "super_recovery_up_right": {
+   "key": "super_recovery_up_right",
+   "anim": "super_recovery",
+   "direction": "up_right",
+   "layer": "full",
+   "col": 0,
+   "row": 35,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "description": "Récupération après le super",
+   "x": 0,
+   "y": 3360,
+   "rects": [
+    [
+     0,
+     3360,
+     96,
+     96
+    ],
+    [
+     96,
+     3360,
+     96,
+     96
+    ],
+    [
+     192,
+     3360,
+     96,
+     96
+    ],
+    [
+     288,
+     3360,
+     96,
+     96
+    ],
+    [
+     384,
+     3360,
+     96,
+     96
+    ],
+    [
+     480,
+     3360,
+     96,
+     96
+    ]
+   ]
+  },
+  "super_recovery_right": {
+   "key": "super_recovery_right",
+   "anim": "super_recovery",
+   "direction": "right",
+   "layer": "full",
+   "col": 6,
+   "row": 35,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "description": "Récupération après le super",
+   "x": 576,
+   "y": 3360,
+   "rects": [
+    [
+     576,
+     3360,
+     96,
+     96
+    ],
+    [
+     672,
+     3360,
+     96,
+     96
+    ],
+    [
+     768,
+     3360,
+     96,
+     96
+    ],
+    [
+     864,
+     3360,
+     96,
+     96
+    ],
+    [
+     960,
+     3360,
+     96,
+     96
+    ],
+    [
+     1056,
+     3360,
+     96,
+     96
+    ]
+   ]
+  },
+  "super_recovery_down_right": {
+   "key": "super_recovery_down_right",
+   "anim": "super_recovery",
+   "direction": "down_right",
+   "layer": "full",
+   "col": 12,
+   "row": 35,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "description": "Récupération après le super",
+   "x": 1152,
+   "y": 3360,
+   "rects": [
+    [
+     1152,
+     3360,
+     96,
+     96
+    ],
+    [
+     1248,
+     3360,
+     96,
+     96
+    ],
+    [
+     1344,
+     3360,
+     96,
+     96
+    ],
+    [
+     1440,
+     3360,
+     96,
+     96
+    ],
+    [
+     1536,
+     3360,
+     96,
+     96
+    ],
+    [
+     1632,
+     3360,
+     96,
+     96
+    ]
+   ]
+  },
+  "death_down": {
+   "key": "death_down",
+   "anim": "death",
+   "direction": "down",
+   "layer": "full",
+   "col": 0,
+   "row": 36,
+   "frames": 12,
+   "fps": 14,
+   "loop": false,
+   "description": "Élimination : touché, recule, tombe sur le dos (garder la dernière image)",
+   "x": 0,
+   "y": 3456,
+   "rects": [
+    [
+     0,
+     3456,
+     96,
+     96
+    ],
+    [
+     96,
+     3456,
+     96,
+     96
+    ],
+    [
+     192,
+     3456,
+     96,
+     96
+    ],
+    [
+     288,
+     3456,
+     96,
+     96
+    ],
+    [
+     384,
+     3456,
+     96,
+     96
+    ],
+    [
+     480,
+     3456,
+     96,
+     96
+    ],
+    [
+     576,
+     3456,
+     96,
+     96
+    ],
+    [
+     672,
+     3456,
+     96,
+     96
+    ],
+    [
+     768,
+     3456,
+     96,
+     96
+    ],
+    [
+     864,
+     3456,
+     96,
+     96
+    ],
+    [
+     960,
+     3456,
+     96,
+     96
+    ],
+    [
+     1056,
+     3456,
+     96,
+     96
+    ]
+   ]
+  },
+  "death_down_left": {
+   "key": "death_down_left",
+   "anim": "death",
+   "direction": "down_left",
+   "layer": "full",
+   "col": 12,
+   "row": 36,
+   "frames": 12,
+   "fps": 14,
+   "loop": false,
+   "description": "Élimination : touché, recule, tombe sur le dos (garder la dernière image)",
+   "x": 1152,
+   "y": 3456,
+   "rects": [
+    [
+     1152,
+     3456,
+     96,
+     96
+    ],
+    [
+     1248,
+     3456,
+     96,
+     96
+    ],
+    [
+     1344,
+     3456,
+     96,
+     96
+    ],
+    [
+     1440,
+     3456,
+     96,
+     96
+    ],
+    [
+     1536,
+     3456,
+     96,
+     96
+    ],
+    [
+     1632,
+     3456,
+     96,
+     96
+    ],
+    [
+     1728,
+     3456,
+     96,
+     96
+    ],
+    [
+     1824,
+     3456,
+     96,
+     96
+    ],
+    [
+     1920,
+     3456,
+     96,
+     96
+    ],
+    [
+     2016,
+     3456,
+     96,
+     96
+    ],
+    [
+     2112,
+     3456,
+     96,
+     96
+    ],
+    [
+     2208,
+     3456,
+     96,
+     96
+    ]
+   ]
+  },
+  "death_left": {
+   "key": "death_left",
+   "anim": "death",
+   "direction": "left",
+   "layer": "full",
+   "col": 0,
+   "row": 37,
+   "frames": 12,
+   "fps": 14,
+   "loop": false,
+   "description": "Élimination : touché, recule, tombe sur le dos (garder la dernière image)",
+   "x": 0,
+   "y": 3552,
+   "rects": [
+    [
+     0,
+     3552,
+     96,
+     96
+    ],
+    [
+     96,
+     3552,
+     96,
+     96
+    ],
+    [
+     192,
+     3552,
+     96,
+     96
+    ],
+    [
+     288,
+     3552,
+     96,
+     96
+    ],
+    [
+     384,
+     3552,
+     96,
+     96
+    ],
+    [
+     480,
+     3552,
+     96,
+     96
+    ],
+    [
+     576,
+     3552,
+     96,
+     96
+    ],
+    [
+     672,
+     3552,
+     96,
+     96
+    ],
+    [
+     768,
+     3552,
+     96,
+     96
+    ],
+    [
+     864,
+     3552,
+     96,
+     96
+    ],
+    [
+     960,
+     3552,
+     96,
+     96
+    ],
+    [
+     1056,
+     3552,
+     96,
+     96
+    ]
+   ]
+  },
+  "death_up_left": {
+   "key": "death_up_left",
+   "anim": "death",
+   "direction": "up_left",
+   "layer": "full",
+   "col": 12,
+   "row": 37,
+   "frames": 12,
+   "fps": 14,
+   "loop": false,
+   "description": "Élimination : touché, recule, tombe sur le dos (garder la dernière image)",
+   "x": 1152,
+   "y": 3552,
+   "rects": [
+    [
+     1152,
+     3552,
+     96,
+     96
+    ],
+    [
+     1248,
+     3552,
+     96,
+     96
+    ],
+    [
+     1344,
+     3552,
+     96,
+     96
+    ],
+    [
+     1440,
+     3552,
+     96,
+     96
+    ],
+    [
+     1536,
+     3552,
+     96,
+     96
+    ],
+    [
+     1632,
+     3552,
+     96,
+     96
+    ],
+    [
+     1728,
+     3552,
+     96,
+     96
+    ],
+    [
+     1824,
+     3552,
+     96,
+     96
+    ],
+    [
+     1920,
+     3552,
+     96,
+     96
+    ],
+    [
+     2016,
+     3552,
+     96,
+     96
+    ],
+    [
+     2112,
+     3552,
+     96,
+     96
+    ],
+    [
+     2208,
+     3552,
+     96,
+     96
+    ]
+   ]
+  },
+  "death_up": {
+   "key": "death_up",
+   "anim": "death",
+   "direction": "up",
+   "layer": "full",
+   "col": 0,
+   "row": 38,
+   "frames": 12,
+   "fps": 14,
+   "loop": false,
+   "description": "Élimination : touché, recule, tombe sur le dos (garder la dernière image)",
+   "x": 0,
+   "y": 3648,
+   "rects": [
+    [
+     0,
+     3648,
+     96,
+     96
+    ],
+    [
+     96,
+     3648,
+     96,
+     96
+    ],
+    [
+     192,
+     3648,
+     96,
+     96
+    ],
+    [
+     288,
+     3648,
+     96,
+     96
+    ],
+    [
+     384,
+     3648,
+     96,
+     96
+    ],
+    [
+     480,
+     3648,
+     96,
+     96
+    ],
+    [
+     576,
+     3648,
+     96,
+     96
+    ],
+    [
+     672,
+     3648,
+     96,
+     96
+    ],
+    [
+     768,
+     3648,
+     96,
+     96
+    ],
+    [
+     864,
+     3648,
+     96,
+     96
+    ],
+    [
+     960,
+     3648,
+     96,
+     96
+    ],
+    [
+     1056,
+     3648,
+     96,
+     96
+    ]
+   ]
+  },
+  "death_up_right": {
+   "key": "death_up_right",
+   "anim": "death",
+   "direction": "up_right",
+   "layer": "full",
+   "col": 12,
+   "row": 38,
+   "frames": 12,
+   "fps": 14,
+   "loop": false,
+   "description": "Élimination : touché, recule, tombe sur le dos (garder la dernière image)",
+   "x": 1152,
+   "y": 3648,
+   "rects": [
+    [
+     1152,
+     3648,
+     96,
+     96
+    ],
+    [
+     1248,
+     3648,
+     96,
+     96
+    ],
+    [
+     1344,
+     3648,
+     96,
+     96
+    ],
+    [
+     1440,
+     3648,
+     96,
+     96
+    ],
+    [
+     1536,
+     3648,
+     96,
+     96
+    ],
+    [
+     1632,
+     3648,
+     96,
+     96
+    ],
+    [
+     1728,
+     3648,
+     96,
+     96
+    ],
+    [
+     1824,
+     3648,
+     96,
+     96
+    ],
+    [
+     1920,
+     3648,
+     96,
+     96
+    ],
+    [
+     2016,
+     3648,
+     96,
+     96
+    ],
+    [
+     2112,
+     3648,
+     96,
+     96
+    ],
+    [
+     2208,
+     3648,
+     96,
+     96
+    ]
+   ]
+  },
+  "death_right": {
+   "key": "death_right",
+   "anim": "death",
+   "direction": "right",
+   "layer": "full",
+   "col": 0,
+   "row": 39,
+   "frames": 12,
+   "fps": 14,
+   "loop": false,
+   "description": "Élimination : touché, recule, tombe sur le dos (garder la dernière image)",
+   "x": 0,
+   "y": 3744,
+   "rects": [
+    [
+     0,
+     3744,
+     96,
+     96
+    ],
+    [
+     96,
+     3744,
+     96,
+     96
+    ],
+    [
+     192,
+     3744,
+     96,
+     96
+    ],
+    [
+     288,
+     3744,
+     96,
+     96
+    ],
+    [
+     384,
+     3744,
+     96,
+     96
+    ],
+    [
+     480,
+     3744,
+     96,
+     96
+    ],
+    [
+     576,
+     3744,
+     96,
+     96
+    ],
+    [
+     672,
+     3744,
+     96,
+     96
+    ],
+    [
+     768,
+     3744,
+     96,
+     96
+    ],
+    [
+     864,
+     3744,
+     96,
+     96
+    ],
+    [
+     960,
+     3744,
+     96,
+     96
+    ],
+    [
+     1056,
+     3744,
+     96,
+     96
+    ]
+   ]
+  },
+  "death_down_right": {
+   "key": "death_down_right",
+   "anim": "death",
+   "direction": "down_right",
+   "layer": "full",
+   "col": 12,
+   "row": 39,
+   "frames": 12,
+   "fps": 14,
+   "loop": false,
+   "description": "Élimination : touché, recule, tombe sur le dos (garder la dernière image)",
+   "x": 1152,
+   "y": 3744,
+   "rects": [
+    [
+     1152,
+     3744,
+     96,
+     96
+    ],
+    [
+     1248,
+     3744,
+     96,
+     96
+    ],
+    [
+     1344,
+     3744,
+     96,
+     96
+    ],
+    [
+     1440,
+     3744,
+     96,
+     96
+    ],
+    [
+     1536,
+     3744,
+     96,
+     96
+    ],
+    [
+     1632,
+     3744,
+     96,
+     96
+    ],
+    [
+     1728,
+     3744,
+     96,
+     96
+    ],
+    [
+     1824,
+     3744,
+     96,
+     96
+    ],
+    [
+     1920,
+     3744,
+     96,
+     96
+    ],
+    [
+     2016,
+     3744,
+     96,
+     96
+    ],
+    [
+     2112,
+     3744,
+     96,
+     96
+    ],
+    [
+     2208,
+     3744,
+     96,
+     96
+    ]
+   ]
+  },
+  "victory_down": {
+   "key": "victory_down",
+   "anim": "victory",
+   "direction": "down",
+   "layer": "full",
+   "col": 0,
+   "row": 40,
+   "frames": 12,
+   "fps": 10,
+   "loop": false,
+   "description": "Victoire : pistolet levé, poing qui bat la mesure (boucler sur les images 4 à 11)",
+   "loopFrom": 4,
+   "x": 0,
+   "y": 3840,
+   "rects": [
+    [
+     0,
+     3840,
+     96,
+     96
+    ],
+    [
+     96,
+     3840,
+     96,
+     96
+    ],
+    [
+     192,
+     3840,
+     96,
+     96
+    ],
+    [
+     288,
+     3840,
+     96,
+     96
+    ],
+    [
+     384,
+     3840,
+     96,
+     96
+    ],
+    [
+     480,
+     3840,
+     96,
+     96
+    ],
+    [
+     576,
+     3840,
+     96,
+     96
+    ],
+    [
+     672,
+     3840,
+     96,
+     96
+    ],
+    [
+     768,
+     3840,
+     96,
+     96
+    ],
+    [
+     864,
+     3840,
+     96,
+     96
+    ],
+    [
+     960,
+     3840,
+     96,
+     96
+    ],
+    [
+     1056,
+     3840,
+     96,
+     96
+    ]
+   ]
+  },
+  "defeat_down": {
+   "key": "defeat_down",
+   "anim": "defeat",
+   "direction": "down",
+   "layer": "full",
+   "col": 0,
+   "row": 41,
+   "frames": 10,
+   "fps": 8,
+   "loop": false,
+   "description": "Défaite : épaules qui tombent, tête basse (garder la dernière image)",
+   "x": 0,
+   "y": 3936,
+   "rects": [
+    [
+     0,
+     3936,
+     96,
+     96
+    ],
+    [
+     96,
+     3936,
+     96,
+     96
+    ],
+    [
+     192,
+     3936,
+     96,
+     96
+    ],
+    [
+     288,
+     3936,
+     96,
+     96
+    ],
+    [
+     384,
+     3936,
+     96,
+     96
+    ],
+    [
+     480,
+     3936,
+     96,
+     96
+    ],
+    [
+     576,
+     3936,
+     96,
+     96
+    ],
+    [
+     672,
+     3936,
+     96,
+     96
+    ],
+    [
+     768,
+     3936,
+     96,
+     96
+    ],
+    [
+     864,
+     3936,
+     96,
+     96
+    ]
+   ]
+  },
+  "legs_idle_down": {
+   "key": "legs_idle_down",
+   "anim": "legs_idle",
+   "direction": "down",
+   "layer": "lower",
+   "col": 0,
+   "row": 42,
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "description": "Couche JAMBES à l'arrêt (à combiner avec torso_*)",
+   "upperOffsetY": [
+    0,
+    -0.12,
+    -0.17,
+    -0.12,
+    0,
+    0.12,
+    0.17,
+    0.12
+   ],
+   "x": 0,
+   "y": 4032,
+   "rects": [
+    [
+     0,
+     4032,
+     96,
+     96
+    ],
+    [
+     96,
+     4032,
+     96,
+     96
+    ],
+    [
+     192,
+     4032,
+     96,
+     96
+    ],
+    [
+     288,
+     4032,
+     96,
+     96
+    ],
+    [
+     384,
+     4032,
+     96,
+     96
+    ],
+    [
+     480,
+     4032,
+     96,
+     96
+    ],
+    [
+     576,
+     4032,
+     96,
+     96
+    ],
+    [
+     672,
+     4032,
+     96,
+     96
+    ]
+   ]
+  },
+  "legs_idle_down_left": {
+   "key": "legs_idle_down_left",
+   "anim": "legs_idle",
+   "direction": "down_left",
+   "layer": "lower",
+   "col": 8,
+   "row": 42,
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "description": "Couche JAMBES à l'arrêt (à combiner avec torso_*)",
+   "upperOffsetY": [
+    0,
+    -0.12,
+    -0.17,
+    -0.12,
+    0,
+    0.12,
+    0.17,
+    0.12
+   ],
+   "x": 768,
+   "y": 4032,
+   "rects": [
+    [
+     768,
+     4032,
+     96,
+     96
+    ],
+    [
+     864,
+     4032,
+     96,
+     96
+    ],
+    [
+     960,
+     4032,
+     96,
+     96
+    ],
+    [
+     1056,
+     4032,
+     96,
+     96
+    ],
+    [
+     1152,
+     4032,
+     96,
+     96
+    ],
+    [
+     1248,
+     4032,
+     96,
+     96
+    ],
+    [
+     1344,
+     4032,
+     96,
+     96
+    ],
+    [
+     1440,
+     4032,
+     96,
+     96
+    ]
+   ]
+  },
+  "legs_idle_left": {
+   "key": "legs_idle_left",
+   "anim": "legs_idle",
+   "direction": "left",
+   "layer": "lower",
+   "col": 16,
+   "row": 42,
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "description": "Couche JAMBES à l'arrêt (à combiner avec torso_*)",
+   "upperOffsetY": [
+    0,
+    -0.12,
+    -0.17,
+    -0.12,
+    0,
+    0.12,
+    0.17,
+    0.12
+   ],
+   "x": 1536,
+   "y": 4032,
+   "rects": [
+    [
+     1536,
+     4032,
+     96,
+     96
+    ],
+    [
+     1632,
+     4032,
+     96,
+     96
+    ],
+    [
+     1728,
+     4032,
+     96,
+     96
+    ],
+    [
+     1824,
+     4032,
+     96,
+     96
+    ],
+    [
+     1920,
+     4032,
+     96,
+     96
+    ],
+    [
+     2016,
+     4032,
+     96,
+     96
+    ],
+    [
+     2112,
+     4032,
+     96,
+     96
+    ],
+    [
+     2208,
+     4032,
+     96,
+     96
+    ]
+   ]
+  },
+  "legs_idle_up_left": {
+   "key": "legs_idle_up_left",
+   "anim": "legs_idle",
+   "direction": "up_left",
+   "layer": "lower",
+   "col": 24,
+   "row": 42,
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "description": "Couche JAMBES à l'arrêt (à combiner avec torso_*)",
+   "upperOffsetY": [
+    0,
+    -0.12,
+    -0.17,
+    -0.12,
+    0,
+    0.12,
+    0.17,
+    0.12
+   ],
+   "x": 2304,
+   "y": 4032,
+   "rects": [
+    [
+     2304,
+     4032,
+     96,
+     96
+    ],
+    [
+     2400,
+     4032,
+     96,
+     96
+    ],
+    [
+     2496,
+     4032,
+     96,
+     96
+    ],
+    [
+     2592,
+     4032,
+     96,
+     96
+    ],
+    [
+     2688,
+     4032,
+     96,
+     96
+    ],
+    [
+     2784,
+     4032,
+     96,
+     96
+    ],
+    [
+     2880,
+     4032,
+     96,
+     96
+    ],
+    [
+     2976,
+     4032,
+     96,
+     96
+    ]
+   ]
+  },
+  "legs_idle_up": {
+   "key": "legs_idle_up",
+   "anim": "legs_idle",
+   "direction": "up",
+   "layer": "lower",
+   "col": 0,
+   "row": 43,
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "description": "Couche JAMBES à l'arrêt (à combiner avec torso_*)",
+   "upperOffsetY": [
+    0,
+    -0.12,
+    -0.17,
+    -0.12,
+    0,
+    0.12,
+    0.17,
+    0.12
+   ],
+   "x": 0,
+   "y": 4128,
+   "rects": [
+    [
+     0,
+     4128,
+     96,
+     96
+    ],
+    [
+     96,
+     4128,
+     96,
+     96
+    ],
+    [
+     192,
+     4128,
+     96,
+     96
+    ],
+    [
+     288,
+     4128,
+     96,
+     96
+    ],
+    [
+     384,
+     4128,
+     96,
+     96
+    ],
+    [
+     480,
+     4128,
+     96,
+     96
+    ],
+    [
+     576,
+     4128,
+     96,
+     96
+    ],
+    [
+     672,
+     4128,
+     96,
+     96
+    ]
+   ]
+  },
+  "legs_idle_up_right": {
+   "key": "legs_idle_up_right",
+   "anim": "legs_idle",
+   "direction": "up_right",
+   "layer": "lower",
+   "col": 8,
+   "row": 43,
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "description": "Couche JAMBES à l'arrêt (à combiner avec torso_*)",
+   "upperOffsetY": [
+    0,
+    -0.12,
+    -0.17,
+    -0.12,
+    0,
+    0.12,
+    0.17,
+    0.12
+   ],
+   "x": 768,
+   "y": 4128,
+   "rects": [
+    [
+     768,
+     4128,
+     96,
+     96
+    ],
+    [
+     864,
+     4128,
+     96,
+     96
+    ],
+    [
+     960,
+     4128,
+     96,
+     96
+    ],
+    [
+     1056,
+     4128,
+     96,
+     96
+    ],
+    [
+     1152,
+     4128,
+     96,
+     96
+    ],
+    [
+     1248,
+     4128,
+     96,
+     96
+    ],
+    [
+     1344,
+     4128,
+     96,
+     96
+    ],
+    [
+     1440,
+     4128,
+     96,
+     96
+    ]
+   ]
+  },
+  "legs_idle_right": {
+   "key": "legs_idle_right",
+   "anim": "legs_idle",
+   "direction": "right",
+   "layer": "lower",
+   "col": 16,
+   "row": 43,
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "description": "Couche JAMBES à l'arrêt (à combiner avec torso_*)",
+   "upperOffsetY": [
+    0,
+    -0.12,
+    -0.17,
+    -0.12,
+    0,
+    0.12,
+    0.17,
+    0.12
+   ],
+   "x": 1536,
+   "y": 4128,
+   "rects": [
+    [
+     1536,
+     4128,
+     96,
+     96
+    ],
+    [
+     1632,
+     4128,
+     96,
+     96
+    ],
+    [
+     1728,
+     4128,
+     96,
+     96
+    ],
+    [
+     1824,
+     4128,
+     96,
+     96
+    ],
+    [
+     1920,
+     4128,
+     96,
+     96
+    ],
+    [
+     2016,
+     4128,
+     96,
+     96
+    ],
+    [
+     2112,
+     4128,
+     96,
+     96
+    ],
+    [
+     2208,
+     4128,
+     96,
+     96
+    ]
+   ]
+  },
+  "legs_idle_down_right": {
+   "key": "legs_idle_down_right",
+   "anim": "legs_idle",
+   "direction": "down_right",
+   "layer": "lower",
+   "col": 24,
+   "row": 43,
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "description": "Couche JAMBES à l'arrêt (à combiner avec torso_*)",
+   "upperOffsetY": [
+    0,
+    -0.12,
+    -0.17,
+    -0.12,
+    0,
+    0.12,
+    0.17,
+    0.12
+   ],
+   "x": 2304,
+   "y": 4128,
+   "rects": [
+    [
+     2304,
+     4128,
+     96,
+     96
+    ],
+    [
+     2400,
+     4128,
+     96,
+     96
+    ],
+    [
+     2496,
+     4128,
+     96,
+     96
+    ],
+    [
+     2592,
+     4128,
+     96,
+     96
+    ],
+    [
+     2688,
+     4128,
+     96,
+     96
+    ],
+    [
+     2784,
+     4128,
+     96,
+     96
+    ],
+    [
+     2880,
+     4128,
+     96,
+     96
+    ],
+    [
+     2976,
+     4128,
+     96,
+     96
+    ]
+   ]
+  },
+  "legs_walk_down": {
+   "key": "legs_walk_down",
+   "anim": "legs_walk",
+   "direction": "down",
+   "layer": "lower",
+   "col": 0,
+   "row": 44,
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "description": "Couche JAMBES en marche (direction = déplacement)",
+   "upperOffsetY": [
+    -0.19,
+    0.08,
+    0.34,
+    0.08,
+    -0.19,
+    0.08,
+    0.34,
+    0.08
+   ],
+   "x": 0,
+   "y": 4224,
+   "rects": [
+    [
+     0,
+     4224,
+     96,
+     96
+    ],
+    [
+     96,
+     4224,
+     96,
+     96
+    ],
+    [
+     192,
+     4224,
+     96,
+     96
+    ],
+    [
+     288,
+     4224,
+     96,
+     96
+    ],
+    [
+     384,
+     4224,
+     96,
+     96
+    ],
+    [
+     480,
+     4224,
+     96,
+     96
+    ],
+    [
+     576,
+     4224,
+     96,
+     96
+    ],
+    [
+     672,
+     4224,
+     96,
+     96
+    ]
+   ]
+  },
+  "legs_walk_down_left": {
+   "key": "legs_walk_down_left",
+   "anim": "legs_walk",
+   "direction": "down_left",
+   "layer": "lower",
+   "col": 8,
+   "row": 44,
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "description": "Couche JAMBES en marche (direction = déplacement)",
+   "upperOffsetY": [
+    -0.19,
+    0.08,
+    0.34,
+    0.08,
+    -0.19,
+    0.08,
+    0.34,
+    0.08
+   ],
+   "x": 768,
+   "y": 4224,
+   "rects": [
+    [
+     768,
+     4224,
+     96,
+     96
+    ],
+    [
+     864,
+     4224,
+     96,
+     96
+    ],
+    [
+     960,
+     4224,
+     96,
+     96
+    ],
+    [
+     1056,
+     4224,
+     96,
+     96
+    ],
+    [
+     1152,
+     4224,
+     96,
+     96
+    ],
+    [
+     1248,
+     4224,
+     96,
+     96
+    ],
+    [
+     1344,
+     4224,
+     96,
+     96
+    ],
+    [
+     1440,
+     4224,
+     96,
+     96
+    ]
+   ]
+  },
+  "legs_walk_left": {
+   "key": "legs_walk_left",
+   "anim": "legs_walk",
+   "direction": "left",
+   "layer": "lower",
+   "col": 16,
+   "row": 44,
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "description": "Couche JAMBES en marche (direction = déplacement)",
+   "upperOffsetY": [
+    -0.19,
+    0.08,
+    0.34,
+    0.08,
+    -0.19,
+    0.08,
+    0.34,
+    0.08
+   ],
+   "x": 1536,
+   "y": 4224,
+   "rects": [
+    [
+     1536,
+     4224,
+     96,
+     96
+    ],
+    [
+     1632,
+     4224,
+     96,
+     96
+    ],
+    [
+     1728,
+     4224,
+     96,
+     96
+    ],
+    [
+     1824,
+     4224,
+     96,
+     96
+    ],
+    [
+     1920,
+     4224,
+     96,
+     96
+    ],
+    [
+     2016,
+     4224,
+     96,
+     96
+    ],
+    [
+     2112,
+     4224,
+     96,
+     96
+    ],
+    [
+     2208,
+     4224,
+     96,
+     96
+    ]
+   ]
+  },
+  "legs_walk_up_left": {
+   "key": "legs_walk_up_left",
+   "anim": "legs_walk",
+   "direction": "up_left",
+   "layer": "lower",
+   "col": 24,
+   "row": 44,
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "description": "Couche JAMBES en marche (direction = déplacement)",
+   "upperOffsetY": [
+    -0.19,
+    0.08,
+    0.34,
+    0.08,
+    -0.19,
+    0.08,
+    0.34,
+    0.08
+   ],
+   "x": 2304,
+   "y": 4224,
+   "rects": [
+    [
+     2304,
+     4224,
+     96,
+     96
+    ],
+    [
+     2400,
+     4224,
+     96,
+     96
+    ],
+    [
+     2496,
+     4224,
+     96,
+     96
+    ],
+    [
+     2592,
+     4224,
+     96,
+     96
+    ],
+    [
+     2688,
+     4224,
+     96,
+     96
+    ],
+    [
+     2784,
+     4224,
+     96,
+     96
+    ],
+    [
+     2880,
+     4224,
+     96,
+     96
+    ],
+    [
+     2976,
+     4224,
+     96,
+     96
+    ]
+   ]
+  },
+  "legs_walk_up": {
+   "key": "legs_walk_up",
+   "anim": "legs_walk",
+   "direction": "up",
+   "layer": "lower",
+   "col": 0,
+   "row": 45,
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "description": "Couche JAMBES en marche (direction = déplacement)",
+   "upperOffsetY": [
+    -0.19,
+    0.08,
+    0.34,
+    0.08,
+    -0.19,
+    0.08,
+    0.34,
+    0.08
+   ],
+   "x": 0,
+   "y": 4320,
+   "rects": [
+    [
+     0,
+     4320,
+     96,
+     96
+    ],
+    [
+     96,
+     4320,
+     96,
+     96
+    ],
+    [
+     192,
+     4320,
+     96,
+     96
+    ],
+    [
+     288,
+     4320,
+     96,
+     96
+    ],
+    [
+     384,
+     4320,
+     96,
+     96
+    ],
+    [
+     480,
+     4320,
+     96,
+     96
+    ],
+    [
+     576,
+     4320,
+     96,
+     96
+    ],
+    [
+     672,
+     4320,
+     96,
+     96
+    ]
+   ]
+  },
+  "legs_walk_up_right": {
+   "key": "legs_walk_up_right",
+   "anim": "legs_walk",
+   "direction": "up_right",
+   "layer": "lower",
+   "col": 8,
+   "row": 45,
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "description": "Couche JAMBES en marche (direction = déplacement)",
+   "upperOffsetY": [
+    -0.19,
+    0.08,
+    0.34,
+    0.08,
+    -0.19,
+    0.08,
+    0.34,
+    0.08
+   ],
+   "x": 768,
+   "y": 4320,
+   "rects": [
+    [
+     768,
+     4320,
+     96,
+     96
+    ],
+    [
+     864,
+     4320,
+     96,
+     96
+    ],
+    [
+     960,
+     4320,
+     96,
+     96
+    ],
+    [
+     1056,
+     4320,
+     96,
+     96
+    ],
+    [
+     1152,
+     4320,
+     96,
+     96
+    ],
+    [
+     1248,
+     4320,
+     96,
+     96
+    ],
+    [
+     1344,
+     4320,
+     96,
+     96
+    ],
+    [
+     1440,
+     4320,
+     96,
+     96
+    ]
+   ]
+  },
+  "legs_walk_right": {
+   "key": "legs_walk_right",
+   "anim": "legs_walk",
+   "direction": "right",
+   "layer": "lower",
+   "col": 16,
+   "row": 45,
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "description": "Couche JAMBES en marche (direction = déplacement)",
+   "upperOffsetY": [
+    -0.19,
+    0.08,
+    0.34,
+    0.08,
+    -0.19,
+    0.08,
+    0.34,
+    0.08
+   ],
+   "x": 1536,
+   "y": 4320,
+   "rects": [
+    [
+     1536,
+     4320,
+     96,
+     96
+    ],
+    [
+     1632,
+     4320,
+     96,
+     96
+    ],
+    [
+     1728,
+     4320,
+     96,
+     96
+    ],
+    [
+     1824,
+     4320,
+     96,
+     96
+    ],
+    [
+     1920,
+     4320,
+     96,
+     96
+    ],
+    [
+     2016,
+     4320,
+     96,
+     96
+    ],
+    [
+     2112,
+     4320,
+     96,
+     96
+    ],
+    [
+     2208,
+     4320,
+     96,
+     96
+    ]
+   ]
+  },
+  "legs_walk_down_right": {
+   "key": "legs_walk_down_right",
+   "anim": "legs_walk",
+   "direction": "down_right",
+   "layer": "lower",
+   "col": 24,
+   "row": 45,
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "description": "Couche JAMBES en marche (direction = déplacement)",
+   "upperOffsetY": [
+    -0.19,
+    0.08,
+    0.34,
+    0.08,
+    -0.19,
+    0.08,
+    0.34,
+    0.08
+   ],
+   "x": 2304,
+   "y": 4320,
+   "rects": [
+    [
+     2304,
+     4320,
+     96,
+     96
+    ],
+    [
+     2400,
+     4320,
+     96,
+     96
+    ],
+    [
+     2496,
+     4320,
+     96,
+     96
+    ],
+    [
+     2592,
+     4320,
+     96,
+     96
+    ],
+    [
+     2688,
+     4320,
+     96,
+     96
+    ],
+    [
+     2784,
+     4320,
+     96,
+     96
+    ],
+    [
+     2880,
+     4320,
+     96,
+     96
+    ],
+    [
+     2976,
+     4320,
+     96,
+     96
+    ]
+   ]
+  },
+  "legs_run_down": {
+   "key": "legs_run_down",
+   "anim": "legs_run",
+   "direction": "down",
+   "layer": "lower",
+   "col": 0,
+   "row": 46,
+   "frames": 8,
+   "fps": 14,
+   "loop": true,
+   "description": "Couche JAMBES en course (direction = déplacement)",
+   "upperOffsetY": [
+    -0.23,
+    0.34,
+    0.91,
+    0.34,
+    -0.23,
+    0.34,
+    0.91,
+    0.34
+   ],
+   "x": 0,
+   "y": 4416,
+   "rects": [
+    [
+     0,
+     4416,
+     96,
+     96
+    ],
+    [
+     96,
+     4416,
+     96,
+     96
+    ],
+    [
+     192,
+     4416,
+     96,
+     96
+    ],
+    [
+     288,
+     4416,
+     96,
+     96
+    ],
+    [
+     384,
+     4416,
+     96,
+     96
+    ],
+    [
+     480,
+     4416,
+     96,
+     96
+    ],
+    [
+     576,
+     4416,
+     96,
+     96
+    ],
+    [
+     672,
+     4416,
+     96,
+     96
+    ]
+   ]
+  },
+  "legs_run_down_left": {
+   "key": "legs_run_down_left",
+   "anim": "legs_run",
+   "direction": "down_left",
+   "layer": "lower",
+   "col": 8,
+   "row": 46,
+   "frames": 8,
+   "fps": 14,
+   "loop": true,
+   "description": "Couche JAMBES en course (direction = déplacement)",
+   "upperOffsetY": [
+    -0.23,
+    0.34,
+    0.91,
+    0.34,
+    -0.23,
+    0.34,
+    0.91,
+    0.34
+   ],
+   "x": 768,
+   "y": 4416,
+   "rects": [
+    [
+     768,
+     4416,
+     96,
+     96
+    ],
+    [
+     864,
+     4416,
+     96,
+     96
+    ],
+    [
+     960,
+     4416,
+     96,
+     96
+    ],
+    [
+     1056,
+     4416,
+     96,
+     96
+    ],
+    [
+     1152,
+     4416,
+     96,
+     96
+    ],
+    [
+     1248,
+     4416,
+     96,
+     96
+    ],
+    [
+     1344,
+     4416,
+     96,
+     96
+    ],
+    [
+     1440,
+     4416,
+     96,
+     96
+    ]
+   ]
+  },
+  "legs_run_left": {
+   "key": "legs_run_left",
+   "anim": "legs_run",
+   "direction": "left",
+   "layer": "lower",
+   "col": 16,
+   "row": 46,
+   "frames": 8,
+   "fps": 14,
+   "loop": true,
+   "description": "Couche JAMBES en course (direction = déplacement)",
+   "upperOffsetY": [
+    -0.23,
+    0.34,
+    0.91,
+    0.34,
+    -0.23,
+    0.34,
+    0.91,
+    0.34
+   ],
+   "x": 1536,
+   "y": 4416,
+   "rects": [
+    [
+     1536,
+     4416,
+     96,
+     96
+    ],
+    [
+     1632,
+     4416,
+     96,
+     96
+    ],
+    [
+     1728,
+     4416,
+     96,
+     96
+    ],
+    [
+     1824,
+     4416,
+     96,
+     96
+    ],
+    [
+     1920,
+     4416,
+     96,
+     96
+    ],
+    [
+     2016,
+     4416,
+     96,
+     96
+    ],
+    [
+     2112,
+     4416,
+     96,
+     96
+    ],
+    [
+     2208,
+     4416,
+     96,
+     96
+    ]
+   ]
+  },
+  "legs_run_up_left": {
+   "key": "legs_run_up_left",
+   "anim": "legs_run",
+   "direction": "up_left",
+   "layer": "lower",
+   "col": 24,
+   "row": 46,
+   "frames": 8,
+   "fps": 14,
+   "loop": true,
+   "description": "Couche JAMBES en course (direction = déplacement)",
+   "upperOffsetY": [
+    -0.23,
+    0.34,
+    0.91,
+    0.34,
+    -0.23,
+    0.34,
+    0.91,
+    0.34
+   ],
+   "x": 2304,
+   "y": 4416,
+   "rects": [
+    [
+     2304,
+     4416,
+     96,
+     96
+    ],
+    [
+     2400,
+     4416,
+     96,
+     96
+    ],
+    [
+     2496,
+     4416,
+     96,
+     96
+    ],
+    [
+     2592,
+     4416,
+     96,
+     96
+    ],
+    [
+     2688,
+     4416,
+     96,
+     96
+    ],
+    [
+     2784,
+     4416,
+     96,
+     96
+    ],
+    [
+     2880,
+     4416,
+     96,
+     96
+    ],
+    [
+     2976,
+     4416,
+     96,
+     96
+    ]
+   ]
+  },
+  "legs_run_up": {
+   "key": "legs_run_up",
+   "anim": "legs_run",
+   "direction": "up",
+   "layer": "lower",
+   "col": 0,
+   "row": 47,
+   "frames": 8,
+   "fps": 14,
+   "loop": true,
+   "description": "Couche JAMBES en course (direction = déplacement)",
+   "upperOffsetY": [
+    -0.23,
+    0.34,
+    0.91,
+    0.34,
+    -0.23,
+    0.34,
+    0.91,
+    0.34
+   ],
+   "x": 0,
+   "y": 4512,
+   "rects": [
+    [
+     0,
+     4512,
+     96,
+     96
+    ],
+    [
+     96,
+     4512,
+     96,
+     96
+    ],
+    [
+     192,
+     4512,
+     96,
+     96
+    ],
+    [
+     288,
+     4512,
+     96,
+     96
+    ],
+    [
+     384,
+     4512,
+     96,
+     96
+    ],
+    [
+     480,
+     4512,
+     96,
+     96
+    ],
+    [
+     576,
+     4512,
+     96,
+     96
+    ],
+    [
+     672,
+     4512,
+     96,
+     96
+    ]
+   ]
+  },
+  "legs_run_up_right": {
+   "key": "legs_run_up_right",
+   "anim": "legs_run",
+   "direction": "up_right",
+   "layer": "lower",
+   "col": 8,
+   "row": 47,
+   "frames": 8,
+   "fps": 14,
+   "loop": true,
+   "description": "Couche JAMBES en course (direction = déplacement)",
+   "upperOffsetY": [
+    -0.23,
+    0.34,
+    0.91,
+    0.34,
+    -0.23,
+    0.34,
+    0.91,
+    0.34
+   ],
+   "x": 768,
+   "y": 4512,
+   "rects": [
+    [
+     768,
+     4512,
+     96,
+     96
+    ],
+    [
+     864,
+     4512,
+     96,
+     96
+    ],
+    [
+     960,
+     4512,
+     96,
+     96
+    ],
+    [
+     1056,
+     4512,
+     96,
+     96
+    ],
+    [
+     1152,
+     4512,
+     96,
+     96
+    ],
+    [
+     1248,
+     4512,
+     96,
+     96
+    ],
+    [
+     1344,
+     4512,
+     96,
+     96
+    ],
+    [
+     1440,
+     4512,
+     96,
+     96
+    ]
+   ]
+  },
+  "legs_run_right": {
+   "key": "legs_run_right",
+   "anim": "legs_run",
+   "direction": "right",
+   "layer": "lower",
+   "col": 16,
+   "row": 47,
+   "frames": 8,
+   "fps": 14,
+   "loop": true,
+   "description": "Couche JAMBES en course (direction = déplacement)",
+   "upperOffsetY": [
+    -0.23,
+    0.34,
+    0.91,
+    0.34,
+    -0.23,
+    0.34,
+    0.91,
+    0.34
+   ],
+   "x": 1536,
+   "y": 4512,
+   "rects": [
+    [
+     1536,
+     4512,
+     96,
+     96
+    ],
+    [
+     1632,
+     4512,
+     96,
+     96
+    ],
+    [
+     1728,
+     4512,
+     96,
+     96
+    ],
+    [
+     1824,
+     4512,
+     96,
+     96
+    ],
+    [
+     1920,
+     4512,
+     96,
+     96
+    ],
+    [
+     2016,
+     4512,
+     96,
+     96
+    ],
+    [
+     2112,
+     4512,
+     96,
+     96
+    ],
+    [
+     2208,
+     4512,
+     96,
+     96
+    ]
+   ]
+  },
+  "legs_run_down_right": {
+   "key": "legs_run_down_right",
+   "anim": "legs_run",
+   "direction": "down_right",
+   "layer": "lower",
+   "col": 24,
+   "row": 47,
+   "frames": 8,
+   "fps": 14,
+   "loop": true,
+   "description": "Couche JAMBES en course (direction = déplacement)",
+   "upperOffsetY": [
+    -0.23,
+    0.34,
+    0.91,
+    0.34,
+    -0.23,
+    0.34,
+    0.91,
+    0.34
+   ],
+   "x": 2304,
+   "y": 4512,
+   "rects": [
+    [
+     2304,
+     4512,
+     96,
+     96
+    ],
+    [
+     2400,
+     4512,
+     96,
+     96
+    ],
+    [
+     2496,
+     4512,
+     96,
+     96
+    ],
+    [
+     2592,
+     4512,
+     96,
+     96
+    ],
+    [
+     2688,
+     4512,
+     96,
+     96
+    ],
+    [
+     2784,
+     4512,
+     96,
+     96
+    ],
+    [
+     2880,
+     4512,
+     96,
+     96
+    ],
+    [
+     2976,
+     4512,
+     96,
+     96
+    ]
+   ]
+  },
+  "torso_aim_down": {
+   "key": "torso_aim_down",
+   "anim": "torso_aim",
+   "direction": "down",
+   "layer": "upper",
+   "col": 0,
+   "row": 48,
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "description": "Couche BUSTE en visée (direction = tir)",
+   "x": 0,
+   "y": 4608,
+   "rects": [
+    [
+     0,
+     4608,
+     96,
+     96
+    ],
+    [
+     96,
+     4608,
+     96,
+     96
+    ],
+    [
+     192,
+     4608,
+     96,
+     96
+    ],
+    [
+     288,
+     4608,
+     96,
+     96
+    ],
+    [
+     384,
+     4608,
+     96,
+     96
+    ],
+    [
+     480,
+     4608,
+     96,
+     96
+    ]
+   ]
+  },
+  "torso_aim_down_left": {
+   "key": "torso_aim_down_left",
+   "anim": "torso_aim",
+   "direction": "down_left",
+   "layer": "upper",
+   "col": 6,
+   "row": 48,
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "description": "Couche BUSTE en visée (direction = tir)",
+   "x": 576,
+   "y": 4608,
+   "rects": [
+    [
+     576,
+     4608,
+     96,
+     96
+    ],
+    [
+     672,
+     4608,
+     96,
+     96
+    ],
+    [
+     768,
+     4608,
+     96,
+     96
+    ],
+    [
+     864,
+     4608,
+     96,
+     96
+    ],
+    [
+     960,
+     4608,
+     96,
+     96
+    ],
+    [
+     1056,
+     4608,
+     96,
+     96
+    ]
+   ]
+  },
+  "torso_aim_left": {
+   "key": "torso_aim_left",
+   "anim": "torso_aim",
+   "direction": "left",
+   "layer": "upper",
+   "col": 12,
+   "row": 48,
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "description": "Couche BUSTE en visée (direction = tir)",
+   "x": 1152,
+   "y": 4608,
+   "rects": [
+    [
+     1152,
+     4608,
+     96,
+     96
+    ],
+    [
+     1248,
+     4608,
+     96,
+     96
+    ],
+    [
+     1344,
+     4608,
+     96,
+     96
+    ],
+    [
+     1440,
+     4608,
+     96,
+     96
+    ],
+    [
+     1536,
+     4608,
+     96,
+     96
+    ],
+    [
+     1632,
+     4608,
+     96,
+     96
+    ]
+   ]
+  },
+  "torso_aim_up_left": {
+   "key": "torso_aim_up_left",
+   "anim": "torso_aim",
+   "direction": "up_left",
+   "layer": "upper",
+   "col": 18,
+   "row": 48,
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "description": "Couche BUSTE en visée (direction = tir)",
+   "x": 1728,
+   "y": 4608,
+   "rects": [
+    [
+     1728,
+     4608,
+     96,
+     96
+    ],
+    [
+     1824,
+     4608,
+     96,
+     96
+    ],
+    [
+     1920,
+     4608,
+     96,
+     96
+    ],
+    [
+     2016,
+     4608,
+     96,
+     96
+    ],
+    [
+     2112,
+     4608,
+     96,
+     96
+    ],
+    [
+     2208,
+     4608,
+     96,
+     96
+    ]
+   ]
+  },
+  "torso_aim_up": {
+   "key": "torso_aim_up",
+   "anim": "torso_aim",
+   "direction": "up",
+   "layer": "upper",
+   "col": 24,
+   "row": 48,
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "description": "Couche BUSTE en visée (direction = tir)",
+   "x": 2304,
+   "y": 4608,
+   "rects": [
+    [
+     2304,
+     4608,
+     96,
+     96
+    ],
+    [
+     2400,
+     4608,
+     96,
+     96
+    ],
+    [
+     2496,
+     4608,
+     96,
+     96
+    ],
+    [
+     2592,
+     4608,
+     96,
+     96
+    ],
+    [
+     2688,
+     4608,
+     96,
+     96
+    ],
+    [
+     2784,
+     4608,
+     96,
+     96
+    ]
+   ]
+  },
+  "torso_aim_up_right": {
+   "key": "torso_aim_up_right",
+   "anim": "torso_aim",
+   "direction": "up_right",
+   "layer": "upper",
+   "col": 0,
+   "row": 49,
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "description": "Couche BUSTE en visée (direction = tir)",
+   "x": 0,
+   "y": 4704,
+   "rects": [
+    [
+     0,
+     4704,
+     96,
+     96
+    ],
+    [
+     96,
+     4704,
+     96,
+     96
+    ],
+    [
+     192,
+     4704,
+     96,
+     96
+    ],
+    [
+     288,
+     4704,
+     96,
+     96
+    ],
+    [
+     384,
+     4704,
+     96,
+     96
+    ],
+    [
+     480,
+     4704,
+     96,
+     96
+    ]
+   ]
+  },
+  "torso_aim_right": {
+   "key": "torso_aim_right",
+   "anim": "torso_aim",
+   "direction": "right",
+   "layer": "upper",
+   "col": 6,
+   "row": 49,
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "description": "Couche BUSTE en visée (direction = tir)",
+   "x": 576,
+   "y": 4704,
+   "rects": [
+    [
+     576,
+     4704,
+     96,
+     96
+    ],
+    [
+     672,
+     4704,
+     96,
+     96
+    ],
+    [
+     768,
+     4704,
+     96,
+     96
+    ],
+    [
+     864,
+     4704,
+     96,
+     96
+    ],
+    [
+     960,
+     4704,
+     96,
+     96
+    ],
+    [
+     1056,
+     4704,
+     96,
+     96
+    ]
+   ]
+  },
+  "torso_aim_down_right": {
+   "key": "torso_aim_down_right",
+   "anim": "torso_aim",
+   "direction": "down_right",
+   "layer": "upper",
+   "col": 12,
+   "row": 49,
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "description": "Couche BUSTE en visée (direction = tir)",
+   "x": 1152,
+   "y": 4704,
+   "rects": [
+    [
+     1152,
+     4704,
+     96,
+     96
+    ],
+    [
+     1248,
+     4704,
+     96,
+     96
+    ],
+    [
+     1344,
+     4704,
+     96,
+     96
+    ],
+    [
+     1440,
+     4704,
+     96,
+     96
+    ],
+    [
+     1536,
+     4704,
+     96,
+     96
+    ],
+    [
+     1632,
+     4704,
+     96,
+     96
+    ]
+   ]
+  },
+  "torso_shoot_down": {
+   "key": "torso_shoot_down",
+   "anim": "torso_shoot",
+   "direction": "down",
+   "layer": "upper",
+   "col": 0,
+   "row": 50,
+   "frames": 6,
+   "fps": 20,
+   "loop": false,
+   "description": "Couche BUSTE en tir (direction = tir)",
+   "x": 0,
+   "y": 4800,
+   "rects": [
+    [
+     0,
+     4800,
+     96,
+     96
+    ],
+    [
+     96,
+     4800,
+     96,
+     96
+    ],
+    [
+     192,
+     4800,
+     96,
+     96
+    ],
+    [
+     288,
+     4800,
+     96,
+     96
+    ],
+    [
+     384,
+     4800,
+     96,
+     96
+    ],
+    [
+     480,
+     4800,
+     96,
+     96
+    ]
+   ]
+  },
+  "torso_shoot_down_left": {
+   "key": "torso_shoot_down_left",
+   "anim": "torso_shoot",
+   "direction": "down_left",
+   "layer": "upper",
+   "col": 6,
+   "row": 50,
+   "frames": 6,
+   "fps": 20,
+   "loop": false,
+   "description": "Couche BUSTE en tir (direction = tir)",
+   "x": 576,
+   "y": 4800,
+   "rects": [
+    [
+     576,
+     4800,
+     96,
+     96
+    ],
+    [
+     672,
+     4800,
+     96,
+     96
+    ],
+    [
+     768,
+     4800,
+     96,
+     96
+    ],
+    [
+     864,
+     4800,
+     96,
+     96
+    ],
+    [
+     960,
+     4800,
+     96,
+     96
+    ],
+    [
+     1056,
+     4800,
+     96,
+     96
+    ]
+   ]
+  },
+  "torso_shoot_left": {
+   "key": "torso_shoot_left",
+   "anim": "torso_shoot",
+   "direction": "left",
+   "layer": "upper",
+   "col": 12,
+   "row": 50,
+   "frames": 6,
+   "fps": 20,
+   "loop": false,
+   "description": "Couche BUSTE en tir (direction = tir)",
+   "x": 1152,
+   "y": 4800,
+   "rects": [
+    [
+     1152,
+     4800,
+     96,
+     96
+    ],
+    [
+     1248,
+     4800,
+     96,
+     96
+    ],
+    [
+     1344,
+     4800,
+     96,
+     96
+    ],
+    [
+     1440,
+     4800,
+     96,
+     96
+    ],
+    [
+     1536,
+     4800,
+     96,
+     96
+    ],
+    [
+     1632,
+     4800,
+     96,
+     96
+    ]
+   ]
+  },
+  "torso_shoot_up_left": {
+   "key": "torso_shoot_up_left",
+   "anim": "torso_shoot",
+   "direction": "up_left",
+   "layer": "upper",
+   "col": 18,
+   "row": 50,
+   "frames": 6,
+   "fps": 20,
+   "loop": false,
+   "description": "Couche BUSTE en tir (direction = tir)",
+   "x": 1728,
+   "y": 4800,
+   "rects": [
+    [
+     1728,
+     4800,
+     96,
+     96
+    ],
+    [
+     1824,
+     4800,
+     96,
+     96
+    ],
+    [
+     1920,
+     4800,
+     96,
+     96
+    ],
+    [
+     2016,
+     4800,
+     96,
+     96
+    ],
+    [
+     2112,
+     4800,
+     96,
+     96
+    ],
+    [
+     2208,
+     4800,
+     96,
+     96
+    ]
+   ]
+  },
+  "torso_shoot_up": {
+   "key": "torso_shoot_up",
+   "anim": "torso_shoot",
+   "direction": "up",
+   "layer": "upper",
+   "col": 24,
+   "row": 50,
+   "frames": 6,
+   "fps": 20,
+   "loop": false,
+   "description": "Couche BUSTE en tir (direction = tir)",
+   "x": 2304,
+   "y": 4800,
+   "rects": [
+    [
+     2304,
+     4800,
+     96,
+     96
+    ],
+    [
+     2400,
+     4800,
+     96,
+     96
+    ],
+    [
+     2496,
+     4800,
+     96,
+     96
+    ],
+    [
+     2592,
+     4800,
+     96,
+     96
+    ],
+    [
+     2688,
+     4800,
+     96,
+     96
+    ],
+    [
+     2784,
+     4800,
+     96,
+     96
+    ]
+   ]
+  },
+  "torso_shoot_up_right": {
+   "key": "torso_shoot_up_right",
+   "anim": "torso_shoot",
+   "direction": "up_right",
+   "layer": "upper",
+   "col": 0,
+   "row": 51,
+   "frames": 6,
+   "fps": 20,
+   "loop": false,
+   "description": "Couche BUSTE en tir (direction = tir)",
+   "x": 0,
+   "y": 4896,
+   "rects": [
+    [
+     0,
+     4896,
+     96,
+     96
+    ],
+    [
+     96,
+     4896,
+     96,
+     96
+    ],
+    [
+     192,
+     4896,
+     96,
+     96
+    ],
+    [
+     288,
+     4896,
+     96,
+     96
+    ],
+    [
+     384,
+     4896,
+     96,
+     96
+    ],
+    [
+     480,
+     4896,
+     96,
+     96
+    ]
+   ]
+  },
+  "torso_shoot_right": {
+   "key": "torso_shoot_right",
+   "anim": "torso_shoot",
+   "direction": "right",
+   "layer": "upper",
+   "col": 6,
+   "row": 51,
+   "frames": 6,
+   "fps": 20,
+   "loop": false,
+   "description": "Couche BUSTE en tir (direction = tir)",
+   "x": 576,
+   "y": 4896,
+   "rects": [
+    [
+     576,
+     4896,
+     96,
+     96
+    ],
+    [
+     672,
+     4896,
+     96,
+     96
+    ],
+    [
+     768,
+     4896,
+     96,
+     96
+    ],
+    [
+     864,
+     4896,
+     96,
+     96
+    ],
+    [
+     960,
+     4896,
+     96,
+     96
+    ],
+    [
+     1056,
+     4896,
+     96,
+     96
+    ]
+   ]
+  },
+  "torso_shoot_down_right": {
+   "key": "torso_shoot_down_right",
+   "anim": "torso_shoot",
+   "direction": "down_right",
+   "layer": "upper",
+   "col": 12,
+   "row": 51,
+   "frames": 6,
+   "fps": 20,
+   "loop": false,
+   "description": "Couche BUSTE en tir (direction = tir)",
+   "x": 1152,
+   "y": 4896,
+   "rects": [
+    [
+     1152,
+     4896,
+     96,
+     96
+    ],
+    [
+     1248,
+     4896,
+     96,
+     96
+    ],
+    [
+     1344,
+     4896,
+     96,
+     96
+    ],
+    [
+     1440,
+     4896,
+     96,
+     96
+    ],
+    [
+     1536,
+     4896,
+     96,
+     96
+    ],
+    [
+     1632,
+     4896,
+     96,
+     96
+    ]
+   ]
+  },
+  "torso_reload_down": {
+   "key": "torso_reload_down",
+   "anim": "torso_reload",
+   "direction": "down",
+   "layer": "upper",
+   "col": 0,
+   "row": 52,
+   "frames": 12,
+   "fps": 14,
+   "loop": false,
+   "description": "Couche BUSTE en rechargement (pour recharger en courant)",
+   "x": 0,
+   "y": 4992,
+   "rects": [
+    [
+     0,
+     4992,
+     96,
+     96
+    ],
+    [
+     96,
+     4992,
+     96,
+     96
+    ],
+    [
+     192,
+     4992,
+     96,
+     96
+    ],
+    [
+     288,
+     4992,
+     96,
+     96
+    ],
+    [
+     384,
+     4992,
+     96,
+     96
+    ],
+    [
+     480,
+     4992,
+     96,
+     96
+    ],
+    [
+     576,
+     4992,
+     96,
+     96
+    ],
+    [
+     672,
+     4992,
+     96,
+     96
+    ],
+    [
+     768,
+     4992,
+     96,
+     96
+    ],
+    [
+     864,
+     4992,
+     96,
+     96
+    ],
+    [
+     960,
+     4992,
+     96,
+     96
+    ],
+    [
+     1056,
+     4992,
+     96,
+     96
+    ]
+   ]
+  },
+  "torso_reload_down_left": {
+   "key": "torso_reload_down_left",
+   "anim": "torso_reload",
+   "direction": "down_left",
+   "layer": "upper",
+   "col": 12,
+   "row": 52,
+   "frames": 12,
+   "fps": 14,
+   "loop": false,
+   "description": "Couche BUSTE en rechargement (pour recharger en courant)",
+   "x": 1152,
+   "y": 4992,
+   "rects": [
+    [
+     1152,
+     4992,
+     96,
+     96
+    ],
+    [
+     1248,
+     4992,
+     96,
+     96
+    ],
+    [
+     1344,
+     4992,
+     96,
+     96
+    ],
+    [
+     1440,
+     4992,
+     96,
+     96
+    ],
+    [
+     1536,
+     4992,
+     96,
+     96
+    ],
+    [
+     1632,
+     4992,
+     96,
+     96
+    ],
+    [
+     1728,
+     4992,
+     96,
+     96
+    ],
+    [
+     1824,
+     4992,
+     96,
+     96
+    ],
+    [
+     1920,
+     4992,
+     96,
+     96
+    ],
+    [
+     2016,
+     4992,
+     96,
+     96
+    ],
+    [
+     2112,
+     4992,
+     96,
+     96
+    ],
+    [
+     2208,
+     4992,
+     96,
+     96
+    ]
+   ]
+  },
+  "torso_reload_left": {
+   "key": "torso_reload_left",
+   "anim": "torso_reload",
+   "direction": "left",
+   "layer": "upper",
+   "col": 0,
+   "row": 53,
+   "frames": 12,
+   "fps": 14,
+   "loop": false,
+   "description": "Couche BUSTE en rechargement (pour recharger en courant)",
+   "x": 0,
+   "y": 5088,
+   "rects": [
+    [
+     0,
+     5088,
+     96,
+     96
+    ],
+    [
+     96,
+     5088,
+     96,
+     96
+    ],
+    [
+     192,
+     5088,
+     96,
+     96
+    ],
+    [
+     288,
+     5088,
+     96,
+     96
+    ],
+    [
+     384,
+     5088,
+     96,
+     96
+    ],
+    [
+     480,
+     5088,
+     96,
+     96
+    ],
+    [
+     576,
+     5088,
+     96,
+     96
+    ],
+    [
+     672,
+     5088,
+     96,
+     96
+    ],
+    [
+     768,
+     5088,
+     96,
+     96
+    ],
+    [
+     864,
+     5088,
+     96,
+     96
+    ],
+    [
+     960,
+     5088,
+     96,
+     96
+    ],
+    [
+     1056,
+     5088,
+     96,
+     96
+    ]
+   ]
+  },
+  "torso_reload_up_left": {
+   "key": "torso_reload_up_left",
+   "anim": "torso_reload",
+   "direction": "up_left",
+   "layer": "upper",
+   "col": 12,
+   "row": 53,
+   "frames": 12,
+   "fps": 14,
+   "loop": false,
+   "description": "Couche BUSTE en rechargement (pour recharger en courant)",
+   "x": 1152,
+   "y": 5088,
+   "rects": [
+    [
+     1152,
+     5088,
+     96,
+     96
+    ],
+    [
+     1248,
+     5088,
+     96,
+     96
+    ],
+    [
+     1344,
+     5088,
+     96,
+     96
+    ],
+    [
+     1440,
+     5088,
+     96,
+     96
+    ],
+    [
+     1536,
+     5088,
+     96,
+     96
+    ],
+    [
+     1632,
+     5088,
+     96,
+     96
+    ],
+    [
+     1728,
+     5088,
+     96,
+     96
+    ],
+    [
+     1824,
+     5088,
+     96,
+     96
+    ],
+    [
+     1920,
+     5088,
+     96,
+     96
+    ],
+    [
+     2016,
+     5088,
+     96,
+     96
+    ],
+    [
+     2112,
+     5088,
+     96,
+     96
+    ],
+    [
+     2208,
+     5088,
+     96,
+     96
+    ]
+   ]
+  },
+  "torso_reload_up": {
+   "key": "torso_reload_up",
+   "anim": "torso_reload",
+   "direction": "up",
+   "layer": "upper",
+   "col": 0,
+   "row": 54,
+   "frames": 12,
+   "fps": 14,
+   "loop": false,
+   "description": "Couche BUSTE en rechargement (pour recharger en courant)",
+   "x": 0,
+   "y": 5184,
+   "rects": [
+    [
+     0,
+     5184,
+     96,
+     96
+    ],
+    [
+     96,
+     5184,
+     96,
+     96
+    ],
+    [
+     192,
+     5184,
+     96,
+     96
+    ],
+    [
+     288,
+     5184,
+     96,
+     96
+    ],
+    [
+     384,
+     5184,
+     96,
+     96
+    ],
+    [
+     480,
+     5184,
+     96,
+     96
+    ],
+    [
+     576,
+     5184,
+     96,
+     96
+    ],
+    [
+     672,
+     5184,
+     96,
+     96
+    ],
+    [
+     768,
+     5184,
+     96,
+     96
+    ],
+    [
+     864,
+     5184,
+     96,
+     96
+    ],
+    [
+     960,
+     5184,
+     96,
+     96
+    ],
+    [
+     1056,
+     5184,
+     96,
+     96
+    ]
+   ]
+  },
+  "torso_reload_up_right": {
+   "key": "torso_reload_up_right",
+   "anim": "torso_reload",
+   "direction": "up_right",
+   "layer": "upper",
+   "col": 12,
+   "row": 54,
+   "frames": 12,
+   "fps": 14,
+   "loop": false,
+   "description": "Couche BUSTE en rechargement (pour recharger en courant)",
+   "x": 1152,
+   "y": 5184,
+   "rects": [
+    [
+     1152,
+     5184,
+     96,
+     96
+    ],
+    [
+     1248,
+     5184,
+     96,
+     96
+    ],
+    [
+     1344,
+     5184,
+     96,
+     96
+    ],
+    [
+     1440,
+     5184,
+     96,
+     96
+    ],
+    [
+     1536,
+     5184,
+     96,
+     96
+    ],
+    [
+     1632,
+     5184,
+     96,
+     96
+    ],
+    [
+     1728,
+     5184,
+     96,
+     96
+    ],
+    [
+     1824,
+     5184,
+     96,
+     96
+    ],
+    [
+     1920,
+     5184,
+     96,
+     96
+    ],
+    [
+     2016,
+     5184,
+     96,
+     96
+    ],
+    [
+     2112,
+     5184,
+     96,
+     96
+    ],
+    [
+     2208,
+     5184,
+     96,
+     96
+    ]
+   ]
+  },
+  "torso_reload_right": {
+   "key": "torso_reload_right",
+   "anim": "torso_reload",
+   "direction": "right",
+   "layer": "upper",
+   "col": 0,
+   "row": 55,
+   "frames": 12,
+   "fps": 14,
+   "loop": false,
+   "description": "Couche BUSTE en rechargement (pour recharger en courant)",
+   "x": 0,
+   "y": 5280,
+   "rects": [
+    [
+     0,
+     5280,
+     96,
+     96
+    ],
+    [
+     96,
+     5280,
+     96,
+     96
+    ],
+    [
+     192,
+     5280,
+     96,
+     96
+    ],
+    [
+     288,
+     5280,
+     96,
+     96
+    ],
+    [
+     384,
+     5280,
+     96,
+     96
+    ],
+    [
+     480,
+     5280,
+     96,
+     96
+    ],
+    [
+     576,
+     5280,
+     96,
+     96
+    ],
+    [
+     672,
+     5280,
+     96,
+     96
+    ],
+    [
+     768,
+     5280,
+     96,
+     96
+    ],
+    [
+     864,
+     5280,
+     96,
+     96
+    ],
+    [
+     960,
+     5280,
+     96,
+     96
+    ],
+    [
+     1056,
+     5280,
+     96,
+     96
+    ]
+   ]
+  },
+  "torso_reload_down_right": {
+   "key": "torso_reload_down_right",
+   "anim": "torso_reload",
+   "direction": "down_right",
+   "layer": "upper",
+   "col": 12,
+   "row": 55,
+   "frames": 12,
+   "fps": 14,
+   "loop": false,
+   "description": "Couche BUSTE en rechargement (pour recharger en courant)",
+   "x": 1152,
+   "y": 5280,
+   "rects": [
+    [
+     1152,
+     5280,
+     96,
+     96
+    ],
+    [
+     1248,
+     5280,
+     96,
+     96
+    ],
+    [
+     1344,
+     5280,
+     96,
+     96
+    ],
+    [
+     1440,
+     5280,
+     96,
+     96
+    ],
+    [
+     1536,
+     5280,
+     96,
+     96
+    ],
+    [
+     1632,
+     5280,
+     96,
+     96
+    ],
+    [
+     1728,
+     5280,
+     96,
+     96
+    ],
+    [
+     1824,
+     5280,
+     96,
+     96
+    ],
+    [
+     1920,
+     5280,
+     96,
+     96
+    ],
+    [
+     2016,
+     5280,
+     96,
+     96
+    ],
+    [
+     2112,
+     5280,
+     96,
+     96
+    ],
+    [
+     2208,
+     5280,
+     96,
+     96
+    ]
+   ]
+  }
+ },
+ "effectsSheet": {
+  "frameWidth": 96,
+  "frameHeight": 96,
+  "columns": 10,
+  "rows": 9,
+  "anchor": {
+   "x": 48,
+   "y": 48
+  },
+  "animations": {
+   "muzzle_flash": {
+    "name": "muzzle_flash",
+    "row": 0,
+    "frames": 6,
+    "fps": 24,
+    "loop": false,
+    "description": "Éclair de bouche, orienté vers la droite (faire pivoter selon le tir)",
+    "col": 0,
+    "x": 0,
+    "y": 0,
+    "rects": [
+     [
+      0,
+      0,
+      96,
+      96
+     ],
+     [
+      96,
+      0,
+      96,
+      96
+     ],
+     [
+      192,
+      0,
+      96,
+      96
+     ],
+     [
+      288,
+      0,
+      96,
+      96
+     ],
+     [
+      384,
+      0,
+      96,
+      96
+     ],
+     [
+      480,
+      0,
+      96,
+      96
+     ]
+    ]
+   },
+   "projectile": {
+    "name": "projectile",
+    "row": 1,
+    "frames": 4,
+    "fps": 16,
+    "loop": true,
+    "description": "Balle d’énergie, orientée vers la droite",
+    "col": 0,
+    "x": 0,
+    "y": 96,
+    "rects": [
+     [
+      0,
+      96,
+      96,
+      96
+     ],
+     [
+      96,
+      96,
+      96,
+      96
+     ],
+     [
+      192,
+      96,
+      96,
+      96
+     ],
+     [
+      288,
+      96,
+      96,
+      96
+     ]
+    ]
+   },
+   "super_projectile": {
+    "name": "super_projectile",
+    "row": 2,
+    "frames": 4,
+    "fps": 16,
+    "loop": true,
+    "description": "Projectile du super (plus gros, traînée), orienté vers la droite",
+    "col": 0,
+    "x": 0,
+    "y": 192,
+    "rects": [
+     [
+      0,
+      192,
+      96,
+      96
+     ],
+     [
+      96,
+      192,
+      96,
+      96
+     ],
+     [
+      192,
+      192,
+      96,
+      96
+     ],
+     [
+      288,
+      192,
+      96,
+      96
+     ]
+    ]
+   },
+   "hit_spark": {
+    "name": "hit_spark",
+    "row": 3,
+    "frames": 6,
+    "fps": 24,
+    "loop": false,
+    "description": "Étincelles d’impact sur un personnage ou un mur",
+    "col": 0,
+    "x": 0,
+    "y": 288,
+    "rects": [
+     [
+      0,
+      288,
+      96,
+      96
+     ],
+     [
+      96,
+      288,
+      96,
+      96
+     ],
+     [
+      192,
+      288,
+      96,
+      96
+     ],
+     [
+      288,
+      288,
+      96,
+      96
+     ],
+     [
+      384,
+      288,
+      96,
+      96
+     ],
+     [
+      480,
+      288,
+      96,
+      96
+     ]
+    ]
+   },
+   "shield": {
+    "name": "shield",
+    "row": 4,
+    "frames": 8,
+    "fps": 12,
+    "loop": true,
+    "description": "Bulle d'invulnérabilité, à superposer au personnage",
+    "col": 0,
+    "x": 0,
+    "y": 384,
+    "rects": [
+     [
+      0,
+      384,
+      96,
+      96
+     ],
+     [
+      96,
+      384,
+      96,
+      96
+     ],
+     [
+      192,
+      384,
+      96,
+      96
+     ],
+     [
+      288,
+      384,
+      96,
+      96
+     ],
+     [
+      384,
+      384,
+      96,
+      96
+     ],
+     [
+      480,
+      384,
+      96,
+      96
+     ],
+     [
+      576,
+      384,
+      96,
+      96
+     ],
+     [
+      672,
+      384,
+      96,
+      96
+     ]
+    ]
+   },
+   "respawn_beam": {
+    "name": "respawn_beam",
+    "row": 5,
+    "frames": 10,
+    "fps": 16,
+    "loop": false,
+    "description": "Colonne de lumière de réapparition (à jouer avec respawn_down)",
+    "col": 0,
+    "x": 0,
+    "y": 480,
+    "rects": [
+     [
+      0,
+      480,
+      96,
+      96
+     ],
+     [
+      96,
+      480,
+      96,
+      96
+     ],
+     [
+      192,
+      480,
+      96,
+      96
+     ],
+     [
+      288,
+      480,
+      96,
+      96
+     ],
+     [
+      384,
+      480,
+      96,
+      96
+     ],
+     [
+      480,
+      480,
+      96,
+      96
+     ],
+     [
+      576,
+      480,
+      96,
+      96
+     ],
+     [
+      672,
+      480,
+      96,
+      96
+     ],
+     [
+      768,
+      480,
+      96,
+      96
+     ],
+     [
+      864,
+      480,
+      96,
+      96
+     ]
+    ]
+   },
+   "super_aura": {
+    "name": "super_aura",
+    "row": 6,
+    "frames": 8,
+    "fps": 12,
+    "loop": true,
+    "description": "Halo du super prêt, à superposer au personnage",
+    "col": 0,
+    "x": 0,
+    "y": 576,
+    "rects": [
+     [
+      0,
+      576,
+      96,
+      96
+     ],
+     [
+      96,
+      576,
+      96,
+      96
+     ],
+     [
+      192,
+      576,
+      96,
+      96
+     ],
+     [
+      288,
+      576,
+      96,
+      96
+     ],
+     [
+      384,
+      576,
+      96,
+      96
+     ],
+     [
+      480,
+      576,
+      96,
+      96
+     ],
+     [
+      576,
+      576,
+      96,
+      96
+     ],
+     [
+      672,
+      576,
+      96,
+      96
+     ]
+    ]
+   },
+   "smoke": {
+    "name": "smoke",
+    "row": 7,
+    "frames": 8,
+    "fps": 12,
+    "loop": false,
+    "description": "Fumée (canon, explosion)",
+    "col": 0,
+    "x": 0,
+    "y": 672,
+    "rects": [
+     [
+      0,
+      672,
+      96,
+      96
+     ],
+     [
+      96,
+      672,
+      96,
+      96
+     ],
+     [
+      192,
+      672,
+      96,
+      96
+     ],
+     [
+      288,
+      672,
+      96,
+      96
+     ],
+     [
+      384,
+      672,
+      96,
+      96
+     ],
+     [
+      480,
+      672,
+      96,
+      96
+     ],
+     [
+      576,
+      672,
+      96,
+      96
+     ],
+     [
+      672,
+      672,
+      96,
+      96
+     ]
+    ]
+   },
+   "explosion": {
+    "name": "explosion",
+    "row": 8,
+    "frames": 8,
+    "fps": 18,
+    "loop": false,
+    "description": "Explosion (élimination, baril)",
+    "col": 0,
+    "x": 0,
+    "y": 768,
+    "rects": [
+     [
+      0,
+      768,
+      96,
+      96
+     ],
+     [
+      96,
+      768,
+      96,
+      96
+     ],
+     [
+      192,
+      768,
+      96,
+      96
+     ],
+     [
+      288,
+      768,
+      96,
+      96
+     ],
+     [
+      384,
+      768,
+      96,
+      96
+     ],
+     [
+      480,
+      768,
+      96,
+      96
+     ],
+     [
+      576,
+      768,
+      96,
+      96
+     ],
+     [
+      672,
+      768,
+      96,
+      96
+     ]
+    ]
+   }
+  }
+ }
+}
