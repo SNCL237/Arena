@@ -5,7 +5,37 @@
  * convient aux deux, seul l'affichage change (voir `keyLabel`).
  */
 
+import { GamepadReader, PAD_RESERVED, type PadFamily, type PadInfo, padLabel } from './gamepad';
+
 export type Bindings<A extends string> = Record<A, string>;
+
+/** Manettes : commandes par défaut de chaque joueur, et entrées de secours (ex. croix directionnelle). */
+export interface PadOptions<A extends string> {
+  defaults: Bindings<A>[];
+  /** Codes qui déclenchent aussi une action tant qu'ils ne sont pas pris par une autre action du joueur. */
+  alternates?: Partial<Record<A, string[]>>;
+  /** Lecteur de manettes (remplaçable dans les tests). */
+  reader?: GamepadReader;
+}
+
+/** Intentions de menu venant des manettes (n'importe quelle manette branchée). */
+export interface PadMenu {
+  up: boolean;
+  down: boolean;
+  left: boolean;
+  right: boolean;
+  confirm: boolean;
+  back: boolean;
+  start: boolean;
+  prevTab: boolean;
+  nextTab: boolean;
+}
+
+const NO_MENU: PadMenu = { up: false, down: false, left: false, right: false, confirm: false, back: false, start: false, prevTab: false, nextTab: false };
+const PAD_STORAGE_KEY = 'arena.pad.v1';
+/** Répétition des directions maintenues dans les menus (en pas de jeu à 60 par seconde). */
+const REPEAT_DELAY = 24;
+const REPEAT_EVERY = 8;
 
 export type RebindResult = { ok: true } | { ok: false; reason: string };
 
@@ -54,13 +84,29 @@ export class Input<A extends string> {
   private bindings: Bindings<A>[];
   private captureCb: ((code: string) => void) | null = null;
   private layout: Map<string, string> | null = null;
+  /** Manettes. */
+  readonly pads: GamepadReader;
+  private padDefaults: Bindings<A>[];
+  private padBindings: Bindings<A>[];
+  private padAlternates: Partial<Record<A, string[]>>;
+  /** Manette de chaque joueur : rang de branchement (0 = première), ou -1 pour aucune. */
+  private padSlots: number[];
+  private padCapture: { player: number; cb: (code: string | null) => void } | null = null;
+  private menu: PadMenu = { ...NO_MENU };
+  private held: Record<'up' | 'down' | 'left' | 'right', number> = { up: 0, down: 0, left: 0, right: 0 };
 
   constructor(
     readonly actions: readonly A[],
     private defaults: Bindings<A>[],
     target: Window = window,
+    pad?: PadOptions<A>,
   ) {
     this.bindings = defaults.map((b) => ({ ...b }));
+    this.pads = pad?.reader ?? new GamepadReader();
+    this.padDefaults = pad?.defaults ?? [];
+    this.padBindings = this.padDefaults.map((b) => ({ ...b }));
+    this.padAlternates = pad?.alternates ?? {};
+    this.padSlots = defaults.map((_, i) => i);
     target.addEventListener('keydown', (e) => this.onKeyDown(e));
     target.addEventListener('keyup', (e) => this.onKeyUp(e));
     target.addEventListener('blur', () => this.down.clear());
@@ -78,6 +124,16 @@ export class Input<A extends string> {
   }
 
   private onKeyDown(e: KeyboardEvent): void {
+    if (this.padCapture) {
+      // Pendant l'attente d'un bouton de manette, Échap annule.
+      if (e.code === 'Escape') {
+        e.preventDefault();
+        const c = this.padCapture;
+        this.padCapture = null;
+        c.cb(null);
+      }
+      return;
+    }
     if (this.captureCb) {
       e.preventDefault();
       if (!e.repeat) {
@@ -111,6 +167,47 @@ export class Input<A extends string> {
     this.pointer.clicked = false;
     this.pointer.moved = false;
     this.pointer.wheel = 0;
+  }
+
+  /** Lit les manettes pour le pas suivant (à appeler juste après `endTick`). */
+  poll(): void {
+    this.pads.poll();
+    if (this.padCapture) {
+      const { player, cb } = this.padCapture;
+      const code = this.pads.pressedCodes(this.padSlots[player] ?? -1)[0];
+      if (code) {
+        this.padCapture = null;
+        cb(code);
+      }
+      this.menu = { ...NO_MENU };
+      return;
+    }
+    const p = this.pads;
+    const dir = (name: 'up' | 'down' | 'left' | 'right', codes: string[]): boolean => {
+      const down = codes.some((c) => p.anyDown(c));
+      if (!down) {
+        this.held[name] = 0;
+        return false;
+      }
+      const t = ++this.held[name];
+      return t === 1 || (t > REPEAT_DELAY && (t - REPEAT_DELAY) % REPEAT_EVERY === 0);
+    };
+    this.menu = {
+      up: dir('up', ['B12', 'A1-']),
+      down: dir('down', ['B13', 'A1+']),
+      left: dir('left', ['B14', 'A0-']),
+      right: dir('right', ['B15', 'A0+']),
+      confirm: p.anyPressed('B0'),
+      back: p.anyPressed('B1'),
+      start: p.anyPressed('B9'),
+      prevTab: p.anyPressed('B4'),
+      nextTab: p.anyPressed('B5'),
+    };
+  }
+
+  /** Navigation des menus à la manette (D-pad ou stick gauche, A/× valider, B/○ retour…). */
+  padMenu(): PadMenu {
+    return this.menu;
   }
 
   /**
@@ -150,11 +247,22 @@ export class Input<A extends string> {
 
   isDown(player: number, action: A): boolean {
     const code = this.bindings[player]?.[action];
-    return code !== undefined && this.down.has(code);
+    return (code !== undefined && this.down.has(code)) || this.padCodes(player, action).some((c) => this.pads.isDown(this.padSlots[player]!, c));
   }
   pressed(player: number, action: A): boolean {
     const code = this.bindings[player]?.[action];
-    return code !== undefined && this.pressedThisTick.has(code);
+    return (code !== undefined && this.pressedThisTick.has(code)) || this.padCodes(player, action).some((c) => this.pads.wasPressed(this.padSlots[player]!, c));
+  }
+
+  /** Codes de manette qui déclenchent une action : la commande choisie, plus les entrées de secours libres. */
+  private padCodes(player: number, action: A): string[] {
+    const b = this.padBindings[player];
+    if (!b || (this.padSlots[player] ?? -1) < 0) return [];
+    const out = [b[action]];
+    for (const alt of this.padAlternates[action] ?? []) {
+      if (!this.actions.some((a) => a !== action && b[a] === alt)) out.push(alt);
+    }
+    return out;
   }
   released(player: number, action: A): boolean {
     const code = this.bindings[player]?.[action];
@@ -166,9 +274,9 @@ export class Input<A extends string> {
     return (this.isDown(player, positive) ? 1 : 0) - (this.isDown(player, negative) ? 1 : 0);
   }
 
-  /** Une touche a été enfoncée ou un clic fait pendant ce pas. */
+  /** Une touche, un bouton de manette ou un clic pendant ce pas. */
   anyPressed(): boolean {
-    return this.pressedThisTick.size > 0 || this.pointer.clicked;
+    return this.pressedThisTick.size > 0 || this.pointer.clicked || this.pads.anyPressed();
   }
 
   /** Accès brut pour les menus (navigation, confirmation). */
@@ -196,7 +304,68 @@ export class Input<A extends string> {
     this.captureCb = null;
   }
   get capturing(): boolean {
-    return this.captureCb !== null;
+    return this.captureCb !== null || this.padCapture !== null;
+  }
+
+  // ───────────── Manettes : réglages ─────────────
+
+  /** Manette du joueur (ou null s'il n'en a pas, ou si elle n'est pas branchée). */
+  padOf(player: number): PadInfo | null {
+    return this.pads.pad(this.padSlots[player] ?? -1);
+  }
+  /** Rang de la manette choisie par le joueur (-1 : aucune). */
+  padSlot(player: number): number {
+    return this.padSlots[player] ?? -1;
+  }
+  /** Passe à la manette suivante pour ce joueur : 1re, 2e… puis aucune. */
+  cyclePadSlot(player: number): void {
+    const n = Math.max(2, this.pads.pads.length);
+    const cur = this.padSlots[player] ?? -1;
+    this.padSlots[player] = cur + 1 >= n ? -1 : cur + 1;
+    this.savePads();
+  }
+  getPadBindings(player: number): Readonly<Bindings<A>> {
+    return this.padBindings[player]!;
+  }
+  /** Nom d'un bouton pour la manette de ce joueur (× ou A, R2 ou RT…). */
+  padLabel(player: number, code: string): string {
+    const family: PadFamily = this.padOf(player)?.family ?? 'xbox';
+    return padLabel(code, family);
+  }
+  /** Attend le prochain bouton (ou direction de stick) sur la manette du joueur ; Échap annule (null). */
+  captureNextPad(player: number, cb: (code: string | null) => void): void {
+    this.padCapture = { player, cb };
+  }
+  cancelPadCapture(): void {
+    this.padCapture = null;
+  }
+  /** Réaffecte une action de la manette. Refuse les boutons des menus et les doublons du joueur. */
+  rebindPad(player: number, action: A, code: string, names: Partial<Record<A, string>> = {}): RebindResult {
+    const b = this.padBindings[player];
+    if (!b) return { ok: false, reason: 'Pas de manette pour ce joueur.' };
+    if (PAD_RESERVED.has(code)) {
+      return { ok: false, reason: `${this.padLabel(player, code)} sert aux menus et à la pause, choisissez un autre bouton.` };
+    }
+    for (const a of this.actions) {
+      if (a !== action && b[a] === code) {
+        return { ok: false, reason: `${this.padLabel(player, code)} est déjà pris (« ${names[a] ?? a} »).` };
+      }
+    }
+    b[action] = code;
+    this.savePads();
+    return { ok: true };
+  }
+  resetPadBindings(): void {
+    this.padBindings = this.padDefaults.map((b) => ({ ...b }));
+    this.savePads();
+  }
+
+  private savePads(): void {
+    try {
+      localStorage.setItem(PAD_STORAGE_KEY, JSON.stringify({ bindings: this.padBindings, slots: this.padSlots }));
+    } catch {
+      /* stockage indisponible */
+    }
   }
 
   /** Réaffecte une action. Refuse les doublons et les touches réservées, en disant pourquoi. */
@@ -245,6 +414,35 @@ export class Input<A extends string> {
 
   /** Recharge les réglages sauvegardés ; ignore tout ce qui est invalide. */
   load(): void {
+    this.loadPads();
+    this.loadKeys();
+  }
+
+  private loadPads(): void {
+    try {
+      const raw = localStorage.getItem(PAD_STORAGE_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw) as { bindings?: Partial<Bindings<A>>[]; slots?: number[] };
+      if (Array.isArray(data.slots) && data.slots.length === this.padSlots.length && data.slots.every((n) => Number.isInteger(n) && n >= -1 && n < 8)) {
+        this.padSlots = [...data.slots];
+      }
+      if (!Array.isArray(data.bindings) || data.bindings.length !== this.padBindings.length) return;
+      const next = this.padDefaults.map((d, i) => {
+        const merged = { ...d };
+        for (const a of this.actions) {
+          const v = data.bindings?.[i]?.[a];
+          if (typeof v === 'string' && /^(B\d+|A\d+[+-])$/.test(v) && !PAD_RESERVED.has(v)) merged[a] = v;
+        }
+        return merged;
+      });
+      // Chaque joueur a sa manette : pas de doublon à l'intérieur d'un même joueur.
+      if (next.every((b) => new Set(this.actions.map((a) => b[a])).size === this.actions.length)) this.padBindings = next;
+    } catch {
+      /* réglages corrompus : valeurs par défaut */
+    }
+  }
+
+  private loadKeys(): void {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return;

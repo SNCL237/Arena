@@ -41,6 +41,11 @@ export class RulesScene implements Scene {
       const b = input.getBindings(p);
       return `${LOOKS[p]!.name} : bouger ${k(b.up)} ${k(b.left)} ${k(b.down)} ${k(b.right)} · tirer ${k(b.fire)} · super ${k(b.super)}`;
     };
+    const pad = (): string => {
+      const b = input.getPadBindings(0);
+      const l = (c: string): string => input.padLabel(0, c);
+      return `Manettes PS4 et Xbox : bouger avec le stick gauche ou la croix · tirer ${l(b.fire)} · super ${l(b.super)}`;
+    };
     const hitsForSuper = Math.ceil(CFG.super.max / CFG.super.perHit);
     const shotsToKill = Math.ceil(CFG.player.hp / CFG.weapon.damage);
     return [
@@ -192,7 +197,7 @@ export class RulesScene implements Scene {
       },
       {
         title: 'Les touches',
-        lines: [keys(0), keys(1), 'Échap ou P : pause. M : couper le son. Modifiables dans Options › Commandes.'],
+        lines: [keys(0), keys(1), pad(), 'Échap, P ou Options / Menu : pause. M : couper le son. Modifiables dans Options › Commandes.'],
         icon: (ctx, x, y) => {
           const key = (kx: number, ky: number, l: string): void => {
             ctx.fillStyle = '#262c40';

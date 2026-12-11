@@ -22,7 +22,13 @@ const defaults: Bindings<Action>[] = [
   { up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD', fire: 'KeyF', super: 'KeyG' },
   { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight', fire: 'Enter', super: 'ShiftRight' },
 ];
-const input = new Input<Action>(ACTIONS, defaults);
+// Manettes (PS4, Xbox) : stick gauche ou croix pour bouger, gâchette droite pour tirer, R1 / RB pour le super.
+// Chaque joueur a sa manette (1re branchée pour le joueur 1, 2e pour le joueur 2), réglable dans Options › Commandes.
+const padDefault: Bindings<Action> = { up: 'A1-', down: 'A1+', left: 'A0-', right: 'A0+', fire: 'B7', super: 'B5' };
+const input = new Input<Action>(ACTIONS, defaults, window, {
+  defaults: [{ ...padDefault }, { ...padDefault }],
+  alternates: { up: ['B12'], down: ['B13'], left: ['B14'], right: ['B15'] },
+});
 input.load();
 input.attachPointer(canvas, (x, y) => renderer.toLogical(x, y));
 
@@ -44,7 +50,10 @@ const music = new MusicPlayer();
 defineMusic(music);
 
 const nav = new Nav(game);
-game.onTick(() => input.endTick());
+game.onTick(() => {
+  input.endTick();
+  input.poll();
+});
 game.onFrame((dt) => {
   music.play(game.scene === 'play' ? 'game' : 'menu');
   music.update(dt, audio.volume, audio.muted);

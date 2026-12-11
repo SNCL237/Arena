@@ -5,6 +5,7 @@ export * from './collision';
 export * from './tilemap';
 export * from './entities';
 export * from './input';
+export * from './gamepad';
 export * from './core';
 export * from './renderer';
 export * from './effects';

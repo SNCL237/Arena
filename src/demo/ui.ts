@@ -68,13 +68,14 @@ export async function loadFonts(timeout = 3000): Promise<void> {
 /** Traduit les touches en intentions de menu (les deux dispositions de déplacement marchent). */
 export function readUi(input: Input<Action>): UiInput {
   const k = (...codes: string[]): boolean => codes.some((c) => input.rawPressed(c));
+  const pad = input.padMenu();
   return {
-    up: k('ArrowUp', 'KeyW'),
-    down: k('ArrowDown', 'KeyS'),
-    left: k('ArrowLeft', 'KeyA'),
-    right: k('ArrowRight', 'KeyD'),
-    confirm: k('Enter', 'NumpadEnter', 'Space'),
-    back: k('Escape', 'Backspace'),
+    up: k('ArrowUp', 'KeyW') || pad.up,
+    down: k('ArrowDown', 'KeyS') || pad.down,
+    left: k('ArrowLeft', 'KeyA') || pad.left,
+    right: k('ArrowRight', 'KeyD') || pad.right,
+    confirm: k('Enter', 'NumpadEnter', 'Space') || pad.confirm,
+    back: k('Escape', 'Backspace') || pad.back,
     pointer: input.pointer,
   };
 }
@@ -612,8 +613,8 @@ export class OptionTabs {
   update(input: Input<Action>): OptionTab | null {
     const i = OPTION_TABS.findIndex((t) => t.id === this.active);
     const n = OPTION_TABS.length;
-    if (input.rawPressed('KeyQ')) return OPTION_TABS[(i + n - 1) % n]!.id;
-    if (input.rawPressed('KeyE')) return OPTION_TABS[(i + 1) % n]!.id;
+    if (input.rawPressed('KeyQ') || input.padMenu().prevTab) return OPTION_TABS[(i + n - 1) % n]!.id;
+    if (input.rawPressed('KeyE') || input.padMenu().nextTab) return OPTION_TABS[(i + 1) % n]!.id;
     const p = input.pointer;
     if (p.clicked) {
       const j = this.rects.findIndex((rc) => inRect(rc, p.x, p.y));

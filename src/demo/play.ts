@@ -157,7 +157,7 @@ export class PlayScene implements Scene {
       } else if (c.answer === 'no') audio.play('back');
       return;
     }
-    if (ui.back || (this.s.input.rawPressed('KeyP') && !this.isBound('KeyP'))) {
+    if (ui.back || this.s.input.padMenu().start || (this.s.input.rawPressed('KeyP') && !this.isBound('KeyP'))) {
       this.resume();
       return;
     }
@@ -293,7 +293,7 @@ export class PlayScene implements Scene {
       this.lastResumeN = n;
       return;
     }
-    const pauseKey = input.rawPressed('Escape') || (input.rawPressed('KeyP') && !this.isBound('KeyP'));
+    const pauseKey = input.rawPressed('Escape') || input.padMenu().start || (input.rawPressed('KeyP') && !this.isBound('KeyP'));
     if (this.phase !== 'matchEnd' && pauseKey) {
       this.openPause();
       return;
@@ -665,6 +665,7 @@ export class PlayScene implements Scene {
     fx.burst(p.x, p.y, { count: 14, color: [look.color, look.glow, '#fff'], angle: Math.atan2(ny, nx), spread: 2.2, speed: 240, life: 0.35, size: 2.8 });
     fx.ring(p.x, p.y, 8, 30, '#fff', 0.18, 2.5);
     audio.play('hit');
+    this.s.input.pads.rumble(this.s.input.padSlot(p.idx), 0.6, 140);
     r.shake(0.28);
     game.hitStop(0.045);
 
@@ -704,6 +705,7 @@ export class PlayScene implements Scene {
     fx.ring(p.x, p.y, 10, 120, look.glow, 0.5, 5);
     fx.ring(p.x, p.y, 4, 70, '#fff', 0.3, 3);
     audio.play('boom');
+    this.s.input.pads.rumble(this.s.input.padSlot(p.idx), 1, 420);
     r.shake(0.95);
     r.punch(1.07);
     r.flash(look.glow, 0.7);

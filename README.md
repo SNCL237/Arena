@@ -23,11 +23,23 @@ Ajouter `?seed=123` à l'adresse fixe le hasard pour rejouer une situation.
 | Tirer | F | Entrée |
 | Super | G | Maj droite |
 
+**Manettes PS4 (DualShock 4) et Xbox** : la 1re manette branchée va au joueur 1, la 2e au joueur 2 (clavier et manette marchent en même temps).
+
+| Manette | PS4 | Xbox |
+|---|---|---|
+| Bouger | stick gauche ou croix | stick gauche ou croix |
+| Tirer | R2 | RT |
+| Super | R1 | RB |
+| Pause | Options | Menu |
+| Menus | croix / stick, × valider, ○ retour, L1 / R1 onglets | croix / stick, A valider, B retour, LB / RB onglets |
+
+- Le navigateur ne montre une manette qu'après un premier appui sur l'un de ses boutons. Vibration quand on est touché ou éliminé (Chrome, Edge).
+
 - **Tirer** : le tir part à l'appui, dans la direction où va le joueur (8 directions), **sans s'arrêter** : on peut tirer en marchant ou en courant. Une ligne discrète montre la direction du tir et son rebond.
 - Trois charges, rechargées une à une. Les tirs rebondissent une fois ; deux tirs adverses qui se croisent s'annulent.
 - Le **super** (éventail de cinq balles) est prêt après **3 balles qui touchent** l'adversaire ; être touché fait aussi avancer la jauge.
 - Premier à 3 manches. Une manche dure 99 s ; à la fin du temps, plus de vie gagne.
-- **Échap** ou **P** : pause. La partie se met aussi en pause toute seule si la fenêtre perd le focus.
+- **Échap**, **P** ou **Options / Menu** à la manette : pause. La partie se met aussi en pause toute seule si la fenêtre perd le focus.
 - `M` coupe le son partout · `F3` stats · `F4` zones de collision · `F6` test de charge (300 balles).
 
 ## Parcours du joueur
@@ -37,7 +49,7 @@ DÉMARRAGE (2,5 s, chargement pendant ce temps) → MENU PRINCIPAL
   ├─ JOUER → partie ⇄ PAUSE (CONTINUER · RECOMMENCER · MENU) → fin : REVANCHE · MENU
   ├─ OPTIONS (trois onglets, Q / E ou clic ; Échap revient au menu)
   │    ├─ RÉGLAGES   volume (0–100 %, pas de 10), couper le son, plein écran — sauvegardés
-  │    ├─ COMMANDES  touches des deux joueurs, modifiables (doublons refusés), par défaut, test du clavier
+  │    ├─ COMMANDES  CLAVIER ou MANETTE : commandes des deux joueurs, modifiables (doublons refusés), choix de la manette de chaque joueur, par défaut, test du clavier / des manettes
   │    └─ RÈGLES     règles de la version actuelle, chiffres lus dans config.ts
   └─ QUITTER (confirmation ; si le navigateur garde l'onglet : écran « Merci d'avoir joué »)
 ```
@@ -82,7 +94,8 @@ Les deux joueurs sont des Commandos animés : **bleu** pour le joueur 1, **orang
 src/engine/    bibliothèque générique (aucune règle propre à ARENA)
   core.ts        boucle à pas fixe, scènes, pause, ralenti, arrêt sur image
   renderer.ts    résolution logique fixe, caméra, secousse, zoom, flash
-  input.ts       actions, réaffectation, refus des doublons, sauvegarde
+  input.ts       actions, réaffectation, refus des doublons, sauvegarde (clavier et manettes)
+  gamepad.ts     manettes PS4 / Xbox : lecture, noms des boutons, vibration
   entities.ts    monde d'entités par catégories
   collision.ts   cercles/rectangles, balayage des projectiles, grille de recherche
   tilemap.ts     arènes décrites en texte, glissement le long des murs, tirs
