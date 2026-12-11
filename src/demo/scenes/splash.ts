@@ -1,7 +1,7 @@
 import type { AudioBank, Input, Renderer, Scene } from '../../engine';
 import type { Action } from '../ctx';
 import { type SettingsStore, setFullscreen } from '../settings';
-import { ART, BRAND, type Nav, THEME, diamond, dim, drawCover, drawLogo, drawVersion, embers, label, measure, vignette } from '../ui';
+import { ART, BRAND, type Nav, THEME, diamond, dim, drawCover, drawLogo, drawTitle, drawVersion, embers, label, measure, shade, vignette } from '../ui';
 
 export interface LoadState {
   done: boolean;
@@ -51,31 +51,27 @@ export class SplashScene implements Scene {
     if (this.artT >= 0) drawCover(r, ART.team, { alpha: Math.min(1, (this.t - this.artT) / 0.5) });
     dim(r, 0.45);
     vignette(r);
+    // Bas de l'écran assombri : texte et barre de chargement lisibles sur l'illustration.
+    shade(r, 'bottom', 0.9, 0.5);
     embers(r, this.t, 60);
 
-    // Logo qui « tombe » avec un léger rebond
+    // Logo au centre de l'écran, qui « tombe » avec un léger rebond.
+    // Tant que l'image du logo n'est pas arrivée, le titre est écrit en texte : l'écran n'est jamais vide.
     const k = Math.min(1, this.t / 0.6);
     const back = 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2;
     const scale = 1.3 - 0.3 * back;
     const lw = 1180;
-    const ly = 190;
     const lh = lw * 0.385;
-    const pulse = 0.5 + 0.5 * Math.sin(this.t * 1.8);
-    const g = ctx.createRadialGradient(cx, ly + lh / 2, 20, cx, ly + lh / 2, lw * 0.62);
-    g.addColorStop(0, `rgba(255,154,26,${(0.22 + 0.1 * pulse) * k})`);
-    g.addColorStop(1, 'rgba(255,154,26,0)');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.ellipse(cx, ly + lh / 2, lw * 0.62, lh * 0.95, 0, 0, Math.PI * 2);
-    ctx.fill();
-    drawLogo(r, cx, ly, lw, k, scale);
+    const ly = (r.height - lh) / 2 - 50;
+    if (ART.logo) drawLogo(r, cx, ly, lw, k, scale);
+    else drawTitle(r, 'ARENA', cx, ly + lh * 0.72, 300, 'center', k);
 
     const load = this.d.loading();
     if (load.error) {
       label(r, `Chargement impossible : ${load.error}`, cx, 900, { size: 28, weight: 800, color: THEME.danger, align: 'center' });
       label(r, 'Vérifiez votre connexion puis rechargez la page.', cx, 944, { size: 24, weight: 700, color: THEME.dim, align: 'center' });
     } else if (!load.done) {
-      if (this.t > 0.6) {
+      {
         const w = 520;
         const x = cx - w / 2;
         ctx.fillStyle = 'rgba(255,255,255,0.15)';
