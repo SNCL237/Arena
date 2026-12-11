@@ -1,14 +1,16 @@
-import { AudioBank, Debug, MusicPlayer, Effects, Game, Input, Renderer, Rng, type Bindings, type SpriteSheet, type SpriteSheetMeta, loadImage, loadJson, loadSpriteSheet } from '../engine';
+import { AudioBank, Debug, MusicPlayer, Effects, Game, Input, Renderer, Rng, type Bindings, SpriteLibrary, type SpriteSheetMeta, loadImage, loadJson } from '../engine';
 import { CURRENT_ARENA, buildArena } from './arena';
-import { CFG, LOOKS } from './config';
+import { CFG } from './config';
 import { ACTIONS, type Action, type Shared } from './ctx';
 import { PlayScene } from './play';
 import { ControlsScene } from './scenes/controls';
 import { MenuScene } from './scenes/menu';
+import { ModeScene } from './scenes/mode';
 import { RulesScene } from './scenes/rules';
 import { SettingsScene } from './scenes/settings';
+import { SetupScene } from './scenes/setup';
 import { type LoadState, SplashScene } from './scenes/splash';
-import { SettingsStore, isFullscreen } from './settings';
+import { MatchPrefsStore, SettingsStore, isFullscreen } from './settings';
 import { defineMusic, defineSounds, loadSoundFiles } from './sounds';
 import { Nav, loadArt, loadFonts } from './ui';
 
@@ -58,12 +60,14 @@ const load: LoadState = { done: false, progress: 0, error: null };
 game.register('splash', new SplashScene({ input, audio, nav, settings, loading: () => load }));
 game.start('splash');
 
-// 2. Chargement des personnages et de l'arène, avec progression.
+// 2. Chargement de l'arène et de la description des personnages, avec progression.
+//    Les planches des Commandos ne sont chargées qu'à la demande : seules les couleurs
+//    affichées (préparation, règles) ou jouées sont téléchargées.
 const SPRITES = 'assets/commando/commando_animations.json';
 let play: PlayScene | null = null;
 
 async function loadAll(): Promise<void> {
-  const total = 1 + LOOKS.length + 1 + 2;
+  const total = 4;
   let n = 0;
   const step = <T>(p: Promise<T>): Promise<T> =>
     p.then((v) => {
@@ -71,9 +75,8 @@ async function loadAll(): Promise<void> {
       load.progress = n / total;
       return v;
     });
-  const meta = await step(loadJson<SpriteSheetMeta>(SPRITES));
-  const [sheets, arenaImage] = await Promise.all([
-    Promise.all(LOOKS.map((l) => step(loadSpriteSheet(SPRITES, l.sprite, meta)))),
+  const [meta, arenaImage] = await Promise.all([
+    step(loadJson<SpriteSheetMeta>(SPRITES)),
     step(loadImage(CURRENT_ARENA.image)),
     step(artReady),
     step(fontsReady),
@@ -88,15 +91,18 @@ async function loadAll(): Promise<void> {
     audio,
     debug: new Debug(),
     rng,
-    sheets: sheets as SpriteSheet[],
+    sprites: new SpriteLibrary(SPRITES, meta),
     arenaImage,
     nav,
     settings,
+    prefs: new MatchPrefsStore(),
   };
   shared.debug.extra['graine'] = rng.seed;
 
   play = new PlayScene(shared);
   game.register('menu', new MenuScene(shared));
+  game.register('mode', new ModeScene(shared));
+  game.register('setup', new SetupScene(shared));
   game.register('settings', new SettingsScene(shared));
   game.register('controls', new ControlsScene(shared));
   game.register('rules', new RulesScene(shared));

@@ -12,3 +12,4 @@ export * from './audio';
 export * from './debug';
 export * from './sprites';
 export * from './ui';
+export * from './pathfinding';

@@ -73,6 +73,57 @@ export async function loadSpriteSheet(metaUrl: string, variant: string, meta?: S
   return new SpriteSheet(m, await loadImage(base + file));
 }
 
+/**
+ * Planches d'un même JSON (une par variante, par exemple une couleur), chargées à la demande
+ * et gardées en mémoire : on ne télécharge que ce qui est affiché ou joué.
+ */
+export class SpriteLibrary {
+  private sheets = new Map<string, SpriteSheet>();
+  private pending = new Map<string, Promise<SpriteSheet>>();
+
+  constructor(
+    readonly metaUrl: string,
+    readonly meta: SpriteSheetMeta,
+  ) {}
+
+  /** Planche prête, ou null (le chargement est alors lancé en arrière-plan). */
+  get(variant: string): SpriteSheet | null {
+    const s = this.sheets.get(variant);
+    if (!s) void this.load(variant).catch(() => undefined);
+    return s ?? null;
+  }
+
+  load(variant: string): Promise<SpriteSheet> {
+    const ready = this.sheets.get(variant);
+    if (ready) return Promise.resolve(ready);
+    let p = this.pending.get(variant);
+    if (!p) {
+      p = loadSpriteSheet(this.metaUrl, variant, this.meta).then(
+        (s) => {
+          this.sheets.set(variant, s);
+          this.pending.delete(variant);
+          return s;
+        },
+        (err: unknown) => {
+          this.pending.delete(variant);
+          throw err;
+        },
+      );
+      this.pending.set(variant, p);
+    }
+    return p;
+  }
+
+  loadAll(variants: readonly string[]): Promise<SpriteSheet[]> {
+    return Promise.all(variants.map((v) => this.load(v)));
+  }
+
+  /** Variantes déjà chargées (débogage). */
+  get loaded(): string[] {
+    return [...this.sheets.keys()];
+  }
+}
+
 const DIR_ORDER: Dir8[] = ['right', 'down_right', 'down', 'down_left', 'left', 'up_left', 'up', 'up_right'];
 
 /** Direction à 8 sens la plus proche d'un vecteur à l'écran ; `fallback` si le vecteur est nul. */

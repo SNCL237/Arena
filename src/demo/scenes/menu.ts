@@ -97,7 +97,7 @@ export class MenuScene implements Scene {
     }
     if (res.activated === 'play') {
       audio.play('confirm');
-      nav.go('play', { newMatch: true });
+      nav.go('mode');
     } else if (res.activated === 'options') {
       audio.play('confirm');
       nav.go('settings');
@@ -171,7 +171,7 @@ export class MenuScene implements Scene {
     embers(r, this.time, 40, { x: r.width * 0.45, y: 0, w: r.width * 0.55, h: r.height });
 
     const lh = drawLogo(r, 80 + 380, 64, 760);
-    label(r, 'DUEL LOCAL · 2 JOUEURS', 96, 64 + lh + 52, { size: 26, weight: 900, color: BRAND.yellow, spacing: 6 });
+    label(r, 'COMBAT LOCAL · 2 À 4 JOUEURS', 96, 64 + lh + 52, { size: 26, weight: 900, color: BRAND.yellow, spacing: 6 });
 
     this.list.draw(r, THEME, this.time);
     ctx.strokeStyle = BRAND.line;

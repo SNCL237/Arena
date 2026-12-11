@@ -1,4 +1,4 @@
-import type { AudioBank, Debug, Effects, Game, Input, Renderer, Rng, SpriteSheet, TileMap } from '../engine';
+import type { AudioBank, Debug, Effects, Game, Input, Renderer, Rng, SpriteLibrary, TileMap } from '../engine';
 
 export type Action = 'up' | 'down' | 'left' | 'right' | 'fire' | 'super';
 
@@ -13,7 +13,7 @@ export const ACTION_NAMES: Record<Action, string> = {
   super: 'Super',
 };
 
-import type { SettingsStore } from './settings';
+import type { MatchPrefsStore, SettingsStore } from './settings';
 import type { Nav } from './ui';
 
 /** Ce que partagent toutes les scènes : un seul objet, construit dans main.ts. */
@@ -26,12 +26,14 @@ export interface Shared {
   audio: AudioBank;
   debug: Debug;
   rng: Rng;
-  /** Planche du Commando de chaque joueur (couleur du joueur). */
-  sheets: SpriteSheet[];
+  /** Planches des 5 Commandos, chargées à la demande (seules les couleurs affichées ou jouées). */
+  sprites: SpriteLibrary;
   /** Décor de l'arène (image). */
   arenaImage: HTMLImageElement;
   /** Changement d'écran avec fondu. */
   nav: Nav;
   /** Réglages du joueur (volume, plein écran), sauvegardés. */
   settings: SettingsStore;
+  /** Derniers choix de partie de chaque mode (SOLO, MULTIJOUEUR), sauvegardés. */
+  prefs: MatchPrefsStore;
 }

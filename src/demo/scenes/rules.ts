@@ -1,7 +1,7 @@
 import { type Renderer, type Scene, ScrollView, SpriteAnimator, drawPanel } from '../../engine';
 import type { Shared } from '../ctx';
-import { CFG, LOOKS } from '../config';
-import { BRAND, type HelpHit, OptionTabs, THEME, UI_FONT, diamond, drawHelp, drawOptionsFrame, helpClicked, readUi } from '../ui';
+import { BOTS, BOT_LEVELS, CFG, COMMANDOS, COMMANDO_ORDER, LOOKS, SLOT_SHAPES } from '../config';
+import { BRAND, type HelpHit, OptionTabs, THEME, UI_FONT, diamond, drawHelp, drawOptionsFrame, drawShape, helpClicked, readUi } from '../ui';
 
 interface Section {
   title: string;
@@ -20,18 +20,29 @@ export class RulesScene implements Scene {
   private scroll = new ScrollView({ x: PANEL.x + 30, y: PANEL.y + 24, w: PANEL.w - 90, h: PANEL.h - 48 });
   private tabs = new OptionTabs('rules');
   private help: HelpHit[] = [];
-  private heroes: SpriteAnimator[];
+  /** Les deux Commandos de l'illustration (planches chargées à la demande). */
+  private heroes: (SpriteAnimator | null)[] = [null, null];
   private time = 0;
 
-  constructor(private s: Shared) {
-    this.heroes = s.sheets.map((sh) => new SpriteAnimator(sh));
-  }
+  constructor(private s: Shared) {}
 
   enter(): void {
     this.scroll.offset = 0;
     this.scroll.scrollBy(-1e9);
-    this.heroes[0]!.play('run_right', true);
-    this.heroes[1]!.play('shoot_left', true);
+    this.heroes = [null, null];
+  }
+
+  /** Commando de l'illustration, dès que sa planche est arrivée. */
+  private hero(i: number): SpriteAnimator | null {
+    let h = this.heroes[i] ?? null;
+    if (!h) {
+      const sheet = this.s.sprites.get(LOOKS[i]!.sprite);
+      if (!sheet) return null;
+      h = new SpriteAnimator(sheet);
+      h.play(i === 0 ? 'run_right' : 'shoot_left', true);
+      this.heroes[i] = h;
+    }
+    return h;
   }
 
   private sections(): Section[] {
@@ -43,21 +54,37 @@ export class RulesScene implements Scene {
     };
     const hitsForSuper = Math.ceil(CFG.super.max / CFG.super.perHit);
     const shotsToKill = Math.ceil(CFG.player.hp / CFG.weapon.damage);
+    const names = COMMANDO_ORDER.map((c) => COMMANDOS[c].label.toLowerCase());
+    const colorList = `${names.slice(0, -1).join(', ')} et ${names[names.length - 1]}`;
+    const { minPlayers, maxPlayers } = CFG.match;
     return [
       {
-        title: 'Le duel',
-        lines: ['Deux joueurs s’affrontent sur le même clavier, chacun avec son Commando.', 'Le bleu commence en haut à gauche, l’orange en bas à droite.'],
+        title: 'Les modes',
+        lines: [
+          `De ${minPlayers} à ${maxPlayers} joueurs par partie, chacun avec son Commando.`,
+          `SOLO : vous affrontez 1 à ${maxPlayers - 1} bots.`,
+          `MULTIJOUEUR : ${LOOKS.length} joueurs sur le même clavier, avec 0 à ${maxPlayers - LOOKS.length} bots en plus si vous voulez.`,
+          'Tout se règle sur l’écran de préparation, puis COMBAT.',
+        ],
         icon: (ctx, x, y) => {
-          this.heroes[0]!.draw(ctx, x - 26, y + 6, 1.15);
-          this.heroes[1]!.draw(ctx, x + 30, y + 6, 1.15);
+          this.hero(0)?.draw(ctx, x - 26, y + 6, 1.15);
+          this.hero(1)?.draw(ctx, x + 30, y + 6, 1.15);
+        },
+      },
+      {
+        title: 'Chacun pour soi',
+        lines: [
+          'Les balles de chacun blessent tous les autres joueurs.',
+          'Le dernier debout remporte la manche.',
+          `Une manche dure ${CFG.match.roundTime} secondes. À la fin du temps, celui qui a le plus de vie gagne la manche ; en cas d’égalité, la manche est nulle.`,
+        ],
+        icon: (ctx, x, y) => {
+          SLOT_SHAPES.forEach((sh, i) => drawShape(ctx, sh, x + (i % 2 ? 22 : -22), y + (i < 2 ? -20 : 22), 11, COMMANDOS[COMMANDO_ORDER[i]!].color, 'rgba(0,0,0,0.5)', 2));
         },
       },
       {
         title: 'Gagner la partie',
-        lines: [
-          `Le premier à remporter ${CFG.match.roundsToWin} manches gagne la partie.`,
-          `Une manche dure ${CFG.match.roundTime} secondes. À la fin du temps, celui qui a le plus de vie gagne la manche.`,
-        ],
+        lines: [`Le premier à remporter ${CFG.match.roundsToWin} manches gagne la partie.`],
         icon: (ctx, x, y, t) => {
           for (let i = 0; i < CFG.match.roundsToWin; i++) {
             diamond(ctx, x - 30 + i * 30, y, 12, i < 2 ? BRAND.yellow : null, BRAND.yellow, 2);
@@ -103,7 +130,7 @@ export class RulesScene implements Scene {
         lines: [
           'Le tir part dans la direction où vous allez (8 directions), même en courant.',
           'Les balles rebondissent une fois sur les murs. Attention : une balle qui a rebondi peut vous toucher vous-même.',
-          'Deux balles adverses qui se croisent s’annulent : tirer peut aussi servir à se défendre.',
+          'Deux balles de joueurs différents qui se croisent s’annulent : tirer peut aussi servir à se défendre.',
         ],
         icon: (ctx, x, y, t) => {
           const u = (t * 0.8) % 1;
@@ -191,8 +218,47 @@ export class RulesScene implements Scene {
         },
       },
       {
+        title: 'Les couleurs',
+        lines: [
+          `Il y a ${COMMANDO_ORDER.length} Commandos : ${colorList}. Jamais deux joueurs de la même couleur.`,
+          'En SOLO, vous choisissez votre couleur ; les bots prennent les autres.',
+          `En MULTIJOUEUR, ${LOOKS.map((l) => `le ${l.name.toLowerCase()} est ${COMMANDOS[l.sprite].label.toLowerCase()}`).join(' et ')} ; les bots prennent les couleurs restantes.`,
+          'Chaque place a aussi sa forme, au-dessus du Commando : rond (J1), triangle (J2), carré (J3), losange (J4).',
+        ],
+        icon: (ctx, x, y) => {
+          COMMANDO_ORDER.forEach((c, i) => diamond(ctx, x - 48 + i * 24, y + (i % 2 ? 14 : -14), 13, COMMANDOS[c].color, 'rgba(0,0,0,0.5)', 2));
+        },
+      },
+      {
+        title: 'Les bots',
+        lines: [
+          'Un seul niveau pour tous les bots, choisi avant la partie et fixe jusqu’à la fin.',
+          'Ils jouent avec les mêmes règles que vous : même vie, mêmes dégâts, même vitesse, mêmes munitions.',
+          ...BOT_LEVELS.map((l) => BOTS[l].description),
+        ],
+        icon: (ctx, x, y) => {
+          ctx.fillStyle = 'rgba(255,255,255,0.1)';
+          ctx.strokeStyle = THEME.panelBorder;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(x - 44, y - 22, 88, 44, 22);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = THEME.text;
+          ctx.font = `900 24px ${THEME.font}`;
+          ctx.textAlign = 'center';
+          ctx.fillText('BOT', x, y + 9);
+          BOT_LEVELS.forEach((_l, i) => diamond(ctx, x - 27 + i * 18, y + 44, 6, BRAND.yellow, undefined));
+        },
+      },
+      {
         title: 'Les touches',
-        lines: [keys(0), keys(1), 'Échap ou P : pause. M : couper le son. Modifiables dans Options › Commandes.'],
+        lines: [
+          keys(0),
+          keys(1),
+          'En SOLO, vous jouez au choix avec les touches du joueur 1 ou celles du joueur 2, sans rien régler.',
+          'Échap ou P : pause. M : couper le son. Modifiables dans Options › Commandes.',
+        ],
         icon: (ctx, x, y) => {
           const key = (kx: number, ky: number, l: string): void => {
             ctx.fillStyle = '#262c40';
@@ -217,7 +283,7 @@ export class RulesScene implements Scene {
 
   update(dt: number): void {
     this.time += dt;
-    for (const h of this.heroes) h.update(dt);
+    for (const h of this.heroes) h?.update(dt);
     const { audio, nav } = this.s;
     if (nav.busy) return;
     const ui = readUi(this.s.input);

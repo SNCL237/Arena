@@ -21,6 +21,7 @@ import {
   type UiTheme,
   inRect,
 } from '../engine';
+import type { Shape } from './config';
 import type { Action } from './ctx';
 
 export const VERSION = 'v0.2 — étape 1';
@@ -561,6 +562,153 @@ export function drawArenaToggle(r: Renderer, x: number, cy: number, on: boolean)
   ctx.restore();
 }
 
+/**
+ * Bouton principal (COMBAT) : toujours jaune en relief, même sans la sélection, pour être le plus
+ * visible de l'écran ; sélectionné, il grossit et une lueur pulse autour. Texte en Titan One.
+ */
+export function drawPrimaryButton(r: Renderer, rect: Rect, text: string, st: ButtonState, time: number): void {
+  const { ctx } = r;
+  const sel = st.selected && !st.disabled;
+  const k = (sel ? 1.04 + 0.012 * Math.sin(time * 5) : 1) * (1 - 0.04 * st.press);
+  const cx = rect.x + rect.w / 2;
+  const cy = rect.y + rect.h / 2;
+  const rad = Math.min(18, rect.h / 3);
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(k, k);
+  const b = { x: -rect.w / 2, y: -rect.h / 2, w: rect.w, h: rect.h };
+  if (sel) {
+    ctx.shadowColor = 'rgba(255,211,26,0.55)';
+    ctx.shadowBlur = 30 + 10 * Math.sin(time * 5);
+  }
+  ctx.fillStyle = st.disabled ? '#3a3f52' : BRAND.outline;
+  ctx.beginPath();
+  ctx.roundRect(b.x, b.y + 8, b.w, b.h, rad);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = st.disabled ? BRAND.disabled : sel ? BRAND.yellow : '#e6be17';
+  ctx.beginPath();
+  ctx.roundRect(b.x, b.y, b.w, b.h, rad);
+  ctx.fill();
+  if (sel) {
+    ctx.strokeStyle = '#fff4b8';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+  }
+  ctx.font = displayFont(Math.round(rect.h * 0.46));
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = BRAND.outlineDark;
+  ctx.fillText(text, 0, 4);
+  if (sel) {
+    diamond(ctx, b.x + 40, 0, 10, BRAND.outlineDark);
+    diamond(ctx, b.x + b.w - 40, 0, 10, BRAND.outlineDark);
+  }
+  ctx.restore();
+}
+
+/** Repère de forme d'un joueur (rond, triangle, carré, losange), centré sur (x, y). */
+export function drawShape(ctx: CanvasRenderingContext2D, shape: Shape, x: number, y: number, size: number, fill: string, stroke?: string, lw = 1.5): void {
+  ctx.beginPath();
+  if (shape === 'circle') ctx.arc(x, y, size, 0, Math.PI * 2);
+  else if (shape === 'triangle') {
+    ctx.moveTo(x, y - size * 1.1);
+    ctx.lineTo(x + size * 1.1, y + size * 0.9);
+    ctx.lineTo(x - size * 1.1, y + size * 0.9);
+    ctx.closePath();
+  } else if (shape === 'square') ctx.rect(x - size * 0.9, y - size * 0.9, size * 1.8, size * 1.8);
+  else {
+    ctx.moveTo(x, y - size * 1.25);
+    ctx.lineTo(x + size * 1.25, y);
+    ctx.lineTo(x, y + size * 1.25);
+    ctx.lineTo(x - size * 1.25, y);
+    ctx.closePath();
+  }
+  if (stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = lw;
+    ctx.stroke();
+  }
+  ctx.fillStyle = fill;
+  ctx.fill();
+}
+
+const CHOICE = { h: 52, size: 26, pad: 24, gap: 10 };
+
+/** Largeur totale d'un sélecteur. */
+export function choiceWidth(r: Renderer, options: readonly string[]): number {
+  return options.reduce((s, o) => s + measure(r, o, CHOICE.size, 900) + 2 * CHOICE.pad, 0) + CHOICE.gap * (options.length - 1);
+}
+
+/**
+ * Sélecteur à pastilles (« 2  3  4 », niveaux…), dans le style des onglets : la valeur choisie
+ * est une pastille jaune, les autres sont discrètes ; sur la ligne sélectionnée, la pastille
+ * choisie prend le relief des boutons. `x` = bord gauche, `cy` = centre. Renvoie les zones cliquables.
+ */
+export function drawArenaChoice(
+  r: Renderer,
+  x: number,
+  cy: number,
+  options: readonly string[],
+  index: number,
+  focus: boolean,
+  disabled = false,
+  pointer?: { x: number; y: number },
+): Rect[] {
+  const { ctx } = r;
+  const rects: Rect[] = [];
+  ctx.save();
+  options.forEach((o, i) => {
+    const w = measure(r, o, CHOICE.size, 900) + 2 * CHOICE.pad;
+    const rect = { x, y: cy - CHOICE.h / 2, w, h: CHOICE.h };
+    rects.push(rect);
+    const on = i === index;
+    const hover = !disabled && !on && pointer !== undefined && inRect(rect, pointer.x, pointer.y);
+    let fg: string = disabled ? BRAND.disabled : hover ? THEME.text : THEME.dim;
+    if (on && !disabled) {
+      if (focus) {
+        ctx.fillStyle = BRAND.outline;
+        ctx.beginPath();
+        ctx.roundRect(rect.x, rect.y + 5, rect.w, rect.h, 10);
+        ctx.fill();
+      }
+      ctx.fillStyle = BRAND.yellow;
+      ctx.beginPath();
+      ctx.roundRect(rect.x, rect.y, rect.w, rect.h, 10);
+      ctx.fill();
+      fg = BRAND.outlineDark;
+    } else {
+      ctx.fillStyle = on ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.05)';
+      ctx.strokeStyle = THEME.panelBorder;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(rect.x + 1, rect.y + 1, rect.w - 2, rect.h - 2, 10);
+      ctx.fill();
+      ctx.stroke();
+    }
+    label(r, o, rect.x + w / 2, cy + CHOICE.size * 0.36, { size: CHOICE.size, weight: 900, align: 'center', color: fg });
+    x += w + CHOICE.gap;
+  });
+  ctx.restore();
+  return rects;
+}
+
+/** Coupe un texte en lignes qui tiennent dans `maxW` (police déjà réglée sur le contexte). */
+export function wrapText(ctx: CanvasRenderingContext2D, text: string, maxW: number): string[] {
+  const words = text.split(' ');
+  const out: string[] = [];
+  let cur = '';
+  for (const w of words) {
+    const next = cur ? `${cur} ${w}` : w;
+    if (ctx.measureText(next).width > maxW && cur) {
+      out.push(cur);
+      cur = w;
+    } else cur = next;
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
 /** Fond de ligne sélectionnée : dégradé jaune, trait à gauche, losange. */
 export function drawRowFocus(r: Renderer, rect: Rect): void {
   const { ctx } = r;
@@ -665,12 +813,17 @@ export class OptionTabs {
 
 /** Fond, titre et onglets communs aux trois écrans d'options. */
 export function drawOptionsFrame(r: Renderer, time: number, tabs: OptionTabs, input: Input<Action>): void {
+  drawScreenFrame(r, time, 'OPTIONS');
+  tabs.draw(r, input, r.width - 96, 120);
+}
+
+/** Cadre des écrans de menu (options, choix du mode, préparation) : décor flouté, braises, titre en haut à gauche. */
+export function drawScreenFrame(r: Renderer, time: number, title: string): void {
   r.ctx.fillStyle = THEME.bg;
   r.ctx.fillRect(0, 0, r.width, r.height);
   drawCover(r, ART.team, { blur: 14 });
   dim(r, 0.55);
   vignette(r);
   embers(r, time, 30);
-  drawTitle(r, 'OPTIONS', 96, 178, 104);
-  tabs.draw(r, input, r.width - 96, 120);
+  drawTitle(r, title, 96, 178, 104);
 }
