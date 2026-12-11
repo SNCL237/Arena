@@ -210,4 +210,26 @@ export class TileMap {
     }, true);
     return best;
   }
+
+  /** Ligne de tir dégagée : un projectile de rayon `radius` irait de (x0, y0) à (x1, y1) sans rien toucher. */
+  shotClear(x0: number, y0: number, x1: number, y1: number, radius: number): boolean {
+    return this.sweepShot(x0, y0, x1, y1, radius) === null;
+  }
+
+  /**
+   * Vue rapide (sans épaisseur) : vrai si aucune case qui bloque les tirs ne coupe le segment.
+   * Plus économique que `shotClear`, pour les décisions fréquentes (qui voit qui).
+   */
+  sightClear(x0: number, y0: number, x1: number, y1: number): boolean {
+    const step = this.tileSize / 2;
+    const len = Math.hypot(x1 - x0, y1 - y0);
+    const n = Math.max(1, Math.ceil(len / step));
+    for (let i = 1; i < n; i++) {
+      const t = i / n;
+      const col = Math.floor((x0 + (x1 - x0) * t) / this.tileSize);
+      const row = Math.floor((y0 + (y1 - y0) * t) / this.tileSize);
+      if (this.blocksShots(col, row)) return false;
+    }
+    return true;
+  }
 }

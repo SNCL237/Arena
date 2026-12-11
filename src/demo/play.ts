@@ -1,78 +1,37 @@
-import {
-  ButtonList,
-  ConfirmBox,
-  type Entity,
-  drawHints,
-  drawPanel,
-  type Renderer,
-  type Scene,
-  SpatialGrid,
-  World,
-  circleCircle,
-  lerp,
-  reflect,
-  segmentVsCircle,
-} from '../engine';
+import { ButtonList, ConfirmBox, drawHints, drawPanel, type Renderer, type Scene, reflect } from '../engine';
 import type { Shared } from './ctx';
-import { CFG, COLORS, LOOKS } from './config';
-import { CURRENT_ARENA, spawnPoints } from './arena';
+import { CFG, COLORS, type PlayerLook } from './config';
+import { CURRENT_ARENA } from './arena';
+import { BotController, navFor } from './bot';
 import { CommandoView } from './commando';
-import { drawChrono, drawGauge } from './hud';
-import { THEME, readUi } from './ui';
+import { HumanController } from './controllers';
+import { drawChrono, drawGauge, drawGaugeTag } from './hud';
+import { type Bullet, type Controller, Match, type MatchEvents, type MatchPlayer, matchWinner } from './match';
+import { type MatchSetup, type Slot, buildRoster, roleLabel } from './roster';
+import { THEME, drawShape, readUi } from './ui';
 
-interface Player extends Entity {
-  category: 'player';
-  idx: number;
-  vx: number;
-  vy: number;
-  fx: number; // direction de visée (unitaire)
-  fy: number;
-  hp: number;
-  ammo: number;
-  reload: number;
-  charge: number;
-  invuln: number;
-  flash: number;
-  aiming: boolean;
-  recoil: number;
-  dust: number;
-  pipPulse: number;
-  superReady: boolean;
-  /** Sprite animé du Commando. */
-  view: CommandoView;
-  /** Dans le portail : temps avant les prochains dégâts. */
-  portalT: number;
-  inPortal: boolean;
-}
-
-interface Bullet extends Entity {
-  category: 'bullet';
-  vx: number;
-  vy: number;
-  r: number;
-  owner: number;
-  damage: number;
-  bounces: number;
-  life: number;
-  harmless: boolean;
-  isSuper: boolean;
-  maxBounces: number;
-}
-
-type Ent = Player | Bullet;
 type Phase = 'countdown' | 'fight' | 'roundEnd' | 'matchEnd';
+
+/** Données reçues en entrant dans la partie : les réglages de l'écran de préparation. */
+export interface PlayData {
+  setup?: MatchSetup;
+}
 
 /** Échelle des textes d'annonce (pensés pour un écran de 540 px de haut). */
 const UI = CFG.screen.h / 560;
-const SQ = Math.SQRT1_2;
 
+/**
+ * Scène de partie : affichage, sons, annonces, pause et fin de partie.
+ * La simulation (joueurs, balles, règles) est dans `Match` ; humains et bots y sont commandés
+ * de la même façon, par un `Controller`.
+ */
 export class PlayScene implements Scene {
-  private world = new World<Ent>();
-  private grid = new SpatialGrid<Bullet>(48);
-  private players: Player[] = [];
-  private wins = [0, 0];
+  private match: Match | null = null;
+  private setup: MatchSetup | null = null;
+  private roster: Slot[] = [];
+  private looks: PlayerLook[] = [];
   private phase: Phase = 'countdown';
-  /** Menu de pause ouvert (la simulation est figée). */
+  /** Menu de pause ouvert (la simulation est figée, bots compris). */
   private pause: { list: ButtonList; confirm: ConfirmBox; pending: 'restart' | 'menu' | null } | null = null;
   /** Compte à rebours de reprise après CONTINUER. */
   private resumeT = 0;
@@ -80,30 +39,36 @@ export class PlayScene implements Scene {
   private endList = new ButtonList(
     [
       { id: 'rematch', label: 'REVANCHE' },
+      { id: 'change', label: 'CHANGER' },
       { id: 'menu', label: 'MENU' },
     ],
     { cx: CFG.screen.w / 2, y: CFG.screen.h / 2 + 190, w: 340, h: 88, gap: 36, direction: 'row' },
   );
   private phaseT = 0;
-  private roundTime = 0;
   private roundNo = 0;
   private lastCount = -1;
   private goT = 0;
   private banner = { text: '', sub: '', color: '#fff' };
   private time = 0;
   /** Un sprite par joueur, gardé d'une manche à l'autre. */
-  private views: CommandoView[];
+  private views: CommandoView[] = [];
   /** Jauges : vie affichée avant le dernier coup, et délai avant qu'elle se résorbe. */
-  private trail: number[] = [CFG.player.hp, CFG.player.hp];
-  private trailHold: number[] = [0, 0];
-  private lastHp: number[] = [CFG.player.hp, CFG.player.hp];
+  private trail: number[] = [];
+  private trailHold: number[] = [];
+  private lastHp: number[] = [];
+  private dust: number[] = [];
 
-  constructor(private s: Shared) {
-    this.views = s.sheets.map((sh) => new CommandoView(sh));
-  }
+  constructor(private s: Shared) {}
 
-  /** Toute entrée dans la scène commence une nouvelle partie (depuis le menu ou RECOMMENCER). */
-  enter(): void {
+  /**
+   * Toute entrée dans la scène commence une nouvelle partie : avec les réglages reçus
+   * (COMBAT), ou les mêmes qu'avant (RECOMMENCER).
+   */
+  enter(data?: unknown): void {
+    const d = data as PlayData | undefined;
+    if (d?.setup) this.setup = d.setup;
+    this.setup ??= this.s.prefs.setup('multi');
+    this.build(this.setup);
     this.newMatch();
   }
 
@@ -112,10 +77,36 @@ export class PlayScene implements Scene {
     this.s.audio.stopLoops();
   }
 
+  private build(setup: MatchSetup): void {
+    const { input, rng, map, sprites } = this.s;
+    this.roster = buildRoster(setup);
+    this.looks = this.roster.map((sl) => sl.look);
+    const controllers: Controller[] = this.roster.map((sl) =>
+      sl.kind === 'human' ? new HumanController(input, sl.keys) : new BotController(sl.level!, rng.fork(), sl.idx),
+    );
+    this.views = this.roster.map((sl) => {
+      const sheet = sprites.get(sl.look.sprite);
+      if (!sheet) throw new Error(`Planche du Commando ${sl.look.sprite} non chargée`);
+      return new CommandoView(sheet);
+    });
+    this.match = new Match(map, controllers, this.events());
+    // La grille de navigation des bots est calculée ici, une fois, et non à leur première décision.
+    if (this.roster.some((sl) => sl.kind === 'bot')) navFor(map);
+    const n = this.roster.length;
+    this.trail = Array<number>(n).fill(CFG.player.hp);
+    this.lastHp = Array<number>(n).fill(CFG.player.hp);
+    this.trailHold = Array<number>(n).fill(0);
+    this.dust = Array<number>(n).fill(0);
+  }
+
+  private get m(): Match {
+    return this.match!;
+  }
+
   private newMatch(): void {
     this.pause = null;
     this.resumeT = 0;
-    this.wins = [0, 0];
+    this.m.wins.fill(0);
     this.roundNo = 0;
     this.endList.select('rematch');
     this.startCountdown();
@@ -184,86 +175,54 @@ export class PlayScene implements Scene {
   }
 
   private isBound(code: string): boolean {
-    for (let p = 0; p < 2; p++) if (Object.values(this.s.input.getBindings(p)).includes(code)) return true;
+    const { input } = this.s;
+    for (let p = 0; p < input.playerCount; p++) if (Object.values(input.getBindings(p)).includes(code)) return true;
     return false;
   }
 
   // ───────────────────────── Manches ─────────────────────────
 
-  private setupRound(): void {
-    const { map, fx } = this.s;
-    this.world.clear();
-    fx.clear();
-    const sp = spawnPoints(map);
-    // En duel on utilise la diagonale : haut-gauche contre bas-droite.
-    const starts = [sp[0], sp[3]];
-    this.players = starts.map((p, idx) => {
-      const dirx = idx === 0 ? SQ : -SQ;
-      const diry = idx === 0 ? SQ : -SQ;
-      const pl: Player = {
-        id: this.world.newId(),
-        category: 'player',
-        alive: true,
-        x: p?.x ?? 100,
-        y: p?.y ?? 100,
-        idx,
-        vx: 0,
-        vy: 0,
-        fx: dirx,
-        fy: diry,
-        hp: CFG.player.hp,
-        ammo: CFG.weapon.maxAmmo,
-        reload: 0,
-        charge: 0,
-        invuln: CFG.player.spawnProtection,
-        flash: 0,
-        aiming: false,
-        recoil: 0,
-        dust: 0,
-        pipPulse: 0,
-        superReady: false,
-        view: this.views[idx]!,
-        portalT: 0,
-        inPortal: false,
-      };
-      pl.view.reset(dirx, diry);
-      return this.world.add(pl);
-    });
-    this.world.sweep();
-    this.roundTime = CFG.match.roundTime;
-    this.trail = [CFG.player.hp, CFG.player.hp];
-    this.lastHp = [CFG.player.hp, CFG.player.hp];
-    this.trailHold = [0, 0];
-  }
-
   private startCountdown(): void {
     this.roundNo++;
-    this.setupRound();
+    this.s.fx.clear();
+    this.m.setupRound();
+    for (const p of this.m.players) {
+      this.views[p.idx]!.reset(p.fx, p.fy);
+      this.trail[p.idx] = CFG.player.hp;
+      this.lastHp[p.idx] = CFG.player.hp;
+      this.trailHold[p.idx] = 0;
+    }
     this.phase = 'countdown';
     this.phaseT = CFG.match.countdown + 0.6;
     this.lastCount = -1;
+  }
+
+  private scoreLine(): string {
+    return this.m.wins.join(' — ');
   }
 
   private endRound(winner: number): void {
     this.phase = 'roundEnd';
     this.phaseT = CFG.match.roundEndDelay;
     const { audio, game } = this.s;
+    const wins = this.m.wins;
     if (winner >= 0) {
-      this.wins[winner] = (this.wins[winner] ?? 0) + 1;
-      const look = LOOKS[winner]!;
-      this.banner = { text: `Manche à ${look.name}`, sub: `${this.wins[0]} — ${this.wins[1]}`, color: look.color };
+      wins[winner] = (wins[winner] ?? 0) + 1;
+      const look = this.looks[winner]!;
+      this.banner = { text: `Manche à ${look.name}`, sub: this.scoreLine(), color: look.color };
     } else {
-      this.banner = { text: 'Égalité', sub: `${this.wins[0]} — ${this.wins[1]}`, color: COLORS.text };
+      this.banner = { text: 'Égalité', sub: this.scoreLine(), color: COLORS.text };
     }
-    for (const p of this.players) {
-      if (p.idx === winner) p.view.victory();
-      else if (p.alive) p.view.defeat();
+    for (const p of this.m.players) {
+      if (p.idx === winner) this.views[p.idx]!.victory();
+      else if (p.alive) this.views[p.idx]!.defeat();
     }
     audio.play('win');
     game.slowMo(0.3, 0.9);
-    if (winner >= 0 && (this.wins[winner] ?? 0) >= CFG.match.roundsToWin) {
-      const look = LOOKS[winner]!;
-      this.banner = { text: `${look.name} remporte la partie`, sub: `${this.wins[0]} — ${this.wins[1]}`, color: look.color };
+    const champ = matchWinner(wins);
+    if (champ >= 0) {
+      const look = this.looks[champ]!;
+      this.banner = { text: `${look.name} remporte la partie`, sub: this.scoreLine(), color: look.color };
       this.phase = 'matchEnd';
       this.phaseT = 0;
     }
@@ -272,13 +231,19 @@ export class PlayScene implements Scene {
   // ───────────────────────── Mise à jour ─────────────────────────
 
   update(dt: number): void {
-    const { input, audio } = this.s;
+    const { input, audio, debug } = this.s;
+    const m = this.m;
     this.time += dt;
-    this.s.debug.extra['balles'] = this.world.count('bullet');
-    this.s.debug.extra['particules'] = this.s.fx.particleCount;
-    this.players.forEach((p, i) => (this.s.debug.extra[`anim J${i + 1}`] = p.view.label));
+    debug.extra['balles'] = m.bullets.length;
+    debug.extra['particules'] = this.s.fx.particleCount;
+    debug.extra['IA (bots)'] = `${m.aiMs.toFixed(3)} ms/pas · pointe ${m.aiPeak.toFixed(2)} ms`;
+    m.players.forEach((p) => {
+      const c = m.controllers[p.idx];
+      const extra = c instanceof BotController ? ` · ${c.label}` : '';
+      debug.extra[`anim J${p.idx + 1}`] = this.views[p.idx]!.label + extra;
+    });
 
-    // Pause : menu ouvert, ou compte à rebours de reprise. La simulation est figée.
+    // Pause : menu ouvert, ou compte à rebours de reprise. La simulation est figée (bots compris).
     if (this.pause) {
       audio.stopLoops();
       this.updatePause(dt);
@@ -300,7 +265,7 @@ export class PlayScene implements Scene {
     }
 
     // Outil de test de charge : F6 lance 300 balles inoffensives.
-    if (input.rawPressed('F6')) this.stress();
+    if (input.rawPressed('F6')) m.stress(() => this.s.rng.next());
 
     switch (this.phase) {
       case 'countdown': {
@@ -319,12 +284,13 @@ export class PlayScene implements Scene {
         return;
       }
 
-      case 'fight':
+      case 'fight': {
         this.goT = Math.max(0, this.goT - dt);
-        this.roundTime -= dt;
         this.simulate(dt, true);
-        this.checkRoundEnd();
+        const o = m.outcome();
+        if (o !== null) this.endRound(o);
         return;
+      }
 
       case 'roundEnd':
         this.phaseT -= dt;
@@ -342,6 +308,9 @@ export class PlayScene implements Scene {
           if (res.activated === 'rematch') {
             audio.play('confirm');
             this.newMatch();
+          } else if (res.activated === 'change') {
+            audio.play('confirm');
+            this.s.nav.go('setup', { mode: this.setup!.mode });
           } else if (res.activated === 'menu' || ui.back) {
             audio.play('back');
             this.s.nav.go('menu');
@@ -351,122 +320,35 @@ export class PlayScene implements Scene {
     }
   }
 
-  private checkRoundEnd(): void {
-    const alive = this.players.filter((p) => p.alive);
-    if (alive.length === 0) this.endRound(-1);
-    else if (alive.length === 1) this.endRound(alive[0]!.idx);
-    else if (this.roundTime <= 0) {
-      const [a, b] = this.players as [Player, Player];
-      if (Math.abs(a.hp - b.hp) < 0.5) this.endRound(-1);
-      else this.endRound(a.hp > b.hp ? 0 : 1);
-    }
-  }
-
-  /** Avance tout : joueurs (si `live`), balles, effets. */
+  /** Avance tout : partie (joueurs, balles), sprites, jauges, bruits de pas, effets. */
   private simulate(dt: number, live: boolean): void {
-    for (const p of this.players) if (p.alive) this.updatePlayer(p, dt, live);
-    for (const p of this.players) p.view.update(dt, p);
-    this.updateTrail(dt);
+    const m = this.m;
+    m.step(dt, live);
+    for (const p of m.players) this.views[p.idx]!.update(dt, p);
+    this.updateDust(dt);
+    this.updateTrails();
+    this.updateGaugeTrail(dt);
     this.updateSteps();
-    this.updateBullets(dt);
-    this.cancelBullets();
     this.s.fx.update(dt);
-    this.world.sweep();
   }
 
-  private updatePlayer(p: Player, dt: number, live: boolean): void {
-    const { input, map, fx, audio, r } = this.s;
-    const look = LOOKS[p.idx]!;
-    p.invuln = Math.max(0, p.invuln - dt);
-    p.flash = Math.max(0, p.flash - dt);
-    p.pipPulse = Math.max(0, p.pipPulse - dt * 4);
-
-    // Recharge des munitions, une charge à la fois.
-    if (p.ammo < CFG.weapon.maxAmmo) {
-      p.reload += dt;
-      if (p.reload >= CFG.weapon.reloadTime) {
-        p.reload = 0;
-        p.ammo++;
-        p.pipPulse = 1;
-        // Chargeur de nouveau plein : son de recharge complète.
-        if (p.ammo === CFG.weapon.maxAmmo) this.s.audio.play('reloadFull');
-      }
-    }
-
-    const dx = input.axis(p.idx, 'left', 'right');
-    const dy = input.axis(p.idx, 'up', 'down');
-
-    // Le joueur tire dans la direction où il va : pas de visée à l'arrêt, on tire en bougeant.
-    p.aiming = false;
-
-    // Direction : la dernière direction de déplacement est aussi celle du tir.
-    if ((dx !== 0 || dy !== 0) && live) {
-      const len = Math.hypot(dx, dy);
-      p.fx = dx / len;
-      p.fy = dy / len;
-    }
-    const moving = live && (dx !== 0 || dy !== 0);
-    const len = Math.hypot(dx, dy) || 1;
-    const tx = moving ? (dx / len) * CFG.player.maxSpeed : 0;
-    const ty = moving ? (dy / len) * CFG.player.maxSpeed : 0;
-    const k = Math.min(1, CFG.player.accel * dt);
-    p.vx = lerp(p.vx, tx, k);
-    p.vy = lerp(p.vy, ty, k);
-
-    // Déplacement avec glissement le long des murs.
-    const half = CFG.player.size / 2;
-    const rect = { x: p.x - half, y: p.y - half, w: CFG.player.size, h: CFG.player.size };
-    const res = map.moveRect(rect, p.vx * dt, p.vy * dt);
-    if (res.hitX) p.vx = 0;
-    if (res.hitY) p.vy = 0;
-    p.x = rect.x + half;
-    p.y = rect.y + half;
-
-    // Poussière de course.
-    const speed = Math.hypot(p.vx, p.vy);
-    p.dust -= dt;
-    if (speed > 120 && p.dust <= 0) {
-      p.dust = 0.05;
-      fx.burst(p.x - p.vx * 0.03, p.y + 8 - p.vy * 0.03, {
-        count: 1,
-        color: ['#5a6380', '#6b7599'],
-        speed: 18,
-        life: 0.3,
-        size: 2.4,
-        shape: 'circle',
-        drag: 4,
-      });
-    }
-
-    // Portail rouge : il brûle à l'entrée, puis à intervalle régulier tant qu'on y reste.
-    const { col, row } = map.worldToTile(p.x, p.y);
-    const inPortal = map.tileAt(col, row)?.name === 'portail';
-    if (inPortal && live) {
-      p.portalT -= dt;
-      if (!p.inPortal || p.portalT <= 0) {
-        p.portalT = CFG.portal.interval;
-        this.burnPlayer(p, CFG.portal.damage);
-      }
-    }
-    p.inPortal = inPortal;
-    if (!p.alive) return;
-
-    if (!live) return;
-
-    // Tir : immédiat à l'appui, sans s'arrêter.
-    if (input.pressed(p.idx, 'fire')) {
-      if (p.ammo >= 1) {
-        p.ammo--;
-        if (p.ammo === CFG.weapon.maxAmmo - 1) p.reload = 0;
-        this.spawnBullet(p, Math.atan2(p.fy, p.fx), CFG.weapon.damage, CFG.weapon.bulletSpeed, false);
-        p.vx -= p.fx * CFG.weapon.recoil;
-        p.vy -= p.fy * CFG.weapon.recoil;
-        p.view.shoot();
+  /** Sons et effets des événements de la partie (la partie elle-même n'en sait rien). */
+  private events(): MatchEvents {
+    const { fx, audio, r, game } = this.s;
+    const look = (p: MatchPlayer | Bullet): PlayerLook | null => {
+      const i = p.category === 'player' ? p.idx : p.owner;
+      return i >= 0 ? this.looks[i]! : null;
+    };
+    return {
+      reloadFull: () => audio.play('reloadFull'),
+      shoot: (p) => {
+        const lk = look(p)!;
+        this.views[p.idx]!.shoot();
         audio.play('shoot');
         r.shake(0.07);
         fx.burst(p.x + p.fx * 20, p.y + p.fy * 20, {
           count: 6,
-          color: [look.glow, '#fff'],
+          color: [lk.glow, '#fff'],
           angle: Math.atan2(p.fy, p.fx),
           spread: 0.8,
           speed: 220,
@@ -474,240 +356,106 @@ export class PlayScene implements Scene {
           size: 2.2,
           shape: 'streak',
         });
-      } else {
-        p.view.empty();
+      },
+      empty: (p) => {
+        this.views[p.idx]!.empty();
         audio.play('empty');
         fx.text(p.x, p.y - 26, 'Vide', COLORS.dim, 13, 0.5);
-      }
-    }
-
-    // Super : éventail de cinq balles.
-    if (input.pressed(p.idx, 'super') && p.charge >= CFG.super.max) {
-      p.charge = 0;
-      p.superReady = false;
-      const base = Math.atan2(p.fy, p.fx);
-      for (let i = 0; i < CFG.super.bullets; i++) {
-        const t = i / (CFG.super.bullets - 1) - 0.5;
-        this.spawnBullet(p, base + t * CFG.super.cone, CFG.super.damage, CFG.super.speed, true);
-      }
-      p.view.superAttack();
-      audio.play('super');
-      r.shake(0.35);
-      r.punch(1.03);
-      fx.ring(p.x, p.y, 14, 70, look.glow, 0.35, 4);
-      fx.burst(p.x, p.y, { count: 22, color: [look.color, look.glow, '#fff'], speed: 260, life: 0.4, size: 2.6 });
-      fx.text(p.x, p.y - 30, 'SUPER !', look.glow, 20, 0.9);
-    }
-  }
-
-  private spawnBullet(p: Player, angle: number, damage: number, speed: number, isSuper: boolean): void {
-    const c = Math.cos(angle);
-    const s = Math.sin(angle);
-    this.world.add<Bullet>({
-      id: this.world.newId(),
-      category: 'bullet',
-      alive: true,
-      x: p.x + c * 22,
-      y: p.y + s * 22,
-      vx: c * speed,
-      vy: s * speed,
-      r: CFG.weapon.bulletRadius * (isSuper ? 0.9 : 1),
-      owner: p.idx,
-      damage,
-      bounces: 0,
-      life: CFG.weapon.bulletLife,
-      harmless: false,
-      isSuper,
-      maxBounces: CFG.weapon.bounces,
-    });
-  }
-
-  private stress(): void {
-    const { rng, map } = this.s;
-    for (let i = 0; i < 300; i++) {
-      const a = rng.range(0, Math.PI * 2);
-      this.world.add<Bullet>({
-        id: this.world.newId(),
-        category: 'bullet',
-        alive: true,
-        x: map.width / 2,
-        y: map.height / 2,
-        vx: Math.cos(a) * rng.range(200, 600),
-        vy: Math.sin(a) * rng.range(200, 600),
-        r: 4,
-        owner: -1,
-        damage: 0,
-        bounces: 0,
-        life: 6,
-        harmless: true,
-        isSuper: false,
-        maxBounces: 4,
-      });
-    }
-  }
-
-  private updateBullets(dt: number): void {
-    const { map, fx, audio, r } = this.s;
-    for (const b of this.world.of('bullet') as readonly Bullet[]) {
-      if (!b.alive) continue;
-      b.life -= dt;
-      if (b.life <= 0) {
-        b.alive = false;
-        continue;
-      }
-      const look = b.owner >= 0 ? LOOKS[b.owner]! : null;
-      let remaining = dt;
-      // Un tir peut rebondir plusieurs fois dans le même pas : on consomme le trajet par morceaux.
-      for (let guard = 0; guard < 4 && remaining > 1e-6 && b.alive; guard++) {
-        const x1 = b.x + b.vx * remaining;
-        const y1 = b.y + b.vy * remaining;
-        const wall = map.sweepShot(b.x, b.y, x1, y1, b.r);
-
-        // Joueur touché avant le mur ?
-        let pHit: { p: Player; t: number } | null = null;
-        if (!b.harmless) {
-          for (const p of this.players) {
-            if (!p.alive || p.invuln > 0) continue;
-            if (p.idx === b.owner && b.bounces === 0) continue;
-            const h = segmentVsCircle(b.x, b.y, x1, y1, { x: p.x, y: p.y, r: CFG.player.hitRadius + b.r });
-            if (h && (!pHit || h.t < pHit.t)) pHit = { p, t: h.t };
-          }
-        }
-
-        if (pHit && (!wall || pHit.t <= wall.t)) {
-          this.hitPlayer(pHit.p, b);
-          b.alive = false;
-          break;
-        }
-
-        if (!wall) {
-          b.x = x1;
-          b.y = y1;
-          break;
-        }
-
-        // Impact sur un mur : rebond ou disparition.
-        b.x = wall.x + wall.nx * 0.05;
-        b.y = wall.y + wall.ny * 0.05;
-        remaining *= 1 - wall.t;
-        const col = look?.glow ?? '#ddd';
-        const ang = Math.atan2(wall.ny, wall.nx);
-        if (b.bounces < b.maxBounces) {
-          const v = reflect(b.vx, b.vy, wall.nx, wall.ny);
-          b.vx = v.x;
-          b.vy = v.y;
-          b.bounces++;
+      },
+      superAttack: (p) => {
+        const lk = look(p)!;
+        this.views[p.idx]!.superAttack();
+        audio.play('super');
+        r.shake(0.35);
+        r.punch(1.03);
+        fx.ring(p.x, p.y, 14, 70, lk.glow, 0.35, 4);
+        fx.burst(p.x, p.y, { count: 22, color: [lk.color, lk.glow, '#fff'], speed: 260, life: 0.4, size: 2.6 });
+        fx.text(p.x, p.y - 30, 'SUPER !', lk.glow, 20, 0.9);
+      },
+      superReady: (p) => {
+        audio.play('superReady');
+        fx.text(p.x, p.y - 34, 'SUPER prêt', look(p)!.glow, 14, 0.9);
+      },
+      hit: (p, b, shooter, nx, ny) => {
+        const lk = look(p)!;
+        const own = shooter === p;
+        fx.text(p.x, p.y - 22, own ? `-${b.damage} aïe !` : `-${b.damage}`, own ? COLORS.danger : '#fff', 18, 0.75);
+        fx.burst(p.x, p.y, { count: 14, color: [lk.color, lk.glow, '#fff'], angle: Math.atan2(ny, nx), spread: 2.2, speed: 240, life: 0.35, size: 2.8 });
+        fx.ring(p.x, p.y, 8, 30, '#fff', 0.18, 2.5);
+        audio.play('hit');
+        r.shake(0.28);
+        game.hitStop(0.045);
+        if (p.hp > 0) this.views[p.idx]!.hit();
+      },
+      burn: (p, damage) => {
+        fx.text(p.x, p.y - 30, `-${damage}`, COLORS.danger, 18, 0.7);
+        fx.burst(p.x, p.y + 8, { count: 12, color: ['#ff3b4a', '#ff9a3c', '#ffd36a'], speed: 120, life: 0.45, size: 2.6, gravity: -120 });
+        audio.play('burn');
+        r.shake(0.12);
+        if (p.hp > 0) this.views[p.idx]!.hit();
+      },
+      kill: (p, nx, ny) => {
+        const lk = look(p)!;
+        this.views[p.idx]!.die();
+        fx.burst(p.x, p.y, { count: 60, color: [lk.color, lk.glow, lk.dark, '#fff'], speed: 380, life: 0.8, size: 4, drag: 2.2 });
+        fx.burst(p.x, p.y, { count: 14, color: '#fff', angle: Math.atan2(ny, nx), spread: 1, speed: 420, life: 0.4, size: 2, shape: 'streak' });
+        fx.ring(p.x, p.y, 10, 120, lk.glow, 0.5, 5);
+        fx.ring(p.x, p.y, 4, 70, '#fff', 0.3, 3);
+        audio.play('boom');
+        r.shake(0.95);
+        r.punch(1.07);
+        r.flash(lk.glow, 0.7);
+        game.hitStop(0.14);
+      },
+      wall: (b, ang, bounced) => {
+        const col = look(b)?.glow ?? '#ddd';
+        if (bounced) {
           fx.burst(b.x, b.y, { count: 5, color: [col, '#fff'], angle: ang, spread: 1.6, speed: 150, life: 0.2, size: 2, shape: 'streak' });
           if (!b.harmless) audio.play('bounce');
         } else {
-          b.alive = false;
           fx.burst(b.x, b.y, { count: 8, color: [col, '#fff', '#9aa3c4'], angle: ang, spread: 2, speed: 180, life: 0.28, size: 2.4 });
           if (!b.harmless) {
             audio.play('wall');
             r.shake(0.03);
           }
         }
-      }
-      // Traînée courte de la couleur du tireur, pour savoir d'où vient un tir.
-      if (b.alive && look && Math.random() < 0.9) {
-        fx.burst(b.x, b.y, { count: 1, color: look.glow, speed: 6, life: 0.16, size: b.r * 0.8, shape: 'circle', drag: 6 });
-      }
-    }
+      },
+      cancel: (a, b, x, y) => {
+        fx.burst(x, y, { count: 14, color: [look(a)!.glow, look(b)!.glow, '#fff'], speed: 220, life: 0.3, size: 2.4 });
+        fx.ring(x, y, 4, 22, '#fff', 0.2, 2);
+        audio.play('cancel');
+      },
+    };
   }
 
-  /** Deux tirs adverses qui se croisent s'annulent : on peut se défendre en tirant. */
-  private cancelBullets(): void {
-    const { fx, audio } = this.s;
-    const bullets = this.world.of('bullet') as readonly Bullet[];
-    if (bullets.length < 2) return;
-    this.grid.clear();
-    for (const b of bullets) if (b.alive && !b.harmless) this.grid.insert(b, b.x, b.y, b.r);
-    const near: Bullet[] = [];
-    for (const b of bullets) {
-      if (!b.alive || b.harmless) continue;
-      near.length = 0;
-      this.grid.query(b.x, b.y, b.r + 2, near);
-      for (const o of near) {
-        if (o === b || !o.alive || !b.alive || o.owner === b.owner) continue;
-        if (circleCircle({ x: b.x, y: b.y, r: b.r + 1 }, { x: o.x, y: o.y, r: o.r + 1 })) {
-          b.alive = false;
-          o.alive = false;
-          const mx = (b.x + o.x) / 2;
-          const my = (b.y + o.y) / 2;
-          fx.burst(mx, my, { count: 14, color: [LOOKS[b.owner]!.glow, LOOKS[o.owner]!.glow, '#fff'], speed: 220, life: 0.3, size: 2.4 });
-          fx.ring(mx, my, 4, 22, '#fff', 0.2, 2);
-          audio.play('cancel');
-        }
+  /** Poussière de course. */
+  private updateDust(dt: number): void {
+    for (const p of this.m.players) {
+      if (!p.alive) continue;
+      const speed = Math.hypot(p.vx, p.vy);
+      this.dust[p.idx]! -= dt;
+      if (speed > 120 && this.dust[p.idx]! <= 0) {
+        this.dust[p.idx] = 0.05;
+        this.s.fx.burst(p.x - p.vx * 0.03, p.y + 8 - p.vy * 0.03, {
+          count: 1,
+          color: ['#5a6380', '#6b7599'],
+          speed: 18,
+          life: 0.3,
+          size: 2.4,
+          shape: 'circle',
+          drag: 4,
+        });
       }
     }
   }
 
-  private hitPlayer(p: Player, b: Bullet): void {
-    const { fx, audio, r, game } = this.s;
-    const look = LOOKS[p.idx]!;
-    const shooter = b.owner >= 0 ? this.players[b.owner] : undefined;
-    const speed = Math.hypot(b.vx, b.vy) || 1;
-    const nx = b.vx / speed;
-    const ny = b.vy / speed;
-
-    p.hp = Math.max(0, p.hp - b.damage);
-    p.invuln = CFG.player.hitInvuln;
-    p.flash = 0.14;
-    p.vx += nx * CFG.weapon.knockback;
-    p.vy += ny * CFG.weapon.knockback;
-    p.charge = Math.min(CFG.super.max, p.charge + CFG.super.perDamageTaken);
-    if (shooter && shooter !== p) shooter.charge = Math.min(CFG.super.max, shooter.charge + CFG.super.perHit);
-    this.checkSuperReady(p);
-    if (shooter) this.checkSuperReady(shooter);
-
-    const own = shooter === p;
-    fx.text(p.x, p.y - 22, own ? `-${b.damage} aïe !` : `-${b.damage}`, own ? COLORS.danger : '#fff', 18, 0.75);
-    fx.burst(p.x, p.y, { count: 14, color: [look.color, look.glow, '#fff'], angle: Math.atan2(ny, nx), spread: 2.2, speed: 240, life: 0.35, size: 2.8 });
-    fx.ring(p.x, p.y, 8, 30, '#fff', 0.18, 2.5);
-    audio.play('hit');
-    r.shake(0.28);
-    game.hitStop(0.045);
-
-    if (p.hp <= 0) this.killPlayer(p, nx, ny);
-    else p.view.hit();
-  }
-
-  /** Dégâts du portail (pas de tireur, pas de recul). */
-  private burnPlayer(p: Player, damage: number): void {
-    const { fx, audio, r } = this.s;
-    p.hp = Math.max(0, p.hp - damage);
-    p.charge = Math.min(CFG.super.max, p.charge + CFG.super.perDamageTaken * 0.3);
-    this.checkSuperReady(p);
-    fx.text(p.x, p.y - 30, `-${damage}`, COLORS.danger, 18, 0.7);
-    fx.burst(p.x, p.y + 8, { count: 12, color: ['#ff3b4a', '#ff9a3c', '#ffd36a'], speed: 120, life: 0.45, size: 2.6, gravity: -120 });
-    audio.play('burn');
-    r.shake(0.12);
-    if (p.hp <= 0) this.killPlayer(p, 0, 1);
-    else p.view.hit();
-  }
-
-  private checkSuperReady(p: Player): void {
-    if (p.charge >= CFG.super.max && !p.superReady) {
-      p.superReady = true;
-      this.s.audio.play('superReady');
-      this.s.fx.text(p.x, p.y - 34, 'SUPER prêt', LOOKS[p.idx]!.glow, 14, 0.9);
+  /** Traînée courte de la couleur du tireur, pour savoir d'où vient un tir. */
+  private updateTrails(): void {
+    for (const b of this.m.bullets) {
+      if (b.alive && b.owner >= 0 && Math.random() < 0.9) {
+        this.s.fx.burst(b.x, b.y, { count: 1, color: this.looks[b.owner]!.glow, speed: 6, life: 0.16, size: b.r * 0.8, shape: 'circle', drag: 6 });
+      }
     }
-  }
-
-  private killPlayer(p: Player, nx: number, ny: number): void {
-    const { fx, audio, r, game } = this.s;
-    const look = LOOKS[p.idx]!;
-    p.alive = false;
-    p.view.die();
-    fx.burst(p.x, p.y, { count: 60, color: [look.color, look.glow, look.dark, '#fff'], speed: 380, life: 0.8, size: 4, drag: 2.2 });
-    fx.burst(p.x, p.y, { count: 14, color: '#fff', angle: Math.atan2(ny, nx), spread: 1, speed: 420, life: 0.4, size: 2, shape: 'streak' });
-    fx.ring(p.x, p.y, 10, 120, look.glow, 0.5, 5);
-    fx.ring(p.x, p.y, 4, 70, '#fff', 0.3, 3);
-    audio.play('boom');
-    r.shake(0.95);
-    r.punch(1.07);
-    r.flash(look.glow, 0.7);
-    game.hitStop(0.14);
   }
 
   // ───────────────────────── Affichage ─────────────────────────
@@ -715,6 +463,7 @@ export class PlayScene implements Scene {
   render(r: Renderer, alpha: number): void {
     void alpha;
     const { fx, map, debug, game } = this.s;
+    const m = this.m;
     r.ctx.fillStyle = COLORS.bg;
     r.ctx.fillRect(0, 0, r.width, r.height);
 
@@ -723,10 +472,10 @@ export class PlayScene implements Scene {
       // L'arène occupe tout l'écran (monde de 2000 × 1120 px affiché sur 2020 × 1120).
       ctx.scale(r.width / map.width, r.height / map.height);
       this.drawArena(ctx);
-      for (const p of this.players) if (p.alive) this.drawAim(ctx, p);
-      for (const b of this.world.of('bullet') as readonly Bullet[]) this.drawBullet(ctx, b);
-      for (const p of this.players) if (!p.alive) p.view.draw(ctx, p.x, p.y - 4, CFG.player.spriteScale);
-      for (const p of [...this.players].filter((q) => q.alive).sort((a, b) => a.y - b.y)) this.drawPlayer(ctx, p);
+      for (const p of m.players) if (p.alive) this.drawAim(ctx, p);
+      for (const b of m.bullets) this.drawBullet(ctx, b);
+      for (const p of m.players) if (!p.alive) this.views[p.idx]!.draw(ctx, p.x, p.y - 4, CFG.player.spriteScale);
+      for (const p of [...m.players].filter((q) => q.alive).sort((a, b) => a.y - b.y)) this.drawPlayer(ctx, p);
       fx.draw(ctx);
       if (debug.colliders) this.drawColliders(ctx);
       ctx.restore();
@@ -764,9 +513,9 @@ export class PlayScene implements Scene {
   }
 
   /** Ligne de visée avec aperçu du rebond : on voit où le tir va finir. */
-  private drawAim(ctx: CanvasRenderingContext2D, p: Player): void {
+  private drawAim(ctx: CanvasRenderingContext2D, p: MatchPlayer): void {
     const { map } = this.s;
-    const look = LOOKS[p.idx]!;
+    const look = this.looks[p.idx]!;
     const showFaint = this.phase === 'fight';
     ctx.save();
     ctx.strokeStyle = look.glow;
@@ -801,7 +550,7 @@ export class PlayScene implements Scene {
   }
 
   private drawBullet(ctx: CanvasRenderingContext2D, b: Bullet): void {
-    const look = b.owner >= 0 ? LOOKS[b.owner]! : null;
+    const look = b.owner >= 0 ? this.looks[b.owner]! : null;
     const sp = Math.hypot(b.vx, b.vy) || 1;
     const tx = (b.vx / sp) * 16;
     const ty = (b.vy / sp) * 16;
@@ -824,8 +573,8 @@ export class PlayScene implements Scene {
     ctx.fill();
   }
 
-  private drawPlayer(ctx: CanvasRenderingContext2D, p: Player): void {
-    const look = LOOKS[p.idx]!;
+  private drawPlayer(ctx: CanvasRenderingContext2D, p: MatchPlayer): void {
+    const look = this.looks[p.idx]!;
     const half = CFG.player.size / 2;
     const blink = p.invuln > 0.15 && Math.floor(this.time * 18) % 2 === 0;
 
@@ -838,24 +587,12 @@ export class PlayScene implements Scene {
     // Commando animé (le clignotement signale la protection après l'apparition).
     ctx.save();
     ctx.globalAlpha = blink ? 0.5 : 1;
-    p.view.draw(ctx, p.x, p.y - 4, CFG.player.spriteScale);
+    this.views[p.idx]!.draw(ctx, p.x, p.y - 4, CFG.player.spriteScale);
     ctx.restore();
 
-    // Repère de forme (rond / triangle) : on reconnaît chaque joueur sans se fier à la couleur.
+    // Repère de forme (rond, triangle, carré, losange) : on reconnaît chaque joueur sans se fier à la couleur.
     const my = p.y - half - 37;
-    ctx.fillStyle = look.glow;
-    ctx.strokeStyle = 'rgba(0,0,0,0.6)';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    if (look.head === 'circle') ctx.arc(p.x - 21, my + 2, 3.5, 0, Math.PI * 2);
-    else {
-      ctx.moveTo(p.x - 21, my - 2);
-      ctx.lineTo(p.x - 17, my + 5);
-      ctx.lineTo(p.x - 25, my + 5);
-      ctx.closePath();
-    }
-    ctx.stroke();
-    ctx.fill();
+    drawShape(ctx, look.head, p.x - 21, my + 2, 3.5, look.glow, 'rgba(0,0,0,0.6)');
 
     // Barre de vie au-dessus du joueur.
     const bw = 30;
@@ -907,7 +644,7 @@ export class PlayScene implements Scene {
       ctx.strokeRect(t.x + 0.5, t.y + 0.5, t.w - 1, t.h - 1);
     });
     ctx.strokeStyle = '#ffee00';
-    for (const p of this.players) {
+    for (const p of this.m.players) {
       if (!p.alive) continue;
       ctx.beginPath();
       ctx.arc(p.x, p.y, CFG.player.hitRadius, 0, Math.PI * 2);
@@ -916,23 +653,26 @@ export class PlayScene implements Scene {
       ctx.strokeRect(p.x - h, p.y - h, h * 2, h * 2);
     }
     ctx.strokeStyle = '#ff5577';
-    for (const b of this.world.of('bullet') as readonly Bullet[]) {
+    for (const b of this.m.bullets) {
       ctx.beginPath();
       ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
       ctx.stroke();
     }
   }
 
-  /** HUD : chrono en haut, jauge circulaire de chaque joueur dans les coins du bas. Rien d'autre. */
+  /** HUD : chrono en haut, jauge circulaire de chaque joueur dans un coin de l'écran, avec HUMAIN ou BOT. */
   private drawHud(r: Renderer): void {
-    const t = Math.max(0, Math.ceil(this.roundTime));
+    const m = this.m;
+    const t = Math.max(0, Math.ceil(m.roundTime));
     drawChrono(r, t, this.phase === 'fight' && t <= 10, this.time);
-    this.players.forEach((p, i) => {
+    for (const p of m.players) {
+      const i = p.idx;
+      const look = this.looks[i]!;
       drawGauge(
         r,
         i,
-        LOOKS[i]!,
-        this.s.sheets[i]!,
+        look,
+        this.s.sprites.get(look.sprite)!,
         {
           hp: Math.max(0, p.hp),
           maxHp: CFG.player.hp,
@@ -941,33 +681,35 @@ export class PlayScene implements Scene {
           maxAmmo: CFG.weapon.maxAmmo,
           reload: p.ammo < CFG.weapon.maxAmmo ? p.reload / CFG.weapon.reloadTime : 0,
           superFrac: Math.min(1, p.charge / CFG.super.max),
-          wins: this.wins[i] ?? 0,
+          wins: m.wins[i] ?? 0,
         },
         this.time,
       );
-    });
+      drawGaugeTag(r, i, look, look.name.toUpperCase(), roleLabel(this.roster[i]!), p.alive);
+    }
   }
 
   /** Bruits de pas : une boucle par joueur tant qu'il bouge, plus rapide en course. */
   private updateSteps(): void {
-    this.players.forEach((p, i) => {
+    for (const p of this.m.players) {
       const speed = Math.hypot(p.vx, p.vy);
       const moving = p.alive && this.phase !== 'matchEnd' && speed > 60;
       const rate = 0.85 + 0.45 * Math.min(1, speed / CFG.player.maxSpeed);
-      this.s.audio.loop(`steps${i}`, 'steps', moving, rate);
-    });
+      this.s.audio.loop(`steps${p.idx}`, 'steps', moving, rate);
+    }
   }
 
   /** Traînée de dégâts des jauges : reste 0,12 s puis rejoint la vie réelle. */
-  private updateTrail(dt: number): void {
-    this.players.forEach((p, i) => {
+  private updateGaugeTrail(dt: number): void {
+    for (const p of this.m.players) {
+      const i = p.idx;
       const hp = Math.max(0, p.hp);
       if (hp < this.lastHp[i]!) this.trailHold[i] = 0.12;
       this.lastHp[i] = hp;
       if (hp >= this.trail[i]!) this.trail[i] = hp;
       else if (this.trailHold[i]! > 0) this.trailHold[i]! -= dt;
       else this.trail[i] = Math.max(hp, this.trail[i]! - (this.trail[i]! - hp) * Math.min(1, dt * 7) - dt * 20);
-    });
+    }
   }
 
   private drawOverlay(r: Renderer): void {
@@ -1003,7 +745,7 @@ export class PlayScene implements Scene {
     const cx = r.width / 2;
     drawPanel(r, { x: cx - 380, y: 230, w: 760, h: 620 }, THEME, 28);
     r.text('PAUSE', cx, 330, { size: 84, align: 'center', weight: '900', color: THEME.text });
-    r.text(`Manche ${Math.max(1, this.roundNo)}   ·   ${this.wins[0]} — ${this.wins[1]}`, cx, 392, { size: 28, align: 'center', weight: '700', color: THEME.dim });
+    r.text(`Manche ${Math.max(1, this.roundNo)}   ·   ${this.scoreLine()}`, cx, 392, { size: 28, align: 'center', weight: '700', color: THEME.dim });
     pz.list.draw(r, THEME, this.time);
     drawHints(r, '↑ ↓  choisir     ·     Entrée / clic  valider     ·     Échap  continuer', THEME);
     pz.confirm.draw(r, THEME, this.time);
@@ -1030,7 +772,7 @@ export class PlayScene implements Scene {
 
     if (this.phase === 'countdown') {
       const n = Math.ceil(this.phaseT - 0.6);
-      const frac = (this.phaseT - 0.6) - Math.floor(this.phaseT - 0.6);
+      const frac = this.phaseT - 0.6 - Math.floor(this.phaseT - 0.6);
       if (n >= 1) {
         const k = 1 + Math.pow(frac, 6) * 0.5;
         r.ctx.save();
@@ -1056,7 +798,34 @@ export class PlayScene implements Scene {
       r.ctx.fillStyle = 'rgba(8,10,16,0.6)';
       r.ctx.fillRect(-halfW, cy - 70, halfW * 2, 140);
       r.text(this.banner.text, cx, cy - 6, { size: 46, align: 'center', color: this.banner.color, weight: '900' });
-      r.text(this.banner.sub, cx, cy + 36, { size: 28, align: 'center', color: '#fff' });
+      this.drawScores(r, cy + 36);
     }
+  }
+
+  /** Score de chaque joueur, chacun dans sa couleur (« 2 — 1 — 0 »). */
+  private drawScores(r: Renderer, y: number): void {
+    const { ctx } = r;
+    const wins = this.m.wins;
+    // À deux joueurs, l'annonce reste exactement celle du duel.
+    if (wins.length === 2) {
+      r.text(this.scoreLine(), 0, y, { size: 28, align: 'center', color: '#fff' });
+      return;
+    }
+    ctx.save();
+    ctx.font = '700 28px system-ui, "Segoe UI", sans-serif';
+    const sep = '  —  ';
+    const parts = wins.map(String);
+    const widths = parts.map((p) => ctx.measureText(p).width);
+    const sepW = ctx.measureText(sep).width;
+    let x = -(widths.reduce((a, b) => a + b, 0) + sepW * (parts.length - 1)) / 2;
+    ctx.restore();
+    parts.forEach((p, i) => {
+      if (i > 0) {
+        r.text(sep, x, y, { size: 28, color: '#fff' });
+        x += sepW;
+      }
+      r.text(p, x, y, { size: 28, color: this.looks[i]!.glow });
+      x += widths[i]!;
+    });
   }
 }

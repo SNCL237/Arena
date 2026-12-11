@@ -1,12 +1,13 @@
 /**
  * HUD de partie : jauges circulaires des joueurs (proportions de la jauge de Brawlhalla) dans les
- * coins du bas, et chrono en haut au centre. Rien d'autre à l'écran que l'arène.
+ * coins de l'écran (2 à 4 joueurs), et chrono en haut au centre. Rien d'autre à l'écran que l'arène.
  *
  * Jauge : disque de 80 px (3,9 % de la largeur) avec la tête du Commando qui dépasse par le haut ;
  * demi-lune épaisse = vie ; arc fin violet = super ; 3 pastilles = munitions ; chiffre = manches gagnées.
  */
 import type { Renderer, SpriteSheet } from '../engine';
-import { DISPLAY_FONT, THEME } from './ui';
+import type { Shape } from './config';
+import { DISPLAY_FONT, THEME, UI_FONT, drawShape } from './ui';
 
 export const GAUGE = {
   diameter: 80,
@@ -43,10 +44,45 @@ export interface GaugeLook {
 
 const rad = (deg: number): number => (deg * Math.PI) / 180;
 
-/** Centre de la jauge d'un joueur : J1 en bas à gauche, J2 en bas à droite. */
+/**
+ * Centre de la jauge d'un joueur : J1 en bas à gauche, J2 en bas à droite (comme en duel),
+ * J3 en haut à droite et J4 en haut à gauche, du côté de leur trappe (le chrono reste seul en haut au centre).
+ */
 export function gaugeCenter(r: Renderer, idx: number): { x: number; y: number } {
   const off = GAUGE.margin + R + 6;
-  return { x: idx === 0 ? off : r.width - off, y: r.height - GAUGE.margin - R };
+  const top = idx >= 2;
+  return { x: isRightSide(idx) ? r.width - off : off, y: top ? GAUGE.margin + R + 30 : r.height - GAUGE.margin - R };
+}
+
+/** Jauges du côté droit (dessinées en miroir) : J2 et J3. */
+const isRightSide = (idx: number): boolean => idx === 1 || idx === 2;
+
+/** Étiquette à côté de la jauge, côté intérieur : repère de forme, nom, et HUMAIN ou BOT (avec le niveau). */
+export function drawGaugeTag(r: Renderer, idx: number, look: GaugeLook & { head: Shape }, name: string, role: string, alive: boolean): void {
+  const { ctx } = r;
+  const { x: cx, y: cy } = gaugeCenter(r, idx);
+  const mirror = isRightSide(idx);
+  const x = cx + (mirror ? -1 : 1) * (R + 36);
+  const align: CanvasTextAlign = mirror ? 'right' : 'left';
+  ctx.save();
+  ctx.globalAlpha = alive ? 1 : 0.55;
+  ctx.font = `900 24px ${UI_FONT}`;
+  const sx = mirror ? x - 8 : x + 8;
+  const tx = mirror ? x - 22 : x + 22;
+  drawShape(ctx, look.head, sx, cy - 12, 7, look.color, INK, 3);
+  ctx.textAlign = align;
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 6;
+  ctx.strokeText(name, tx, cy - 4);
+  ctx.fillStyle = look.color;
+  ctx.fillText(name, tx, cy - 4);
+  ctx.font = `800 18px ${UI_FONT}`;
+  ctx.lineWidth = 5;
+  ctx.strokeText(role, tx, cy + 22);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText(role, tx, cy + 22);
+  ctx.restore();
 }
 
 /** Arc de `a` vers `b` (degrés). En miroir (J2), les angles sont reflétés gauche ↔ droite. */
@@ -71,7 +107,7 @@ function strokeArc(ctx: CanvasRenderingContext2D, cx: number, cy: number, a: num
 export function drawGauge(r: Renderer, idx: number, look: GaugeLook, sheet: SpriteSheet, st: GaugeState, time: number): void {
   const { ctx } = r;
   const { x: cx, y: cy } = gaugeCenter(r, idx);
-  const mirror = idx === 1;
+  const mirror = isRightSide(idx);
   const low = st.hp > 0 && st.hp <= st.maxHp * 0.25;
   const ready = st.superFrac >= 1;
   ctx.save();
